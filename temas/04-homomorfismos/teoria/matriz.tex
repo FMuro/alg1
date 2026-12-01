@@ -75,6 +75,7 @@
     \frametitle{Matriz de un homomorfismo}
 
     \begin{definition}
+        Sea $f\colon V\to V'$ un homomorfismo entre espacios de dimensión finita, con $B$ y $B'$ bases de $V$ y $V'$.
         La matriz $A$ del teorema anterior se llama \alert{matriz de $f$
         respecto de $B$ y $B'$} y se denota $M_{B,B'}(f)$:
         \[
@@ -493,15 +494,23 @@
     \frametitle{Espacios isomorfos tienen la misma dimensión}
 
     \begin{corollary}
-        Si $V$ y $V'$ son espacios de dimensión finita isomorfos, entonces
+        Dos espacios de dimensión finita $V$ y $V'$ son isomorfos si y solo si
         $\dim V=\dim V'$.
     \end{corollary}
 
     \begin{proof}
-        Sea $f\colon V\to V'$ un isomorfismo y sean $B$ y $B'$ bases de $V$
+        ($\Rightarrow$) Sea $f\colon V\to V'$ un isomorfismo y sean $B$ y $B'$ bases de $V$
         y $V'$. Por la proposición anterior, $M_{B,B'}(f)$ es una matriz
         invertible y, por tanto, cuadrada. Como tiene tantas columnas como
         $\dim V$ y tantas filas como $\dim V'$, se tiene
         $\dim V=\dim V'$.
+
+        \medskip
+
+        ($\Leftarrow$) Si $\dim V=\dim V'=n$, sean $B$ y $B'$ bases de $V$ y $V'$. Las respectivas asignaciones de coordenadas definen isomorfismos $c_B\colon V\stackrel{\sim}{\to} k^n$ y $c_{B'}\colon V'\stackrel{\sim}{\to} k^n$. La composición
+        \[
+            f=c_{B'}^{-1}\circ c_B\colon V\stackrel{\sim}{\longrightarrow} V'
+        \]
+        es un isomorfismo, pues es la composición de dos isomorfismos.
     \end{proof}
 \end{frame}

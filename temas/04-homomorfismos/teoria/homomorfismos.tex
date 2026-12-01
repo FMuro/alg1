@@ -180,7 +180,7 @@
     \begin{example}
         \begin{enumerate}
             \item La \alert{derivación}
-            $D\colon k[x]\to k[x]$, $D(a_0+a_1x+\cdots+a_nx^n)
+            $D\colon \R[x]\to \R[x]$, $D(a_0+a_1x+\cdots+a_nx^n)
             =a_1+2a_2x+\cdots+na_nx^{n-1}$.
             \item La \alert{evaluación} en $a\in k$,
             $\operatorname{ev}_a\colon k[x]\to k$, $p\mapsto p(a)$.
@@ -306,14 +306,12 @@
 
     \begin{proof}
         Para todo $u,u'\in V$ y $\lambda\in k$,
-        \[
-            (g\circ f)(u+u')=g\bigl(f(u)+f(u')\bigr)
-            =(g\circ f)(u)+(g\circ f)(u'),
-        \]
-        \[
-            (g\circ f)(\lambda u)=g\bigl(\lambda f(u)\bigr)
-            =\lambda(g\circ f)(u).\qedhere
-        \]
+        \begin{align*}
+            (g\circ f)(u+u')&=g(f(u+u'))&(g\circ f)(\lambda u)&=g\bigl(f(\lambda u)\bigr)\\
+            &=g\bigl(f(u)+f(u')\bigr)&&=g\bigl(\lambda f(u)\bigr)\\
+            &=g(f(u))+g(f(u'))&&=\lambda g(f(u))\\
+            &=(g\circ f)(u)+(g\circ f)(u'),&&=\lambda(g\circ f)(u).\qedhere
+        \end{align*}
     \end{proof}
 \end{frame}
 
@@ -390,8 +388,8 @@
             $a_0+a_1x+\cdots+a_nx^n\mapsto(a_0,a_1,\ldots,a_n)$.
             \item $M_{m\times n}(k)\cong k^{mn}$, escribiendo las
             entradas de cada matriz en una única fila.
-            \item $M_2(\R)\to M_2(\R)$, $A\mapsto A^t$, es un automorfismo,
-            y es su propia inversa pues $(A^t)^t=A$.
+            \item $M_{m\times n}(\R)\to M_{n\times m}(\R)$, $A\mapsto A^t$, es un isomorfismo,
+            y es su propia inversa pues $(A^t)^t=A$. Si $m=n$, es un automorfismo de $M_n(\R)$.
             \item $k^m\times k^n\cong k^{m+n}$, mediante la concatenación de coordenadas
             $((u_1,\ldots,u_m),(u'_1,\ldots,u'_n))\mapsto(u_1,\ldots,u_m,u'_1,\ldots,u'_n)$.
         \end{enumerate}

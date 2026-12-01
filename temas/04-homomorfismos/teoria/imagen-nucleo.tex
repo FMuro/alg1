@@ -68,12 +68,30 @@
             \item La rotación $f_\theta$ de $\R^2$ tiene $\ker f_\theta=\{0\}$
             e $\im f_\theta=\R^2$.
             \item La proyección canónica $\pi\colon V\to V/U$ tiene
-            $\ker\pi=U$ (pues $\pi(u)=u+V=0+V$ si y solo si
+            $\ker\pi=U$ (pues $\pi(u)=u+U=0+U$ si y solo si
             $u\in U$) e $\im\pi=V/U$.
         \end{enumerate}
     \end{example}
 \end{frame}
 
+
+
+\begin{frame}[t]
+    \frametitle{Ecuaciones implícitas del núcleo desde la matriz}
+
+    Sea $f\colon V\to V'$ un homomorfismo entre espacios de dimensión finita, y sean $B$ y $B'$ bases de $V$ y $V'$. El núcleo $\ker f$ se puede expresar como subespacio de $V$ mediante las ecuaciones implícitas siguientes:
+    \[\ker f\colon M_{B,B'}(f)x=0\quad\text{resp. }B.\]
+
+    \begin{example}
+        Sea $D\colon\R_3[x]\to\R_2[x]$, $D(p)=p'$. Con las bases habituales, $\{1,x,x^2,x^3\}$ y $\{1,x,x^2\}$, vimos que la matriz de $D$ es 
+        \[
+            A=\begin{pmatrix}
+                0&1&0&0\\0&0&2&0\\0&0&0&3
+            \end{pmatrix}.
+        \]
+        Las ecuaciones implícitas del núcleo son $Ax=0$, cuyas soluciones son $x=(\lambda,0,0,0)$, $\lambda\in\R$. Por tanto, $\ker D=\langle 1\rangle$, el subespacio de los polinomios constantes.
+    \end{example}
+\end{frame}
 
 \begin{frame}
     \frametitle{Más ejemplos de núcleo e imagen}
@@ -130,6 +148,20 @@
 
 
 \begin{frame}
+    \frametitle{Inyectividad y núcleo}
+
+    \begin{corollary}
+        Sea $f\colon V\to V'$ un homomorfismo entre espacios de dimensión finita con bases $B$ y $B'$. Entonces $f$ es inyectiva si y solo si $\operatorname{rg} M_{B,B'}(f)=\dim V'$.
+    \end{corollary}
+
+    \begin{proof}
+        El homomorfismo $f$ es inyectivo si y solo si $\ker f=\{0\}$. Unas ecuaciones implícitas de $\ker f\subset V$ respecto de $B$ son $M_{B,B'}(f)x=0$. Por tanto, $\ker f=\{0\}$ si y solo si el sistema homogéneo $M_{B,B'}(f)x=0$ tiene únicamente la solución trivial. El número de columnas de la matriz $M_{B,B'}(f)$ es $\dim V$, así que lo anterior ocurre si y solo si $\operatorname{rg} M_{B,B'}(f)=\dim V'$.
+    \end{proof}
+
+\end{frame}
+
+
+\begin{frame}
     \frametitle{La imagen está generada por las imágenes de los generadores}
 
     \begin{proposition}
@@ -160,6 +192,23 @@
     \medskip
 
     En particular, si $V$ tiene dimensión finita, $\im f$ también.
+\end{frame}
+
+
+\begin{frame}
+    \frametitle{Dimensión de la imagen}
+
+    \begin{proposition}
+        Sea $f\colon V\to V'$ un homomorfismo entre espacios de dimensión finita, y sean $B$ y $B'$ bases de $V$ y $V'$. Entonces
+        \[
+            \dim\im f=\operatorname{rg} M_{B,B'}(f).
+        \]
+    \end{proposition}
+
+    \begin{proof}
+        Las coordenadas respecto de $B'$ de las imágenes de los vectores de $B=\{u_1,\dots, u_r\}$ son las columnas de $M_{B,B'}(f)$. Para extraer una base de $\im f$ del conjunto de generadores $f(u_1),\ldots,f(u_r)$, escalonamos la matriz $M_{B,B'}(f)$ y tomamos las columnas correspondientes a los pivotes. Por tanto, la dimensión de $\im f$ es el número de pivotes, es decir, el rango de $M_{B,B'}(f)$.
+    \end{proof}
+
 \end{frame}
 
 
