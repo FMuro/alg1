@@ -79,18 +79,16 @@
 \begin{frame}[t]
     \frametitle{Ecuaciones implícitas del núcleo desde la matriz}
 
-    Sea $f\colon V\to V'$ un homomorfismo entre espacios de dimensión finita, y sean $B$ y $B'$ bases de $V$ y $V'$. El núcleo $\ker f$ se puede expresar como subespacio de $V$ mediante las ecuaciones implícitas siguientes:
-    \[\ker f\colon M_{B,B'}(f)x=0\quad\text{resp. }B.\]
+    
+    \begin{proposition}
+        Sea $f\colon V\to V'$ un homomorfismo entre espacios de dimensión finita, y sean $B$ y $B'$ bases de $V$ y $V'$. Unas ecuaciones implícitas del núcleo $\ker f$ como subespacio de $V$ son:
+        \[\ker f\colon M_{B,B'}(f)x=0\quad\text{resp. }B.\]
+    \end{proposition}
 
-    \begin{example}
-        Sea $D\colon\R_3[x]\to\R_2[x]$, $D(p)=p'$. Con las bases habituales, $\{1,x,x^2,x^3\}$ y $\{1,x,x^2\}$, vimos que la matriz de $D$ es 
-        \[
-            A=\begin{pmatrix}
-                0&1&0&0\\0&0&2&0\\0&0&0&3
-            \end{pmatrix}.
-        \]
-        Las ecuaciones implícitas del núcleo son $Ax=0$, cuyas soluciones son $x=(\lambda,0,0,0)$, $\lambda\in\R$. Por tanto, $\ker D=\langle 1\rangle$, el subespacio de los polinomios constantes.
-    \end{example}
+    \begin{proof}
+        Tenemos que $u\in\ker f$ $\Leftrightarrow$ $f(u)=0$ $\Leftrightarrow$ $f(u)_{B'}=M_{B,B'}(f)u_B=0$.
+    \end{proof}
+
 \end{frame}
 
 \begin{frame}
@@ -148,15 +146,19 @@
 
 
 \begin{frame}
-    \frametitle{Inyectividad y núcleo}
+    \frametitle{Inyectividad y matriz de un homomorfismo}
 
     \begin{corollary}
-        Sea $f\colon V\to V'$ un homomorfismo entre espacios de dimensión finita con bases $B$ y $B'$. Entonces $f$ es inyectiva si y solo si $\operatorname{rg} M_{B,B'}(f)=\dim V'$.
+        Sea $f\colon V\to V'$ un homomorfismo entre espacios de dimensión finita con bases $B$ y $B'$. Entonces $f$ es inyectiva si y solo si $\operatorname{rg} M_{B,B'}(f)=\dim V$.
     \end{corollary}
 
     \begin{proof}
-        El homomorfismo $f$ es inyectivo si y solo si $\ker f=\{0\}$. Unas ecuaciones implícitas de $\ker f\subset V$ respecto de $B$ son $M_{B,B'}(f)x=0$. Por tanto, $\ker f=\{0\}$ si y solo si el sistema homogéneo $M_{B,B'}(f)x=0$ tiene únicamente la solución trivial. El número de columnas de la matriz $M_{B,B'}(f)$ es $\dim V$, así que lo anterior ocurre si y solo si $\operatorname{rg} M_{B,B'}(f)=\dim V'$.
+        El homomorfismo $f$ es inyectivo si y solo si $\ker f=\{0\}$. Unas ecuaciones implícitas de $\ker f\subset V$ respecto de $B$ son $M_{B,B'}(f)x=0$. Por tanto, $\ker f=\{0\}$ si y solo si el sistema homogéneo $M_{B,B'}(f)x=0$ tiene únicamente la solución trivial. El número de columnas de la matriz $M_{B,B'}(f)$ es $\dim V$, así que lo anterior ocurre si y solo si $\operatorname{rg} M_{B,B'}(f)=\dim V$.
     \end{proof}
+
+    \begin{corollary}
+        Si $f\colon V\to V'$ es un monomorfismo entonces $\dim V\leq\dim V'$.
+    \end{corollary}
 
 \end{frame}
 
@@ -194,6 +196,19 @@
     En particular, si $V$ tiene dimensión finita, $\im f$ también.
 \end{frame}
 
+\begin{frame}
+    \frametitle{Generadores de la imagen}
+
+    \begin{proposition}
+        Sea $f\colon V\to V'$ un homomorfismo entre espacios de dimensión finita, y sean $B$ y $B'$ bases de $V$ y $V'$. Entonces $\im f$ está formada por los vectores de $V'$ cuyas coordenadas respecto de $B'$ son combinaciones lineales de las columnas de $M_{B,B'}(f)$, es decir, $v\in\im f$ si y solo si el sistema $M_{B,B'}(f)x=v_{B'}$ es compatible.
+    \end{proposition}
+
+    \begin{proof}
+        Tenemos que $v\in \im f$ $\Leftrightarrow$ $v=f(u)$ para algún $u\in V$ $\Leftrightarrow$ $v_{B'}=f(u)_{B'}=M_{B,B'}(f)u_B$ $\Leftrightarrow$ el sistema $M_{B,B'}(f)x = v_{B'}$ es compatible.
+    \end{proof}
+
+\end{frame}
+
 
 \begin{frame}
     \frametitle{Dimensión de la imagen}
@@ -206,8 +221,13 @@
     \end{proposition}
 
     \begin{proof}
-        Las coordenadas respecto de $B'$ de las imágenes de los vectores de $B=\{u_1,\dots, u_r\}$ son las columnas de $M_{B,B'}(f)$. Para extraer una base de $\im f$ del conjunto de generadores $f(u_1),\ldots,f(u_r)$, escalonamos la matriz $M_{B,B'}(f)$ y tomamos las columnas correspondientes a los pivotes. Por tanto, la dimensión de $\im f$ es el número de pivotes, es decir, el rango de $M_{B,B'}(f)$.
+        Sea $B=\{u_1,\ldots,u_r\}$. Recordemos que $\im f=\langle f(u_1),\ldots,f(u_r)\rangle$.
+        Las coordenadas respecto de $B'$ de las imágenes de los vectores de $B$ son las columnas de $M_{B,B'}(f)$. Para extraer una base de $\im f$ del anterior conjunto de generadores escalonamos la matriz $M_{B,B'}(f)$ y tomamos los vectores correspondientes a los pivotes. Por tanto, la dimensión de $\im f$ es el número de pivotes, es decir, el rango de $M_{B,B'}(f)$.
     \end{proof}
+
+    \begin{corollary}
+        Si $f\colon V\to V'$ es un epimorfismo entonces $\dim V\geq\dim V'$.
+    \end{corollary}
 
 \end{frame}
 
@@ -325,7 +345,60 @@
 \end{frame}
 
 
-\begin{frame}[allowframebreaks, t]
+
+
+
+\begin{frame}[fragile, allowframebreaks, t]
+    \frametitle{Factorización a través de un cociente}
+
+    \begin{proposition}
+        Sea $f\colon V\to V'$ un homomorfismo y sea $W\subseteq V$ un
+        subespacio con $W\subseteq\ker f$. Existe un único homomorfismo
+        $\bar f\colon V/W\to V'$ tal que $\bar f\circ\pi=f$, donde
+        $\pi\colon V\to V/W$ es la proyección canónica:
+        \[
+            \begin{tikzcd}
+                V\arrow[r,"f"]\arrow[d,"\pi"'] & V'\\
+                V/W\arrow[ur,"\bar f"'] &
+            \end{tikzcd}
+        \]
+        Concretamente, $\bar f(u+W)=f(u)$.
+    \end{proposition}
+
+    \framebreak
+
+    \begin{proof}
+        \alert{Unicidad.} Si $\bar f\circ\pi=f$, entonces
+        $\bar f(u+W)=\bar f(\pi(u))=f(u)$ para todo $u\in V$. Como toda
+        clase de $V/W$ es de la forma $u+W$, $\bar f$ queda determinada.
+
+        \alert{Existencia.} Definimos $\bar f(u+W)=f(u)$. Hay que ver que
+        está bien definida: si $u+W=u'+W$, entonces $u-u'\in W\subseteq\ker f$,
+        luego $f(u)-f(u')=f(u-u')=0$, es decir, $f(u)=f(u')$. El valor no
+        depende del representante elegido.
+
+        \alert{Linealidad.} Para $u,u'\in V$ y $\lambda\in k$,
+        \[
+            \bar f\bigl((u+W)+(u'+W)\bigr)=f(u+u')=f(u)+f(u')
+            =\bar f(u+W)+\bar f(u'+W),
+        \]
+        \[
+            \bar f\bigl(\lambda(u+W)\bigr)=f(\lambda u)=\lambda f(u)
+            =\lambda\bar f(u+W).
+        \]
+        Por construcción, $\bar f(\pi(u))=\bar f(u+W)=f(u)$, es decir,
+        $\bar f\circ\pi=f$.
+    \end{proof}
+
+    \medskip
+
+    Un homomorfismo que se anula en $W$ \alert{pasa al cociente} $V/W$.
+    El caso $W=\ker f$ es el punto de partida del primer teorema de
+    isomorfía.
+\end{frame}
+
+
+\begin{frame}[fragile, allowframebreaks, t]
     \frametitle{Primer teorema de isomorfía}
 
     \begin{theorem}
@@ -335,66 +408,101 @@
             \qquad
             \bar f(u+\ker f)=f(u),
         \]
-        está bien definida y es un isomorfismo. En particular,
+        está bien definida y es un isomorfismo que hace conmutativo el
+        cuadrado
         \[
-            V/\ker f\cong\im f.
+            \begin{tikzcd}
+                V\arrow[r,"f"]\arrow[d,"\pi"'] & V'\\
+                V/\ker f\arrow[r,"\bar f","\cong"'] & \im f\arrow[u,hook,"\iota"']
+            \end{tikzcd}
         \]
+        es decir, $f=\iota\circ\bar f\circ\pi$, donde $\pi$ es la
+        proyección canónica e $\iota$ la inclusión. En particular,
+        $V/\ker f\cong\im f$.
     \end{theorem}
 
     \framebreak
 
     \begin{proof}
-        Escribamos $K=\ker f$. Por el lema, para todo $u,u'\in V$,
+        Escribamos $K=\ker f$. Aplicamos la proposición anterior con
+        $W=K$, lo cual es posible porque $K\subseteq\ker f$: la aplicación
+        $u+K\mapsto f(u)$ de $V/K$ en $V'$ está \alert{bien definida} y es
+        un \alert{homomorfismo}. Sus valores $f(u)$ están en $\im f$, así
+        que también define un homomorfismo $\bar f\colon V/K\to\im f$, pues
+        las operaciones de $\im f$ son las de $V'$. Además,
         \[
-            u+K=u'+K\iff f(u)=f(u').
+            \iota\bar f\pi(u)=\iota\bar f(u+K)=f(u)
+            \quad\text{para todo }u\in V,
         \]
-        La implicación ($\Rightarrow$) dice que $\bar f$ \alert{está bien
-        definida}: el valor $f(u)$ no depende del representante $u$ de la
-        clase. La implicación ($\Leftarrow$) dice que $\bar f$ es
-        \alert{inyectiva}.
+        luego el cuadrado conmuta. Falta ver que $\bar f$ es biyectiva.
 
-        \alert{Lineal.} Para $u,u'\in V$ y $\lambda\in k$,
-        \[
-            \bar f\bigl((u+K)+(u'+K)\bigr)=\bar f\bigl((u+u')+K\bigr)
-            =f(u+u')=\bar f(u+K)+\bar f(u'+K),
-        \]
-        \[
-            \bar f\bigl(\lambda(u+K)\bigr)=\bar f(\lambda u+K)
-            =f(\lambda u)=\lambda\bar f(u+K).
-        \]
+        \alert{Inyectiva.} Si $\bar f(u+K)=0$, entonces $f(u)=0$, es decir,
+        $u\in K$, y por tanto $u+K=K$, que es el vector nulo de $V/K$. Así,
+        $\ker\bar f=\{0\}$.
 
-        \alert{Sobreyectiva.} Todo elemento de $\im f$ es $f(u)=\bar f(u+K)$
-        para algún $u\in V$.
+        \alert{Sobreyectiva.} Todo elemento de $\im f$ es de la forma
+        $f(u)=\bar f(u+K)$ para algún $u\in V$.
+
+        Por tanto, $\bar f$ es un isomorfismo.
     \end{proof}
 \end{frame}
 
 
-\begin{frame}[fragile]
-    \frametitle{Factorización canónica de un homomorfismo}
+\begin{frame}
+    \frametitle{Ejemplo: la derivada}
 
-    Todo homomorfismo $f\colon V\to V'$ se descompone como
+    \begin{example}
+        Sea $D\colon\R_3[x]\to\R_2[x]$, $D(p)=p'$. Ya sabemos que
+        $\ker D=\langle 1\rangle$, el subespacio de los polinomios
+        constantes. Además, $D$ es sobreyectiva: todo
+        $q=b_0+b_1x+b_2x^2$ es la derivada de
+        $b_0x+\frac{b_1}{2}x^2+\frac{b_2}{3}x^3$.
+    \end{example}
+
+    Por el primer teorema de isomorfía,
     \[
-        \begin{tikzcd}[column sep=large]
-            V\arrow[rr,"f"]\arrow[dr,"\pi"'] & & V'\\
-            & V/\ker f\arrow[r,"\bar f"',"\cong"] & \im f\arrow[u,hook,"\iota"']
-        \end{tikzcd}
+        \bar D\colon\R_3[x]/\langle 1\rangle\xrightarrow{\;\cong\;}\R_2[x],
+        \qquad p+\langle 1\rangle\longmapsto p'.
     \]
-    es decir, $f=\iota\circ\bar f\circ\pi$, donde
+
     \begin{itemize}
-        \item $\pi$ es la proyección canónica, \alert{sobreyectiva};
-        \item $\bar f$ es un \alert{isomorfismo};
-        \item $\iota$ es la inclusión, \alert{inyectiva}.
+        \item Dos polinomios están en la misma clase si y solo si se
+        diferencian en una constante, es decir, si y solo si tienen la
+        \alert{misma derivada}.
+        \item El isomorfismo inverso lleva $q$ a la clase formada por
+        \alert{todas sus primitivas}: $\bar D^{-1}(q)=P+\langle 1\rangle$,
+        donde $P$ es cualquier primitiva de $q$.
     \end{itemize}
-
-    \medskip
-
-    En efecto, $\iota\bar f\pi(u)=\iota\bar f(u+\ker f)=f(u)$.
-
-    \medskip
-
-    Así, \alert{todo} homomorfismo es, salvo isomorfismo, una proyección
-    sobre un cociente seguida de una inclusión.
 \end{frame}
+
+
+\begin{frame}
+    \frametitle{Ejemplo: evaluar en dos puntos}
+
+    \begin{example}
+        Sea $f\colon\R_3[x]\to\R^2$, $f(p)=\bigl(p(0),p(1)\bigr)$, que es
+        un homomorfismo.
+    \end{example}
+
+    \alert{Imagen.} $f(1)=(1,1)$ y $f(x)=(0,1)$ son linealmente
+    independientes, luego generan $\R^2$: $f$ es sobreyectiva.
+
+    \alert{Núcleo.} Si $p=a_0+a_1x+a_2x^2+a_3x^3$, entonces
+    $p(0)=a_0$ y $p(1)=a_0+a_1+a_2+a_3$. Por tanto,
+    \[
+        p\in\ker f\iff a_0=0\ \text{ y }\ a_1+a_2+a_3=0,
+    \]
+    sistema escalonado con $a_2,a_3$ libres y $a_1=-a_2-a_3$, así que
+    $p=a_2(x^2-x)+a_3(x^3-x)$ y $\ker f=\langle x^2-x,\ x^3-x\rangle$.
+
+    \alert{Conclusión.} Por el primer teorema de isomorfía,
+    \[
+        \R_3[x]/\langle x^2-x,\ x^3-x\rangle\cong\R^2,
+    \]
+    y dos polinomios están en la misma clase si y solo si toman los
+    \alert{mismos valores en $0$ y en $1$}.
+\end{frame}
+
 
 
 \begin{frame}
@@ -425,64 +533,6 @@
 \end{frame}
 
 
-\begin{frame}
-    \frametitle{Núcleo e imagen en coordenadas}
-
-    \begin{proposition}
-        Sea $f\colon V\to V'$ un homomorfismo, $B$ y $B'$ bases de $V$ y
-        $V'$, y $A=M_{B,B'}(f)$. Entonces
-        \begin{enumerate}[(1)]
-            \item $u\in\ker f\iff Au_B=0$;
-            \item $w\in\im f\iff w_{B'}$ es combinación lineal de las
-            columnas de $A$.
-        \end{enumerate}
-        Por tanto, $\dim\im f=\rg A$.
-    \end{proposition}
-
-    \begin{proof}
-        \alert{(1)} $f(u)=0\iff f(u)_{B'}=0\iff Au_B=0$, porque $c_{B'}$ es
-        inyectiva y $0_{B'}=0$.
-
-        \alert{(2)} Si $w=f(u)$, entonces $w_{B'}=Au_B$ es una combinación
-        lineal de las columnas de $A$. Recíprocamente, si $w_{B'}=Ax$,
-        como $c_B$ es sobreyectiva, $x=u_B$ para algún $u\in V$, y
-        $f(u)_{B'}=Ax=w_{B'}$, luego $w=f(u)\in\im f$.
-
-        Por (2), $c_{B'}$ lleva $\im f$ isomórficamente sobre el espacio
-        generado por las columnas de $A$, cuya dimensión es $\rg A$
-        (Tema~3).
-    \end{proof}
-\end{frame}
-
-
-\begin{frame}
-    \frametitle{Cálculo de bases del núcleo y de la imagen}
-
-    Sea $A=M_{B,B'}(f)$, con $B=\{v_1,\ldots,v_n\}$ y $B'=\{v'_1,\ldots,v'_m\}$.
-    Escalonamos $A$.
-
-    \begin{itemize}
-        \item \alert{Núcleo.} Resolvemos $Ax=0$ (Tema~1). Si
-        $x^{(1)},\ldots,x^{(s)}$ es una base de las soluciones,
-        \[
-            u^{(i)}=x^{(i)}_1v_1+\cdots+x^{(i)}_nv_n,
-            \qquad i=1,\ldots,s,
-        \]
-        es una base de $\ker f$, y $s=n-\rg A$.
-        \item \alert{Imagen.} Si las columnas $j_1,\ldots,j_r$ de una forma
-        escalonada de $A$ tienen pivote, los vectores
-        \[
-            f(v_{j_1}),\ \ldots,\ f(v_{j_r})
-        \]
-        (cuyas coordenadas en $B'$ son esas columnas de $A$) forman una
-        base de $\im f$, y $r=\rg A$.
-    \end{itemize}
-
-    \medskip
-
-    Se trabaja en coordenadas con los métodos de los Temas~1 y~3, y se
-    vuelve a $V$ y a $V'$ mediante $c_B^{-1}$ y $c_{B'}^{-1}$.
-\end{frame}
 
 
 \begin{frame}[allowframebreaks, t]
@@ -596,35 +646,6 @@
 \end{frame}
 
 
-\begin{frame}
-    \frametitle{Inyectividad, sobreyectividad y dimensión}
-
-    \begin{corollary}
-        Sea $f\colon V\to V'$ un homomorfismo entre espacios de dimensión
-        finita.
-        \begin{enumerate}[(1)]
-            \item Si $f$ es inyectiva, $\dim V\leq\dim V'$. Si $f$ es
-            sobreyectiva, $\dim V\geq\dim V'$.
-            \item Si $\dim V=\dim V'$, son equivalentes: $f$ es
-            inyectiva; $f$ es sobreyectiva; $f$ es un isomorfismo.
-        \end{enumerate}
-    \end{corollary}
-
-    \begin{proof}
-        \alert{(1)} Si $f$ es inyectiva, $\ker f=\{0\}$ y
-        $\dim V=\dim\im f\leq\dim V'$. Si es sobreyectiva,
-        $\dim V=\dim\ker f+\dim V'\geq\dim V'$.
-
-        \alert{(2)} Sea $n=\dim V=\dim V'$. Entonces
-        \begin{align*}
-            f\text{ inyectiva}&\iff\dim\ker f=0\iff\dim\im f=n\\
-            &\iff\im f=V'\iff f\text{ sobreyectiva},
-        \end{align*}
-        donde usamos que un subespacio de $V'$ de dimensión $n=\dim V'$
-        es $V'$ (Tema~3).
-    \end{proof}
-\end{frame}
-
 
 \begin{frame}
     \frametitle{Consecuencias y contraejemplos en dimensión infinita}
@@ -645,64 +666,6 @@
 \end{frame}
 
 
-\begin{frame}
-    \frametitle{Clasificación de los espacios de dimensión finita}
-
-    \begin{theorem}
-        Sean $V$ y $V'$ espacios vectoriales de dimensión finita sobre
-        $k$. Entonces
-        \[
-            V\cong V'\iff\dim V=\dim V'.
-        \]
-        En particular, si $\dim V=n$, entonces $V\cong k^n$.
-    \end{theorem}
-
-    \begin{proof}
-        ($\Rightarrow$) Un isomorfismo lleva una base de $V$ a una base de
-        $V'$ con el mismo número de vectores.
-
-        ($\Leftarrow$) Sean $B$ y $B'$ bases de $V$ y $V'$, ambas con
-        $n$ vectores. Las aplicaciones de coordenadas son isomorfismos
-        $c_B\colon V\to k^n$ y $c_{B'}\colon V'\to k^n$, luego
-        $c_{B'}^{-1}\circ c_B\colon V\to V'$ es un isomorfismo.
-    \end{proof}
-
-    \medskip
-
-    La dimensión es el \alert{único} invariante de un espacio vectorial de
-    dimensión finita salvo isomorfismo: por ejemplo,
-    $\R_3[x]\cong M_2(\R)\cong\R^4$.
-\end{frame}
-
-
-\begin{frame}
-    \frametitle{Las fibras de un homomorfismo}
-
-    \begin{proposition}
-        Sea $f\colon V\to V'$ un homomorfismo y $w\in V'$.
-        \begin{itemize}
-            \item Si $w\notin\im f$, la ecuación $f(u)=w$ no tiene solución.
-            \item Si $w=f(u_0)\in\im f$, el conjunto de soluciones es
-            \[
-                f^{-1}(w)=\{u\in V:\ f(u)=w\}=u_0+\ker f.
-            \]
-        \end{itemize}
-    \end{proposition}
-
-    \begin{proof}
-        Si $f(u_0)=w$, entonces
-        \[
-            f(u)=w\iff f(u)=f(u_0)\iff u-u_0\in\ker f
-            \iff u\in u_0+\ker f.\qedhere
-        \]
-    \end{proof}
-
-    \medskip
-
-    Es el resultado del Tema~1: \alert{la solución general de un sistema
-    es una solución particular más la solución general del sistema
-    homogéneo}. Las fibras de $f$ son las clases módulo $\ker f$.
-\end{frame}
 
 
 \begin{frame}
