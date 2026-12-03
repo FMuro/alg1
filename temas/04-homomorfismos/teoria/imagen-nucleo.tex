@@ -86,7 +86,7 @@
     \end{proposition}
 
     \begin{proof}
-        Tenemos que $u\in\ker f$ $\Leftrightarrow$ $f(u)=0$ $\Leftrightarrow$ $f(u)_{B'}=M_{B,B'}(f)u_B=0$.
+        Sea $u\in V$. Tenemos que $u\in\ker f$ $\Leftrightarrow$ $f(u)=0$ $\Leftrightarrow$ $f(u)_{B'}=M_{B,B'}(f)u_B=0$.
     \end{proof}
 
 \end{frame}
@@ -358,18 +358,16 @@
         $\pi\colon V\to V/W$ es la proyección canónica:
         \[
             \begin{tikzcd}
-                V\arrow[r,"f"]\arrow[d,"\pi"'] & V'\\
+                V\arrow[r,"f"]\arrow[d,"\pi"', two heads] & V'\\
                 V/W\arrow[ur,"\bar f"'] &
             \end{tikzcd}
         \]
         Concretamente, $\bar f(u+W)=f(u)$.
     \end{proposition}
 
-    \framebreak
-
     \begin{proof}
         \alert{Unicidad.} Si $\bar f\circ\pi=f$, entonces
-        $\bar f(u+W)=\bar f(\pi(u))=f(u)$ para todo $u\in V$. Como toda
+        $\bar f(u+W)=\bar f(\pi(u))=(\bar f\circ\pi)(u)=f(u)$ para todo $u\in V$. Como toda
         clase de $V/W$ es de la forma $u+W$, $\bar f$ queda determinada.
 
         \alert{Existencia.} Definimos $\bar f(u+W)=f(u)$. Hay que ver que
@@ -378,15 +376,13 @@
         depende del representante elegido.
 
         \alert{Linealidad.} Para $u,u'\in V$ y $\lambda\in k$,
-        \[
-            \bar f\bigl((u+W)+(u'+W)\bigr)=f(u+u')=f(u)+f(u')
-            =\bar f(u+W)+\bar f(u'+W),
-        \]
-        \[
-            \bar f\bigl(\lambda(u+W)\bigr)=f(\lambda u)=\lambda f(u)
-            =\lambda\bar f(u+W).
-        \]
-        Por construcción, $\bar f(\pi(u))=\bar f(u+W)=f(u)$, es decir,
+        \begin{align*}
+            \bar f\bigl((u+W)+(u'+W)\bigr)&=\bar f((u+u')+W)  & \bar f\bigl(\lambda(u+W)\bigr)&=\bar f((\lambda u)+W)\\
+            &=f(u+u')  & &=f(\lambda u)\\
+            &=f(u)+f(u')                              & &=\lambda f(u)\\
+            &=\bar f(u+W)+\bar f(u'+W).               & &=\lambda\bar f(u+W).
+        \end{align*}
+        Por construcción, $(\bar f\circ\pi)(u)=\bar f(\pi(u))=\bar f(u+W)=f(u)$, es decir,
         $\bar f\circ\pi=f$.
     \end{proof}
 
@@ -402,22 +398,18 @@
     \frametitle{Primer teorema de isomorfía}
 
     \begin{theorem}
-        Sea $f\colon V\to V'$ un homomorfismo. La aplicación
-        \[
-            \bar f\colon V/\ker f\longrightarrow\im f,
-            \qquad
-            \bar f(u+\ker f)=f(u),
-        \]
-        está bien definida y es un isomorfismo que hace conmutativo el
+        Sea $f\colon V\to V'$ un homomorfismo. Existe un único homomorfismo
+        $\bar f\colon V/\ker f\to\im f$
+        que hace conmutativo el
         cuadrado
         \[
             \begin{tikzcd}
-                V\arrow[r,"f"]\arrow[d,"\pi"'] & V'\\
+                V\arrow[r,"f"]\arrow[d,"\pi"', two heads] & V'\\
                 V/\ker f\arrow[r,"\bar f","\cong"'] & \im f\arrow[u,hook,"\iota"']
             \end{tikzcd}
         \]
         es decir, $f=\iota\circ\bar f\circ\pi$, donde $\pi$ es la
-        proyección canónica e $\iota$ la inclusión. En particular,
+        proyección canónica e $\iota$ la inclusión. El homomorfismo $\bar f$ está dado por $\bar f(u+\ker f)=f(u)$. Además, $\bar f$ es un isomorfismo. En particular,
         $V/\ker f\cong\im f$.
     \end{theorem}
 
@@ -426,7 +418,7 @@
     \begin{proof}
         Escribamos $K=\ker f$. Aplicamos la proposición anterior con
         $W=K$, lo cual es posible porque $K\subseteq\ker f$: la aplicación
-        $u+K\mapsto f(u)$ de $V/K$ en $V'$ está \alert{bien definida} y es
+        $V/K\to V'\colon u+K\mapsto f(u)$ está \alert{bien definida} y es
         un \alert{homomorfismo}. Sus valores $f(u)$ están en $\im f$, así
         que también define un homomorfismo $\bar f\colon V/K\to\im f$, pues
         las operaciones de $\im f$ son las de $V'$. Además,
@@ -449,63 +441,6 @@
 
 
 \begin{frame}
-    \frametitle{Ejemplo: la derivada}
-
-    \begin{example}
-        Sea $D\colon\R_3[x]\to\R_2[x]$, $D(p)=p'$. Ya sabemos que
-        $\ker D=\langle 1\rangle$, el subespacio de los polinomios
-        constantes. Además, $D$ es sobreyectiva: todo
-        $q=b_0+b_1x+b_2x^2$ es la derivada de
-        $b_0x+\frac{b_1}{2}x^2+\frac{b_2}{3}x^3$.
-    \end{example}
-
-    Por el primer teorema de isomorfía,
-    \[
-        \bar D\colon\R_3[x]/\langle 1\rangle\xrightarrow{\;\cong\;}\R_2[x],
-        \qquad p+\langle 1\rangle\longmapsto p'.
-    \]
-
-    \begin{itemize}
-        \item Dos polinomios están en la misma clase si y solo si se
-        diferencian en una constante, es decir, si y solo si tienen la
-        \alert{misma derivada}.
-        \item El isomorfismo inverso lleva $q$ a la clase formada por
-        \alert{todas sus primitivas}: $\bar D^{-1}(q)=P+\langle 1\rangle$,
-        donde $P$ es cualquier primitiva de $q$.
-    \end{itemize}
-\end{frame}
-
-
-\begin{frame}
-    \frametitle{Ejemplo: evaluar en dos puntos}
-
-    \begin{example}
-        Sea $f\colon\R_3[x]\to\R^2$, $f(p)=\bigl(p(0),p(1)\bigr)$, que es
-        un homomorfismo.
-    \end{example}
-
-    \alert{Imagen.} $f(1)=(1,1)$ y $f(x)=(0,1)$ son linealmente
-    independientes, luego generan $\R^2$: $f$ es sobreyectiva.
-
-    \alert{Núcleo.} Si $p=a_0+a_1x+a_2x^2+a_3x^3$, entonces
-    $p(0)=a_0$ y $p(1)=a_0+a_1+a_2+a_3$. Por tanto,
-    \[
-        p\in\ker f\iff a_0=0\ \text{ y }\ a_1+a_2+a_3=0,
-    \]
-    sistema escalonado con $a_2,a_3$ libres y $a_1=-a_2-a_3$, así que
-    $p=a_2(x^2-x)+a_3(x^3-x)$ y $\ker f=\langle x^2-x,\ x^3-x\rangle$.
-
-    \alert{Conclusión.} Por el primer teorema de isomorfía,
-    \[
-        \R_3[x]/\langle x^2-x,\ x^3-x\rangle\cong\R^2,
-    \]
-    y dos polinomios están en la misma clase si y solo si toman los
-    \alert{mismos valores en $0$ y en $1$}.
-\end{frame}
-
-
-
-\begin{frame}
     \frametitle{Teorema de la dimensión}
 
     \begin{corollary}
@@ -521,215 +456,12 @@
         espacios isomorfos de dimensión finita tienen la misma dimensión.
         Por tanto,
         \[
-            \dim\im f=\dim V/\ker f=\dim V-\dim\ker f
+            \dim\im f=\dim V/\ker f=\dim V-\dim\ker f.\qedhere
         \]
-        (Tema~3), es decir, $\dim V=\dim\ker f+\dim\im f$.
     \end{proof}
 
     \medskip
 
     El teorema es una versión abstracta de
     $\dim\{Ax=0\}=n-\rg A$ (Tema~3).
-\end{frame}
-
-
-
-
-\begin{frame}[allowframebreaks, t]
-    \frametitle{Ejemplo: núcleo e imagen de un homomorfismo de $\R^4$ en $\R^3$}
-
-    \begin{example}
-        Sea $f\colon\R^4\to\R^3$,
-        \[
-            f(u_1,u_2,u_3,u_4)=(u_1+2u_2+u_4,\ 2u_1+4u_2+u_3+3u_4,\ u_1+2u_2+u_3+2u_4).
-        \]
-        Calculemos bases de $\ker f$ e $\im f$.
-    \end{example}
-
-    Con las bases canónicas, la matriz de $f$ es
-    \[
-        A=\begin{pmatrix}
-            1&2&0&1\\2&4&1&3\\1&2&1&2
-        \end{pmatrix}
-        \xrightarrow[\;F_3-F_1\;]{\;F_2-2F_1\;}
-        \begin{pmatrix}
-            1&2&0&1\\0&0&1&1\\0&0&1&1
-        \end{pmatrix}
-        \xrightarrow{\;F_3-F_2\;}
-        \begin{pmatrix}
-            \alert{1}&2&0&1\\0&0&\alert{1}&1\\0&0&0&0
-        \end{pmatrix}.
-    \]
-
-    \framebreak
-
-    Hay pivotes en las columnas $1$ y $3$, luego $\dim\im f=2$.
-
-    \medskip
-
-    \alert{Imagen.} Una base es $\{f(e_1),f(e_3)\}=\{(1,2,1),(0,1,1)\}$,
-    las columnas $1$ y $3$ de $A$.
-
-    \medskip
-
-    \alert{Núcleo.} El sistema $Au=0$ equivale a $u_1+2u_2+u_4=0$,
-    $u_3+u_4=0$. Con $u_2=s$ y $u_4=t$ libres,
-    \[
-        u=(-2s-t,\ s,\ -t,\ t)=s(-2,1,0,0)+t(-1,0,-1,1),
-    \]
-    así que $\{(-2,1,0,0),(-1,0,-1,1)\}$ es una base de $\ker f$.
-
-    \medskip
-
-    Comprobación del teorema de la dimensión: $4=2+2$.
-\end{frame}
-
-
-\begin{frame}
-    \frametitle{Ejemplo: la diferencia finita de polinomios}
-
-    \begin{example}
-        Sea $\Delta\colon\R_2[x]\to\R_2[x]$, $\Delta(p)(x)=p(x+1)-p(x)$.
-        Calculemos $\ker\Delta$ e $\im\Delta$.
-    \end{example}
-
-    Como $\Delta(1)=0$, $\Delta(x)=1$ y $\Delta(x^2)=1+2x$, la matriz
-    en $B=\{1,x,x^2\}$ es
-    \[
-        A=\begin{pmatrix}0&1&1\\0&0&2\\0&0&0\end{pmatrix},
-    \]
-    que ya está escalonada, con pivotes en las columnas $2$ y $3$.
-
-    \medskip
-
-    \alert{Núcleo.} $Au=0$ da $u_2=u_3=0$ con $u_1$ libre:
-    $\ker\Delta=\langle1\rangle$, los polinomios constantes.
-
-    \medskip
-
-    \alert{Imagen.} Una base es $\{\Delta(x),\Delta(x^2)\}=\{1,\,1+2x\}$,
-    luego $\im\Delta=\langle1,x\rangle=\R_1[x]$.
-
-    \medskip
-
-    Se cumple $3=1+2$.
-\end{frame}
-
-
-\begin{frame}
-    \frametitle{Ejemplo: el conmutador con una matriz diagonal}
-
-    \begin{example}
-        Sea $T=\begin{pmatrix}1&0\\0&2\end{pmatrix}$ y
-        $f\colon M_2(\R)\to M_2(\R)$, $f(X)=TX-XT$. Calculemos su núcleo
-        y su imagen.
-    \end{example}
-
-    Si $X=\begin{pmatrix}a&b\\c&d\end{pmatrix}$, entonces
-    \[
-        TX-XT=\begin{pmatrix}a&b\\2c&2d\end{pmatrix}
-        -\begin{pmatrix}a&2b\\c&2d\end{pmatrix}
-        =\begin{pmatrix}0&-b\\c&0\end{pmatrix}.
-    \]
-    Por tanto, $f(X)=0$ si y solo si $b=c=0$, y
-    \[
-        \ker f=\{\text{matrices diagonales}\}=\langle E_{11},E_{22}\rangle,
-        \qquad
-        \im f=\langle E_{12},E_{21}\rangle.
-    \]
-
-    \medskip
-
-    Aquí $\dim\ker f=\dim\im f=2$ y $M_2(\R)=\ker f\oplus\im f$. Pero esto
-    \alert{no} ocurre en general: para $D\colon\R_2[x]\to\R_2[x]$,
-    $\ker D=\langle1\rangle\subseteq\im D=\langle1,x\rangle$.
-\end{frame}
-
-
-
-\begin{frame}
-    \frametitle{Consecuencias y contraejemplos en dimensión infinita}
-
-    \begin{example}
-        \begin{enumerate}
-            \item Ningún homomorfismo $\R^3\to\R^2$ es inyectivo, y ninguno
-            $\R^2\to\R^3$ es sobreyectivo.
-            \item Para ver que un endomorfismo de $k^n$, de $k_n[x]$ o de
-            $M_n(k)$ es un isomorfismo, \alert{basta} ver que es
-            inyectivo: por ejemplo, $\Delta\colon\R_2[x]\to\R_2[x]$ no es
-            un isomorfismo porque $\Delta(1)=0$.
-            \item En dimensión infinita (2) \alert{falla}:
-            $D\colon\R[x]\to\R[x]$ es sobreyectiva pero no inyectiva, y
-            $p\mapsto xp$ es inyectiva pero no sobreyectiva.
-        \end{enumerate}
-    \end{example}
-\end{frame}
-
-
-
-
-\begin{frame}
-    \frametitle{Ejemplo: resolver $f(u)=w$}
-
-    \begin{example}
-        Sea $f\colon\R^4\to\R^3$ el homomorfismo de antes. Resolvamos
-        $f(u)=(1,3,2)$.
-    \end{example}
-
-    Escalonamos la matriz ampliada $(A\mid w)$:
-    \[
-        \left(\begin{array}{cccc|c}
-            1&2&0&1&1\\2&4&1&3&3\\1&2&1&2&2
-        \end{array}\right)
-        \xrightarrow[\;F_3-F_1\;]{\;F_2-2F_1\;}
-        \left(\begin{array}{cccc|c}
-            1&2&0&1&1\\0&0&1&1&1\\0&0&1&1&1
-        \end{array}\right)
-        \xrightarrow{\;F_3-F_2\;}
-        \left(\begin{array}{cccc|c}
-            1&2&0&1&1\\0&0&1&1&1\\0&0&0&0&0
-        \end{array}\right).
-    \]
-    Una solución particular es $u_0=(1,0,1,0)=e_1+e_3$ (pues
-    $f(e_1)+f(e_3)=(1,2,1)+(0,1,1)=(1,3,2)$), y por tanto
-    \[
-        f^{-1}(1,3,2)=(1,0,1,0)+\langle(-2,1,0,0),(-1,0,-1,1)\rangle.
-    \]
-
-    \medskip
-
-    En cambio, $f(u)=(1,0,0)$ no tiene solución, porque
-    $(1,0,0)\notin\im f=\langle(1,2,1),(0,1,1)\rangle$.
-\end{frame}
-
-
-\begin{frame}[allowframebreaks, t]
-    \frametitle{Todo subespacio es un núcleo y una imagen}
-
-    \begin{proposition}
-        Sea $U$ un subespacio de $V$, con $V$ de dimensión finita.
-        \begin{enumerate}[(1)]
-            \item $U$ es el \alert{núcleo} de un homomorfismo: $U=\ker\pi$,
-            donde $\pi\colon V\to V/U$ es la proyección canónica.
-            \item $U$ es la \alert{imagen} de un homomorfismo inyectivo: si
-            $\{u_1,\ldots,u_m\}$ es una base de $U$,
-            \[
-                g\colon k^m\to V,\qquad
-                g(\lambda_1,\ldots,\lambda_m)=\lambda_1u_1+\cdots+\lambda_mu_m,
-            \]
-            cumple $\im g=U$ y $\ker g=\{0\}$.
-        \end{enumerate}
-    \end{proposition}
-
-    \begin{proof}
-        (1) es el ejemplo de $\pi$. En (2), $\im g=\langle u_1,\ldots,u_m\rangle=U$
-        y, como $u_1,\ldots,u_m$ son independientes, $g(\lambda)=0$ implica
-        $\lambda=0$.
-    \end{proof}
-
-    \medskip
-
-    Así, una \alert{parametrización} de $U$ es un homomorfismo inyectivo
-    con imagen $U$ (ecuaciones paramétricas), y unas \alert{ecuaciones
-    implícitas} son las que definen $U$ como núcleo.
 \end{frame}
