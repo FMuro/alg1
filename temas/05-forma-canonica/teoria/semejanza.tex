@@ -1,0 +1,183 @@
+% Matrices semejantes y endomorfismos diagonalizables
+
+\begin{frame}
+    \frametitle{Un endomorfismo que se simplifica al cambiar de base}
+
+    En el Tema~4 vimos que el endomorfismo $f\colon\R^2\to\R^2$,
+    $f(u_1,u_2)=(2u_1+u_2,u_1+2u_2)$, tiene matrices
+    \[
+        M_{C,C}(f)=\begin{pmatrix}2&1\\1&2\end{pmatrix},
+        \qquad
+        M_{B,B}(f)=\begin{pmatrix}3&0\\0&1\end{pmatrix},
+    \]
+    respecto de la base canónica $C$ y de la base $B=\{(1,1),(1,-1)\}$.
+
+    \medskip
+
+    La segunda es \alert{diagonal}: en la base $B$, $f$ se limita a
+    multiplicar el primer vector por $3$ y a dejar fijo el segundo,
+    \[
+        f(1,1)=(3,3)=3\,(1,1),\qquad f(1,-1)=(1,-1).
+    \]
+
+    \medskip
+
+    En este tema nos preguntamos: dado un endomorfismo, ¿existe una base
+    en la que su matriz sea diagonal? Y, si existe, ¿cómo se encuentra?
+\end{frame}
+
+
+\begin{frame}
+    \frametitle{Endomorfismos y cambio de base}
+
+    Sea $f\colon V\to V$ un endomorfismo de un espacio de dimensión finita
+    y sean $B$ y $C$ bases de $V$. La fórmula del cambio de base del
+    Tema~4, con las mismas bases en el dominio y en el codominio, da
+    \[
+        M_{C,C}(f)=M(B,C)\,M_{B,B}(f)\,M(C,B).
+    \]
+    Como $M(B,C)=M(C,B)^{-1}$, si llamamos $P=M(C,B)$ obtenemos
+    \[
+        M_{C,C}(f)=P^{-1}\,M_{B,B}(f)\,P.
+    \]
+    Recordemos que las columnas de $P=M(C,B)$ son las coordenadas en la
+    base $B$ de los vectores de $C$.
+
+    \medskip
+
+    Este tipo de relación entre dos matrices cuadradas merece un nombre.
+\end{frame}
+
+
+\begin{frame}
+    \frametitle{Matrices semejantes}
+
+    \begin{definition}
+        Dos matrices $A,A'\in M_n(k)$ son \alert{semejantes} si existe una
+        matriz invertible $P\in M_n(k)$ tal que
+        \[
+            A'=P^{-1}AP.
+        \]
+    \end{definition}
+
+    \medskip
+
+    La semejanza es una relación de equivalencia en $M_n(k)$:
+    \begin{itemize}
+        \item $A=I_n^{-1}AI_n$;
+        \item si $A'=P^{-1}AP$, entonces $A=PA'P^{-1}=(P^{-1})^{-1}A'P^{-1}$;
+        \item si $A'=P^{-1}AP$ y $A''=Q^{-1}A'Q$, entonces
+        $A''=Q^{-1}P^{-1}APQ=(PQ)^{-1}A(PQ)$.
+    \end{itemize}
+\end{frame}
+
+
+\begin{frame}[allowframebreaks, t]
+    \frametitle{Matrices semejantes y endomorfismos}
+
+    \begin{proposition}
+        Sea $f\colon V\to V$ un endomorfismo, $\dim V=n$, y sea $B$ una base
+        de $V$ con $A=M_{B,B}(f)$. Una matriz $A'\in M_n(k)$ es semejante
+        a $A$ si y solo si existe una base $C$ de $V$ tal que
+        $A'=M_{C,C}(f)$.
+    \end{proposition}
+
+    En otras palabras, dos matrices son semejantes si y solo si
+    representan al \alert{mismo endomorfismo} en dos bases, quizá
+    distintas.
+
+    \framebreak
+
+    \begin{proof}
+        ($\Leftarrow$) Es la fórmula anterior: $M_{C,C}(f)=P^{-1}AP$ con
+        $P=M(C,B)$ invertible.
+
+        \medskip
+
+        ($\Rightarrow$) Sea $A'=P^{-1}AP$ con $P$ invertible. Sean
+        $w_1,\ldots,w_n\in V$ los vectores cuyas coordenadas en $B$ son las
+        columnas de $P$. Como $P$ es invertible, sus columnas son
+        linealmente independientes, y como la aplicación de coordenadas
+        $c_B$ es un isomorfismo, también lo son $w_1,\ldots,w_n$. Al ser $n$
+        vectores independientes en un espacio de dimensión $n$, forman una
+        base $C=\{w_1,\ldots,w_n\}$ de $V$.
+
+        Por construcción, $M(C,B)=P$, y la fórmula del cambio de base da
+        \[
+            M_{C,C}(f)=M(C,B)^{-1}\,M_{B,B}(f)\,M(C,B)=P^{-1}AP=A'.
+            \qedhere
+        \]
+    \end{proof}
+\end{frame}
+
+
+\begin{frame}
+    \frametitle{Endomorfismos y matrices diagonalizables}
+
+    \begin{definition}
+        \begin{itemize}
+            \item Un endomorfismo $f\colon V\to V$ de un espacio de
+            dimensión finita es \alert{diagonalizable} si existe una base
+            $B$ de $V$ tal que $M_{B,B}(f)$ es una matriz diagonal.
+            \item Una matriz $A\in M_n(k)$ es \alert{diagonalizable} si es
+            semejante a una matriz diagonal, es decir, si existe $P$
+            invertible tal que $P^{-1}AP$ es diagonal.
+        \end{itemize}
+    \end{definition}
+
+    \medskip
+
+    Diagonalizar $A$ significa encontrar tal $P$ y la matriz diagonal
+    $D=P^{-1}AP$.
+\end{frame}
+
+
+\begin{frame}
+    \frametitle{Las dos nociones son la misma}
+
+    \begin{proposition}
+        Sea $f\colon V\to V$ un endomorfismo y $B$ una base de $V$. Entonces
+        $f$ es diagonalizable si y solo si la matriz $M_{B,B}(f)$ es
+        diagonalizable.
+
+        En particular, $A\in M_n(k)$ es diagonalizable si y solo si lo es
+        el endomorfismo $f_A\colon k^n\to k^n$, $f_A(u)=Au$.
+    \end{proposition}
+
+    \begin{proof}
+        Por la proposición anterior, las matrices semejantes a $M_{B,B}(f)$
+        son exactamente las matrices $M_{C,C}(f)$ de $f$ en las distintas
+        bases $C$ de $V$. Así, alguna de ellas es diagonal si y solo si
+        $f$ es diagonalizable. La segunda afirmación es el caso
+        $f=f_A$, con $B$ la base canónica, pues entonces $M_{B,B}(f_A)=A$.
+    \end{proof}
+\end{frame}
+
+
+\begin{frame}
+    \frametitle{Ejemplo: una matriz diagonalizable}
+
+    \begin{example}
+        La matriz $A=\begin{pmatrix}2&1\\1&2\end{pmatrix}\in M_2(\R)$ es
+        diagonalizable: con
+        \[
+            P=\begin{pmatrix}1&1\\1&-1\end{pmatrix},\qquad
+            P^{-1}=\frac12\begin{pmatrix}1&1\\1&-1\end{pmatrix},
+        \]
+        se tiene
+        \[
+            P^{-1}AP=\frac12\begin{pmatrix}1&1\\1&-1\end{pmatrix}
+            \begin{pmatrix}2&1\\1&2\end{pmatrix}
+            \begin{pmatrix}1&1\\1&-1\end{pmatrix}
+            =\begin{pmatrix}3&0\\0&1\end{pmatrix}.
+        \]
+    \end{example}
+
+    Las columnas de $P$ son los vectores de la base $B=\{(1,1),(1,-1)\}$
+    del primer ejemplo: $P=M(B,C)$, con $C$ la base canónica.
+
+    \medskip
+
+    De momento, $P$ ha aparecido sin explicación. Nuestro objetivo es dar
+    un método para encontrarla, o para decidir que no existe.
+\end{frame}

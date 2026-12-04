@@ -1,0 +1,378 @@
+% Valores y vectores propios
+
+\begin{frame}
+    \frametitle{Qué significa que la matriz sea diagonal}
+
+    Sea $f\colon V\to V$ un endomorfismo y $B=\{v_1,\ldots,v_n\}$ una base
+    de $V$. La columna $j$ de $M_{B,B}(f)$ es $f(v_j)_B$, así que
+    \[
+        M_{B,B}(f)=
+        \begin{pmatrix}
+            \lambda_1&0&\cdots&0\\
+            0&\lambda_2&\cdots&0\\
+            \vdots&\vdots&\ddots&\vdots\\
+            0&0&\cdots&\lambda_n
+        \end{pmatrix}
+        \quad\Longleftrightarrow\quad
+        f(v_j)=\lambda_jv_j\ \text{ para } j=1,\ldots,n.
+    \]
+
+    \medskip
+
+    Por tanto, diagonalizar $f$ consiste en encontrar una base formada por
+    vectores que $f$ transforma en \alert{múltiplos de sí mismos}.
+\end{frame}
+
+
+\begin{frame}
+    \frametitle{Valores y vectores propios}
+
+    \begin{definition}
+        Sea $f\colon V\to V$ un endomorfismo. Un escalar $\lambda\in k$ es un
+        \alert{valor propio} de $f$ si existe un vector $u\in V$,
+        $u\neq0$, tal que
+        \[
+            f(u)=\lambda u.
+        \]
+        Un tal vector $u\neq0$ se llama \alert{vector propio} de $f$ de valor
+        propio $\lambda$.
+
+        Los valores y vectores propios de una matriz $A\in M_n(k)$ son los
+        de $f_A$: $\lambda$ es valor propio de $A$ si $Au=\lambda u$ para
+        algún $u\in k^n$, $u\neq0$.
+    \end{definition}
+
+    \medskip
+
+    También se dice \alert{autovalor} y \alert{autovector}. La condición
+    $u\neq0$ es esencial: $f(0)=0=\lambda\cdot0$ para todo $\lambda\in k$.
+\end{frame}
+
+
+\begin{frame}[allowframebreaks, t]
+    \frametitle{Diagonalizar es encontrar una base de vectores propios}
+
+    \begin{theorem}
+        Un endomorfismo $f\colon V\to V$ de un espacio de dimensión finita es
+        diagonalizable si y solo si existe una base de $V$ formada por
+        vectores propios de $f$.
+
+        En tal caso, si $B=\{v_1,\ldots,v_n\}$ es una base con
+        $f(v_j)=\lambda_jv_j$, la matriz $M_{B,B}(f)$ es diagonal con
+        entradas $\lambda_1,\ldots,\lambda_n$ en la diagonal.
+    \end{theorem}
+
+    \framebreak
+
+    \begin{proof}
+        ($\Rightarrow$) Sea $B=\{v_1,\ldots,v_n\}$ una base tal que
+        $M_{B,B}(f)$ es diagonal, con entradas diagonales
+        $\lambda_1,\ldots,\lambda_n$. La columna $j$ de esta matriz es
+        $f(v_j)_B=\lambda_je_j$, luego
+        \[
+            f(v_j)=0\cdot v_1+\cdots+\lambda_jv_j+\cdots+0\cdot v_n=\lambda_jv_j.
+        \]
+        Como $v_j\neq0$, por ser un vector de una base, $v_j$ es un vector
+        propio de valor propio $\lambda_j$.
+
+        \medskip
+
+        ($\Leftarrow$) Si $B=\{v_1,\ldots,v_n\}$ es una base de vectores
+        propios, con $f(v_j)=\lambda_jv_j$, la columna $j$ de $M_{B,B}(f)$
+        es $f(v_j)_B=(\lambda_jv_j)_B=\lambda_je_j$. Por tanto, $M_{B,B}(f)$
+        es diagonal, con entradas diagonales $\lambda_1,\ldots,\lambda_n$.
+    \end{proof}
+\end{frame}
+
+
+\begin{frame}[allowframebreaks, t]
+    \frametitle{La versión matricial}
+
+    \begin{corollary}
+        Una matriz $A\in M_n(k)$ es diagonalizable si y solo si existe una
+        base $\{u_1,\ldots,u_n\}$ de $k^n$ formada por vectores propios de
+        $A$. En tal caso, si $Au_j=\lambda_ju_j$, la matriz
+        $P=(u_1\mid\cdots\mid u_n)$ es invertible y
+        \[
+            P^{-1}AP=
+            \begin{pmatrix}
+                \lambda_1&&\\
+                &\ddots&\\
+                &&\lambda_n
+            \end{pmatrix}.
+        \]
+    \end{corollary}
+
+    \framebreak
+
+    \begin{proof}
+        La equivalencia es el teorema anterior aplicado a $f_A$, que es
+        diagonalizable si y solo si $A$ lo es.
+
+        Sea $D$ la matriz diagonal con entradas $\lambda_1,\ldots,\lambda_n$.
+        La matriz $P$ es invertible porque sus columnas forman una base de
+        $k^n$. Calculando por columnas,
+        \[
+            AP=(Au_1\mid\cdots\mid Au_n)=(\lambda_1u_1\mid\cdots\mid\lambda_nu_n)=PD,
+        \]
+        pues la columna $j$ de $PD$ es $P(\lambda_je_j)=\lambda_ju_j$.
+        Multiplicando a la izquierda por $P^{-1}$ obtenemos $P^{-1}AP=D$.
+    \end{proof}
+
+    \medskip
+
+    Las entradas diagonales de $D$ son los valores propios, \alert{en el
+    mismo orden} que los vectores propios en las columnas de $P$.
+\end{frame}
+
+
+\begin{frame}
+    \frametitle{Ejemplos: homotecias y simetrías}
+
+    \begin{example}
+        \begin{enumerate}
+            \item La homotecia $h\colon V\to V$, $h(u)=\mu u$, tiene un único
+            valor propio, $\mu$, y todo vector no nulo es vector propio. Su
+            matriz es $\mu I_n$ en \alert{cualquier} base. Casos
+            particulares: $\id_V$ ($\mu=1$) y la aplicación nula ($\mu=0$).
+            \item La simetría $s\colon\R^2\to\R^2$, $s(u_1,u_2)=(u_2,u_1)$,
+            respecto de la recta $u_1=u_2$ cumple
+            \[
+                s(1,1)=(1,1),\qquad s(1,-1)=(-1,1)=-(1,-1).
+            \]
+            Así, $\{(1,1),(1,-1)\}$ es una base de vectores propios, de
+            valores propios $1$ y $-1$, y $s$ es diagonalizable:
+            \[
+                M_{B,B}(s)=\begin{pmatrix}1&0\\0&-1\end{pmatrix},
+                \qquad B=\{(1,1),(1,-1)\}.
+            \]
+        \end{enumerate}
+    \end{example}
+\end{frame}
+
+
+\begin{frame}
+    \frametitle{Ejemplo: un giro no tiene vectores propios}
+
+    \begin{example}
+        El giro de ángulo $\pi/2$, $g\colon\R^2\to\R^2$,
+        $g(u_1,u_2)=(-u_2,u_1)$, no tiene valores propios.
+    \end{example}
+
+    Supongamos que $g(u)=\lambda u$ con $\lambda\in\R$, es decir,
+    \[
+        -u_2=\lambda u_1,\qquad u_1=\lambda u_2.
+    \]
+    Sustituyendo cada igualdad en la otra, $u_1=\lambda u_2=-\lambda^2u_1$ y
+    $u_2=-\lambda u_1=-\lambda^2u_2$, es decir, $(1+\lambda^2)u=0$. Como
+    $1+\lambda^2>0$, necesariamente $u=0$.
+
+    \medskip
+
+    Geométricamente: un giro de $\pi/2$ no lleva ninguna recta en sí
+    misma. En particular, $g$ \alert{no es diagonalizable}: no hay
+    vectores propios con los que formar una base.
+\end{frame}
+
+
+\begin{frame}[allowframebreaks, t]
+    \frametitle{Ejemplo: la derivación de polinomios}
+
+    \begin{example}
+        Sea $n\geq1$ y sea $D\colon\R_n[x]\to\R_n[x]$, $D(p)=p'$. Su único
+        valor propio es $0$, y sus vectores propios son los polinomios
+        constantes no nulos. Por tanto, $D$ no es diagonalizable.
+    \end{example}
+
+    Los polinomios constantes no nulos cumplen $D(p)=0=0\cdot p$, así que
+    son vectores propios de valor propio $0$.
+
+    \medskip
+
+    Recíprocamente, sea $p\neq0$ con $D(p)=\lambda p$, y sea $d=\deg p$.
+    \begin{itemize}
+        \item Si $d=0$, entonces $p$ es una constante no nula y
+        $\lambda p=D(p)=0$ obliga a que $\lambda=0$.
+        \item Si $d\geq1$, entonces $D(p)$ tiene grado $d-1$. Si
+        $\lambda\neq0$, el polinomio $\lambda p$ tiene grado $d$, y si
+        $\lambda=0$, es nulo. En ambos casos $\lambda p\neq D(p)$, así que
+        este caso no se da.
+    \end{itemize}
+
+    \framebreak
+
+    Así, todos los vectores propios de $D$ están en el subespacio
+    $\langle1\rangle$ de los polinomios constantes, que tiene dimensión
+    $1$. Como $\dim\R_n[x]=n+1\geq2$, no puede haber una base de
+    $\R_n[x]$ formada por vectores propios de $D$.
+\end{frame}
+
+
+\begin{frame}[allowframebreaks, t]
+    \frametitle{Ejemplo: la trasposición de matrices}
+
+    \begin{example}
+        La trasposición $T\colon M_2(\R)\to M_2(\R)$, $T(A)=A^t$, tiene
+        valores propios $1$ y $-1$, y es diagonalizable.
+    \end{example}
+
+    Si $T(A)=\lambda A$ con $A\neq0$, aplicando $T$ otra vez,
+    \[
+        A=(A^t)^t=T(\lambda A)=\lambda T(A)=\lambda^2A,
+    \]
+    luego $(1-\lambda^2)A=0$ y, como $A\neq0$, $\lambda^2=1$, es decir,
+    $\lambda=\pm1$.
+    \begin{itemize}
+        \item Los vectores propios de valor propio $1$ son las matrices
+        simétricas ($A^t=A$) no nulas.
+        \item Los de valor propio $-1$ son las matrices antisimétricas
+        ($A^t=-A$) no nulas.
+    \end{itemize}
+
+    \framebreak
+
+    Las matrices
+    \[
+        \begin{pmatrix}1&0\\0&0\end{pmatrix},\quad
+        \begin{pmatrix}0&0\\0&1\end{pmatrix},\quad
+        \begin{pmatrix}0&1\\1&0\end{pmatrix},\quad
+        \begin{pmatrix}0&1\\-1&0\end{pmatrix}
+    \]
+    forman una base $B$ de $M_2(\R)$, pues sus coordenadas en la base
+    habitual son $(1,0,0,0)$, $(0,0,0,1)$, $(0,1,1,0)$ y $(0,1,-1,0)$, que
+    son linealmente independientes. Las tres primeras son simétricas y la
+    cuarta es antisimétrica, así que $B$ es una base de vectores propios y
+    \[
+        M_{B,B}(T)=
+        \begin{pmatrix}
+            1&0&0&0\\
+            0&1&0&0\\
+            0&0&1&0\\
+            0&0&0&-1
+        \end{pmatrix}.
+    \]
+\end{frame}
+
+
+\begin{frame}
+    \frametitle{Subespacios propios}
+
+    \begin{definition}
+        Sea $f\colon V\to V$ un endomorfismo y $\lambda\in k$. El
+        \alert{subespacio propio} de $f$ asociado a $\lambda$ es
+        \[
+            V_\lambda=\{u\in V:\ f(u)=\lambda u\}=\ker(f-\lambda\id_V).
+        \]
+    \end{definition}
+
+    \medskip
+
+    Es un subespacio de $V$, por ser el núcleo del endomorfismo
+    $f-\lambda\id_V$. Además:
+    \begin{itemize}
+        \item $\lambda$ es valor propio de $f$ si y solo si
+        $V_\lambda\neq\{0\}$;
+        \item en ese caso, los vectores propios de valor propio $\lambda$
+        son los vectores no nulos de $V_\lambda$.
+    \end{itemize}
+
+    \medskip
+
+    Para una matriz $A\in M_n(k)$, $V_\lambda$ es el conjunto de soluciones
+    del sistema homogéneo $(A-\lambda I_n)u=0$, luego
+    \[
+        \dim V_\lambda=n-\rg(A-\lambda I_n).
+    \]
+\end{frame}
+
+
+\begin{frame}
+    \frametitle{Valores propios y determinantes}
+
+    \begin{proposition}
+        Sea $A\in M_n(k)$. Un escalar $\lambda\in k$ es un valor propio de $A$
+        si y solo si
+        \[
+            \det(A-\lambda I_n)=0.
+        \]
+    \end{proposition}
+
+    \begin{proof}
+        $\lambda$ es valor propio de $A$ si y solo si el sistema homogéneo
+        $(A-\lambda I_n)u=0$ tiene alguna solución no nula. Por el Tema~1,
+        esto ocurre si y solo si $\rg(A-\lambda I_n)<n$, es decir, si y solo
+        si $A-\lambda I_n$ no es invertible, lo que equivale a
+        $\det(A-\lambda I_n)=0$.
+    \end{proof}
+
+    \medskip
+
+    Esta condición permite \alert{calcular} los valores propios: son las
+    soluciones $\lambda$ de una ecuación.
+\end{frame}
+
+
+\begin{frame}
+    \frametitle{Valores y vectores propios en coordenadas}
+
+    \begin{proposition}
+        Sea $f\colon V\to V$ un endomorfismo, $B$ una base de $V$ y
+        $A=M_{B,B}(f)$. Para $u\in V$ y $\lambda\in k$,
+        \[
+            f(u)=\lambda u\quad\Longleftrightarrow\quad Au_B=\lambda u_B.
+        \]
+        Por tanto, $f$ y $A$ tienen los mismos valores propios, y $u$ es un
+        vector propio de $f$ si y solo si $u_B$ es un vector propio de $A$.
+    \end{proposition}
+
+    \begin{proof}
+        Como $f(u)_B=Au_B$ y $(\lambda u)_B=\lambda u_B$, la igualdad
+        $f(u)=\lambda u$ equivale a $Au_B=\lambda u_B$, pues la aplicación
+        de coordenadas es biyectiva. Además, $u\neq0$ si y solo si
+        $u_B\neq0$.
+    \end{proof}
+
+    \medskip
+
+    Así, para estudiar los valores propios de $f$ basta trabajar con
+    cualquiera de sus matrices.
+\end{frame}
+
+
+\begin{frame}[allowframebreaks, t]
+    \frametitle{Ejemplo: cálculo de valores y vectores propios}
+
+    \begin{example}
+        Calculemos los valores y vectores propios de
+        $A=\begin{pmatrix}2&1\\1&2\end{pmatrix}\in M_2(\R)$.
+    \end{example}
+
+    Los valores propios son las soluciones de
+    \[
+        \det(A-\lambda I_2)=
+        \begin{vmatrix}2-\lambda&1\\1&2-\lambda\end{vmatrix}
+        =(2-\lambda)^2-1=(\lambda-1)(\lambda-3)=0,
+    \]
+    es decir, $\lambda=1$ y $\lambda=3$.
+
+    \framebreak
+
+    Para cada valor propio resolvemos $(A-\lambda I_2)u=0$:
+    \begin{itemize}
+        \item $\lambda=3$:
+        $\begin{pmatrix}-1&1\\1&-1\end{pmatrix}u=0$ equivale a $u_1=u_2$,
+        luego $V_3=\langle(1,1)\rangle$.
+        \item $\lambda=1$:
+        $\begin{pmatrix}1&1\\1&1\end{pmatrix}u=0$ equivale a $u_1=-u_2$,
+        luego $V_1=\langle(1,-1)\rangle$.
+    \end{itemize}
+
+    \medskip
+
+    Los vectores $(1,1)$ y $(1,-1)$ forman una base de $\R^2$ de vectores
+    propios. Así se obtiene la matriz $P$ del ejemplo anterior:
+    \[
+        P=\begin{pmatrix}1&1\\1&-1\end{pmatrix},\qquad
+        P^{-1}AP=\begin{pmatrix}3&0\\0&1\end{pmatrix}.
+    \]
+\end{frame}

@@ -1,0 +1,348 @@
+% El polinomio característico
+
+\begin{frame}
+    \frametitle{Determinantes con entradas polinómicas}
+
+    Para hallar los valores propios de $A$ queremos tratar
+    $\det(A-\lambda I_n)$ como una expresión en la incógnita $\lambda$.
+    Para ello consideramos la matriz $A-xI_n$, cuyas entradas son
+    polinomios de $k[x]$.
+
+    \medskip
+
+    $k[x]$ no es un cuerpo ($x$ no tiene inverso en $k[x]$), pero está
+    contenido en el cuerpo $k(x)$ de las \alert{fracciones racionales}
+    $p(x)/q(x)$, con $p,q\in k[x]$ y $q\neq0$, que se operan como las
+    fracciones de números enteros. Es la misma relación que hay entre
+    $\Z$ y $\Q$.
+
+    \medskip
+
+    Todo lo que hemos visto sobre determinantes vale para matrices con
+    entradas en cualquier cuerpo y, en particular, en $k(x)$. Además:
+    \begin{itemize}
+        \item la definición inductiva del determinante solo usa sumas y
+        productos, luego si las entradas están en $k[x]$, el determinante
+        es un polinomio;
+        \item evaluar en $\lambda\in k$ respeta sumas y productos, luego
+        evaluar el determinante en $\lambda$ es lo mismo que calcular el
+        determinante de la matriz evaluada en $\lambda$.
+    \end{itemize}
+\end{frame}
+
+
+\begin{frame}
+    \frametitle{El polinomio característico}
+
+    \begin{definition}
+        El \alert{polinomio característico} de $A=(a_{ij})\in M_n(k)$ es
+        \[
+            p_A(x)=\det(A-xI_n)=
+            \begin{vmatrix}
+                a_{11}-x&a_{12}&\cdots&a_{1n}\\
+                a_{21}&a_{22}-x&\cdots&a_{2n}\\
+                \vdots&\vdots&\ddots&\vdots\\
+                a_{n1}&a_{n2}&\cdots&a_{nn}-x
+            \end{vmatrix}
+            \in k[x].
+        \]
+    \end{definition}
+
+    \medskip
+
+    Por lo dicho en la transparencia anterior, para cada $\lambda\in k$,
+    \[
+        p_A(\lambda)=\det(A-\lambda I_n).
+    \]
+\end{frame}
+
+
+\begin{frame}
+    \frametitle{Ejemplo: matrices de orden $2$}
+
+    \begin{example}
+        Si $A=\begin{pmatrix}a&b\\c&d\end{pmatrix}\in M_2(k)$, entonces
+        \[
+            p_A(x)=\begin{vmatrix}a-x&b\\c&d-x\end{vmatrix}
+            =(a-x)(d-x)-bc
+            =x^2-(a+d)\,x+(ad-bc).
+        \]
+        Es decir,
+        \[
+            p_A(x)=x^2-\operatorname{tr}(A)\,x+\det(A).
+        \]
+    \end{example}
+
+    \medskip
+
+    Por ejemplo, para $A=\begin{pmatrix}2&1\\1&2\end{pmatrix}$ obtenemos
+    $p_A(x)=x^2-4x+3=(x-1)(x-3)$, cuyas raíces son los valores propios $1$
+    y $3$ que ya conocíamos.
+\end{frame}
+
+
+\begin{frame}
+    \frametitle{Ejemplo: una matriz de orden $3$}
+
+    \begin{example}
+        Sea $A=\begin{pmatrix}0&1&0\\0&0&1\\2&-1&2\end{pmatrix}\in M_3(\R)$.
+        Desarrollando por la primera fila,
+        \begin{align*}
+            p_A(x)&=
+            \begin{vmatrix}-x&1&0\\0&-x&1\\2&-1&2-x\end{vmatrix}
+            =-x\begin{vmatrix}-x&1\\-1&2-x\end{vmatrix}
+            -\begin{vmatrix}0&1\\2&2-x\end{vmatrix}\\
+            &=-x\,(x^2-2x+1)+2=-x^3+2x^2-x+2\\
+            &=-(x-2)(x^2+1).
+        \end{align*}
+    \end{example}
+
+    \medskip
+
+    Como $x^2+1$ no tiene raíces reales, el único valor propio de $A$ es
+    $\lambda=2$.
+\end{frame}
+
+
+\begin{frame}[allowframebreaks, t]
+    \frametitle{Grado y algunos coeficientes del polinomio característico}
+
+    \begin{proposition}
+        Sea $A\in M_n(k)$. Entonces $p_A(x)$ es un polinomio de grado $n$ de
+        la forma
+        \[
+            p_A(x)=(-1)^nx^n+(-1)^{n-1}\operatorname{tr}(A)\,x^{n-1}
+            +\cdots+\det(A),
+        \]
+        donde los puntos suspensivos son términos de grado menor que $n-1$
+        (para $n=1$, $p_A(x)=-x+a_{11}$).
+    \end{proposition}
+
+    \medskip
+
+    El término independiente es $p_A(0)=\det(A-0\cdot I_n)=\det(A)$. Lo que
+    hay que probar es la forma de los términos de grado $n$ y $n-1$.
+
+    \framebreak
+
+    \begin{proof}
+        \alert{Un paso previo.} Sea $M$ una matriz cuadrada cuyas entradas son
+        polinomios de grado $\leq1$, y sea $r$ el número de filas de $M$
+        que contienen alguna entrada no constante. Entonces
+        $\deg\det(M)\leq r$ (si $\det(M)\neq0$).
+
+        Por inducción en el orden de $M$: en
+        $\det(M)=\sum_j(-1)^{1+j}m_{1j}\det(M_{1j})$, si la primera fila es
+        constante, cada sumando tiene grado $\leq r$ por hipótesis de
+        inducción; si no lo es, $\deg m_{1j}\leq1$ y $M_{1j}$ tiene a lo
+        sumo $r-1$ filas no constantes, luego cada sumando tiene grado
+        $\leq1+(r-1)=r$.
+
+        \framebreak
+
+        \alert{La proposición}, por inducción en $n$. Para $n=1$ es
+        evidente. Sea $n>1$. Desarrollando $\det(A-xI_n)$ por la primera
+        fila,
+        \[
+            p_A(x)=(a_{11}-x)\,\det(A_{11}-xI_{n-1})
+            +\sum_{j=2}^n(-1)^{1+j}a_{1j}\det\bigl((A-xI_n)_{1j}\bigr).
+        \]
+        Para $j\geq2$, la matriz $(A-xI_n)_{1j}$ se obtiene suprimiendo la
+        fila $1$ y la columna $j$, que contienen las entradas $a_{11}-x$ y
+        $a_{jj}-x$. Solo le quedan $n-2$ filas con alguna $x$, así que, por el
+        paso previo, esos sumandos tienen grado $\leq n-2$.
+
+        \framebreak
+
+        Por hipótesis de inducción,
+        \[
+            \det(A_{11}-xI_{n-1})=p_{A_{11}}(x)
+            =(-1)^{n-1}x^{n-1}+(-1)^{n-2}\operatorname{tr}(A_{11})\,x^{n-2}
+            +\cdots.
+        \]
+        Multiplicando por $a_{11}-x$, los términos de grado $n$ y $n-1$ de
+        $p_A(x)$ son
+        \[
+            (-1)^nx^n+(-1)^{n-1}\bigl(a_{11}+\operatorname{tr}(A_{11})\bigr)x^{n-1}
+            =(-1)^nx^n+(-1)^{n-1}\operatorname{tr}(A)\,x^{n-1},
+        \]
+        pues $\operatorname{tr}(A)=a_{11}+a_{22}+\cdots+a_{nn}
+        =a_{11}+\operatorname{tr}(A_{11})$.
+    \end{proof}
+\end{frame}
+
+
+\begin{frame}
+    \frametitle{Los valores propios son las raíces del polinomio característico}
+
+    \begin{theorem}
+        Sea $A\in M_n(k)$. Un escalar $\lambda\in k$ es valor propio de $A$
+        si y solo si es una raíz de $p_A(x)$, es decir, $p_A(\lambda)=0$.
+    \end{theorem}
+
+    \begin{proof}
+        Ya vimos que $\lambda$ es valor propio de $A$ si y solo si
+        $\det(A-\lambda I_n)=0$, y $\det(A-\lambda I_n)=p_A(\lambda)$.
+    \end{proof}
+
+    \medskip
+
+    \begin{corollary}
+        Una matriz $A\in M_n(k)$ tiene a lo sumo $n$ valores propios
+        distintos.
+    \end{corollary}
+
+    \begin{proof}
+        Un polinomio no nulo de grado $n$ tiene a lo sumo $n$ raíces.
+    \end{proof}
+\end{frame}
+
+
+\begin{frame}
+    \frametitle{Matrices triangulares}
+
+    \begin{proposition}
+        Si $A=(a_{ij})\in M_n(k)$ es triangular (superior o inferior),
+        entonces
+        \[
+            p_A(x)=(a_{11}-x)(a_{22}-x)\cdots(a_{nn}-x),
+        \]
+        y sus valores propios son las entradas de la diagonal principal.
+    \end{proposition}
+
+    \begin{proof}
+        Si $A$ es triangular superior, también lo es $A-xI_n$, cuya diagonal
+        tiene entradas $a_{ii}-x$. Su determinante es el producto de esas
+        entradas, por el Tema~1 aplicado en el cuerpo $k(x)$. Si $A$ es
+        triangular inferior, $A^t$ es triangular superior y
+        $p_A(x)=\det\bigl((A-xI_n)^t\bigr)=\det(A^t-xI_n)=p_{A^t}(x)$.
+    \end{proof}
+
+    \medskip
+
+    En particular, las matrices diagonales también tienen como valores
+    propios las entradas de la diagonal.
+\end{frame}
+
+
+\begin{frame}
+    \frametitle{Matrices semejantes tienen el mismo polinomio característico}
+
+    \begin{proposition}
+        Si $A,A'\in M_n(k)$ son semejantes, entonces $p_{A'}(x)=p_A(x)$.
+    \end{proposition}
+
+    \begin{proof}
+        Sea $A'=P^{-1}AP$. Como $xI_n$ conmuta con cualquier matriz,
+        $P^{-1}(xI_n)P=xI_n$, y por tanto
+        \[
+            A'-xI_n=P^{-1}AP-P^{-1}(xI_n)P=P^{-1}(A-xI_n)P.
+        \]
+        Aplicando la fórmula del determinante de un producto en el cuerpo
+        $k(x)$,
+        \[
+            p_{A'}(x)=\det(P^{-1})\,\det(A-xI_n)\,\det(P)
+            =\det(P)^{-1}\det(P)\,p_A(x)=p_A(x).\qedhere
+        \]
+    \end{proof}
+\end{frame}
+
+
+\begin{frame}
+    \frametitle{Consecuencias}
+
+    \begin{corollary}
+        Dos matrices semejantes tienen la misma traza, el mismo determinante
+        y los mismos valores propios.
+    \end{corollary}
+
+    \begin{proof}
+        Son, salvo signo, coeficientes del polinomio característico y las
+        raíces de este, respectivamente.
+    \end{proof}
+
+    \medskip
+
+    El recíproco es falso. Las matrices
+    \[
+        I_2=\begin{pmatrix}1&0\\0&1\end{pmatrix},
+        \qquad
+        A=\begin{pmatrix}1&1\\0&1\end{pmatrix}
+    \]
+    tienen el mismo polinomio característico, $(1-x)^2$, pero no son
+    semejantes: la única matriz semejante a $I_2$ es
+    $P^{-1}I_2P=I_2$.
+\end{frame}
+
+
+\begin{frame}
+    \frametitle{Polinomio característico de un endomorfismo}
+
+    \begin{definition}
+        Sea $f\colon V\to V$ un endomorfismo de un espacio de dimensión
+        finita. Su \alert{polinomio característico} es
+        \[
+            p_f(x)=p_{M_{B,B}(f)}(x),
+        \]
+        donde $B$ es cualquier base de $V$. Del mismo modo se definen
+        $\operatorname{tr}(f)=\operatorname{tr}\bigl(M_{B,B}(f)\bigr)$ y
+        $\det(f)=\det\bigl(M_{B,B}(f)\bigr)$.
+    \end{definition}
+
+    \medskip
+
+    No dependen de la base elegida: las matrices de $f$ en dos bases son
+    semejantes y, por tanto, tienen el mismo polinomio característico.
+
+    \medskip
+
+    Como $f$ y $M_{B,B}(f)$ tienen los mismos valores propios, los valores
+    propios de $f$ son las raíces de $p_f(x)$ en $k$.
+\end{frame}
+
+
+\begin{frame}
+    \frametitle{Ejemplos de polinomios característicos}
+
+    \begin{example}
+        \begin{enumerate}
+            \item La derivación $D\colon\R_2[x]\to\R_2[x]$ tiene, en la base
+            $B=\{1,x,x^2\}$, matriz triangular superior
+            \[
+                M_{B,B}(D)=\begin{pmatrix}0&1&0\\0&0&2\\0&0&0\end{pmatrix},
+                \qquad\text{luego}\qquad
+                p_D(x)=-x^3.
+            \]
+            Su único valor propio es $0$, como ya sabíamos.
+            \item El giro $g(u_1,u_2)=(-u_2,u_1)$ de $\R^2$ tiene matriz
+            $\begin{pmatrix}0&-1\\1&0\end{pmatrix}$ en la base canónica y
+            \[
+                p_g(x)=x^2+1,
+            \]
+            que no tiene raíces reales: $g$ no tiene valores propios.
+        \end{enumerate}
+    \end{example}
+\end{frame}
+
+
+\begin{frame}
+    \frametitle{Ejemplo: polinomio característico de la trasposición}
+
+    \begin{example}
+        La trasposición $T\colon M_2(\R)\to M_2(\R)$ tiene, en la base
+        habitual, la matriz calculada en el Tema~4. Desarrollando por la
+        primera fila y después por la última,
+        \[
+            p_T(x)=
+            \begin{vmatrix}
+                1-x&0&0&0\\0&-x&1&0\\0&1&-x&0\\0&0&0&1-x
+            \end{vmatrix}
+            =(1-x)^2\begin{vmatrix}-x&1\\1&-x\end{vmatrix}
+            =(x-1)^3(x+1).
+        \]
+    \end{example}
+
+    \medskip
+
+    Sus valores propios son $1$ y $-1$, como habíamos visto directamente.
+\end{frame}
