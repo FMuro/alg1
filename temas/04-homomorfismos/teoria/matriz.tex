@@ -391,7 +391,7 @@
         \]
         Tomemos la base $B=\{(1,1),(1,-1)\}$ y la base canónica $C=\{(1,0),(0,1)\}$. Entonces $M_{C,C}(f)=A$ y
         \[
-            M_{B,B}(f)=M(B,C)\,M_{C,C}(f)\,M(C,B).
+            M_{B,B}(f)=M(C,B)\,M_{C,C}(f)\,M(B,C).
         \] 
         Por un lado, $M(B,C)$ es la matriz cuyas columnas son los vectores de $B$ en coordenadas canónicas:
         \[
@@ -408,9 +408,9 @@
         \]
         Por tanto,
         \[
-            M_{B,B}(f)=\begin{pmatrix}1&1\\1&-1\end{pmatrix}
+            M_{B,B}(f)=\frac12\begin{pmatrix}1&1\\1&-1\end{pmatrix}
             \begin{pmatrix}2&1\\1&2\end{pmatrix}
-            \frac12\begin{pmatrix}1&1\\1&-1\end{pmatrix}
+            \begin{pmatrix}1&1\\1&-1\end{pmatrix}
             =\begin{pmatrix}3&0\\0&1\end{pmatrix}.
         \]
 
