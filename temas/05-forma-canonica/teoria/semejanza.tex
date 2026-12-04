@@ -6,9 +6,9 @@
     En el Tema~4 vimos que el endomorfismo $f\colon\R^2\to\R^2$,
     $f(u_1,u_2)=(2u_1+u_2,u_1+2u_2)$, tiene matrices
     \[
-        M_{C,C}(f)=\begin{pmatrix}2&1\\1&2\end{pmatrix},
+        M_C(f)=\begin{pmatrix}2&1\\1&2\end{pmatrix},
         \qquad
-        M_{B,B}(f)=\begin{pmatrix}3&0\\0&1\end{pmatrix},
+        M_B(f)=\begin{pmatrix}3&0\\0&1\end{pmatrix},
     \]
     respecto de la base canónica $C$ y de la base $B=\{(1,1),(1,-1)\}$.
 
@@ -34,11 +34,11 @@
     y sean $B$ y $C$ bases de $V$. La fórmula del cambio de base del
     Tema~4, con las mismas bases en el dominio y en el codominio, da
     \[
-        M_{C,C}(f)=M(B,C)\,M_{B,B}(f)\,M(C,B).
+        M_C(f)=M(B,C)\,M_B(f)\,M(C,B).
     \]
     Como $M(B,C)=M(C,B)^{-1}$, si llamamos $P=M(C,B)$ obtenemos
     \[
-        M_{C,C}(f)=P^{-1}\,M_{B,B}(f)\,P.
+        M_C(f)=P^{-1}\,M_B(f)\,P.
     \]
     Recordemos que las columnas de $P=M(C,B)$ son las coordenadas en la
     base $B$ de los vectores de $C$.
@@ -77,34 +77,27 @@
 
     \begin{proposition}
         Sea $f\colon V\to V$ un endomorfismo, $\dim V=n$, y sea $B$ una base
-        de $V$ con $A=M_{B,B}(f)$. Una matriz $A'\in M_n(k)$ es semejante
+        de $V$ con $A=M_B(f)$. Una matriz $A'\in M_n(k)$ es semejante
         a $A$ si y solo si existe una base $C$ de $V$ tal que
-        $A'=M_{C,C}(f)$.
+        $A'=M_C(f)$.
     \end{proposition}
 
     En otras palabras, dos matrices son semejantes si y solo si
-    representan al \alert{mismo endomorfismo} en dos bases, quizá
+    representan al \alert{mismo endomorfismo} en dos bases
     distintas.
 
-    \framebreak
-
     \begin{proof}
-        ($\Leftarrow$) Es la fórmula anterior: $M_{C,C}(f)=P^{-1}AP$ con
+        ($\Leftarrow$) Es la fórmula anterior: $M_C(f)=P^{-1}AP$ con
         $P=M(C,B)$ invertible.
 
         \medskip
 
         ($\Rightarrow$) Sea $A'=P^{-1}AP$ con $P$ invertible. Sean
         $w_1,\ldots,w_n\in V$ los vectores cuyas coordenadas en $B$ son las
-        columnas de $P$. Como $P$ es invertible, sus columnas son
-        linealmente independientes, y como la aplicación de coordenadas
-        $c_B$ es un isomorfismo, también lo son $w_1,\ldots,w_n$. Al ser $n$
-        vectores independientes en un espacio de dimensión $n$, forman una
-        base $C=\{w_1,\ldots,w_n\}$ de $V$.
-
+        columnas de $P$. Como $P$ es invertible, $C=\{w_1,\ldots,w_n\}$ es una base de $V$. 
         Por construcción, $M(C,B)=P$, y la fórmula del cambio de base da
         \[
-            M_{C,C}(f)=M(C,B)^{-1}\,M_{B,B}(f)\,M(C,B)=P^{-1}AP=A'.
+            M_C(f)=M(C,B)^{-1}\,M_B(f)\,M(C,B)=P^{-1}AP=A'.
             \qedhere
         \]
     \end{proof}
@@ -118,7 +111,7 @@
         \begin{itemize}
             \item Un endomorfismo $f\colon V\to V$ de un espacio de
             dimensión finita es \alert{diagonalizable} si existe una base
-            $B$ de $V$ tal que $M_{B,B}(f)$ es una matriz diagonal.
+            $B$ de $V$ tal que $M_B(f)$ es una matriz diagonal.
             \item Una matriz $A\in M_n(k)$ es \alert{diagonalizable} si es
             semejante a una matriz diagonal, es decir, si existe $P$
             invertible tal que $P^{-1}AP$ es diagonal.
@@ -127,6 +120,7 @@
 
     \medskip
 
+    Diagonalizar $f$ significa encontrar una la base $B$ de $V$ y la matriz diagonal $M_B(f)$. 
     Diagonalizar $A$ significa encontrar tal $P$ y la matriz diagonal
     $D=P^{-1}AP$.
 \end{frame}
@@ -137,19 +131,17 @@
 
     \begin{proposition}
         Sea $f\colon V\to V$ un endomorfismo y $B$ una base de $V$. Entonces
-        $f$ es diagonalizable si y solo si la matriz $M_{B,B}(f)$ es
-        diagonalizable.
-
-        En particular, $A\in M_n(k)$ es diagonalizable si y solo si lo es
+        $f$ es diagonalizable si y solo si la matriz $M_B(f)$ es
+        diagonalizable. En particular, $A\in M_n(k)$ es diagonalizable si y solo si lo es
         el endomorfismo $f_A\colon k^n\to k^n$, $f_A(u)=Au$.
     \end{proposition}
 
     \begin{proof}
-        Por la proposición anterior, las matrices semejantes a $M_{B,B}(f)$
-        son exactamente las matrices $M_{C,C}(f)$ de $f$ en las distintas
+        Por la proposición anterior, las matrices semejantes a $M_B(f)$
+        son exactamente las matrices $M_C(f)$ de $f$ en las distintas
         bases $C$ de $V$. Así, alguna de ellas es diagonal si y solo si
         $f$ es diagonalizable. La segunda afirmación es el caso
-        $f=f_A$, con $B$ la base canónica, pues entonces $M_{B,B}(f_A)=A$.
+        $f=f_A$, con $B$ la base canónica, pues entonces $M_B(f_A)=A$.
     \end{proof}
 \end{frame}
 

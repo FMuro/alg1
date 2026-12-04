@@ -1,12 +1,12 @@
-% Valores y vectores propios
+% Autovalores y autovectores
 
 \begin{frame}
     \frametitle{Qué significa que la matriz sea diagonal}
 
     Sea $f\colon V\to V$ un endomorfismo y $B=\{v_1,\ldots,v_n\}$ una base
-    de $V$. La columna $j$ de $M_{B,B}(f)$ es $f(v_j)_B$, así que
+    de $V$. La columna $j$ de $M_B(f)$ es $f(v_j)_B$, así que
     \[
-        M_{B,B}(f)=
+        M_B(f)=
         \begin{pmatrix}
             \lambda_1&0&\cdots&0\\
             0&\lambda_2&\cdots&0\\
@@ -25,40 +25,39 @@
 
 
 \begin{frame}
-    \frametitle{Valores y vectores propios}
+    \frametitle{Autovalores y autovectores}
 
     \begin{definition}
         Sea $f\colon V\to V$ un endomorfismo. Un escalar $\lambda\in k$ es un
-        \alert{valor propio} de $f$ si existe un vector $u\in V$,
+        \alert{autovalor} de $f$ si existe un vector $u\in V$,
         $u\neq0$, tal que
         \[
             f(u)=\lambda u.
         \]
-        Un tal vector $u\neq0$ se llama \alert{vector propio} de $f$ de valor
-        propio $\lambda$.
+        Un tal vector $u\neq0$ se llama \alert{autovector} de $f$ de autovalor $\lambda$.
 
-        Los valores y vectores propios de una matriz $A\in M_n(k)$ son los
-        de $f_A$: $\lambda$ es valor propio de $A$ si $Au=\lambda u$ para
+        Los autovalores y autovectores de una matriz $A\in M_n(k)$ son los
+        de $f_A$: $\lambda$ es autovalor de $A$ si $Au=\lambda u$ para
         algún $u\in k^n$, $u\neq0$.
     \end{definition}
 
     \medskip
 
-    También se dice \alert{autovalor} y \alert{autovector}. La condición
+    También se dice \alert{valor propio} y \alert{vector propio}. La condición
     $u\neq0$ es esencial: $f(0)=0=\lambda\cdot0$ para todo $\lambda\in k$.
 \end{frame}
 
 
 \begin{frame}[allowframebreaks, t]
-    \frametitle{Diagonalizar es encontrar una base de vectores propios}
+    \frametitle{Diagonalizar es encontrar una base de autovectores}
 
     \begin{theorem}
         Un endomorfismo $f\colon V\to V$ de un espacio de dimensión finita es
         diagonalizable si y solo si existe una base de $V$ formada por
-        vectores propios de $f$.
+        autovectores de $f$.
 
         En tal caso, si $B=\{v_1,\ldots,v_n\}$ es una base con
-        $f(v_j)=\lambda_jv_j$, la matriz $M_{B,B}(f)$ es diagonal con
+        $f(v_j)=\lambda_jv_j$, la matriz $M_B(f)$ es diagonal con
         entradas $\lambda_1,\ldots,\lambda_n$ en la diagonal.
     \end{theorem}
 
@@ -66,20 +65,18 @@
 
     \begin{proof}
         ($\Rightarrow$) Sea $B=\{v_1,\ldots,v_n\}$ una base tal que
-        $M_{B,B}(f)$ es diagonal, con entradas diagonales
+        $M_B(f)$ es diagonal, con entradas diagonales
         $\lambda_1,\ldots,\lambda_n$. La columna $j$ de esta matriz es
         $f(v_j)_B=\lambda_je_j$, luego
         \[
             f(v_j)=0\cdot v_1+\cdots+\lambda_jv_j+\cdots+0\cdot v_n=\lambda_jv_j.
         \]
-        Como $v_j\neq0$, por ser un vector de una base, $v_j$ es un vector
-        propio de valor propio $\lambda_j$.
+        Como $v_j\neq0$, por ser un vector de una base, $v_j$ es un autovector de autovalor $\lambda_j$.
 
         \medskip
 
-        ($\Leftarrow$) Si $B=\{v_1,\ldots,v_n\}$ es una base de vectores
-        propios, con $f(v_j)=\lambda_jv_j$, la columna $j$ de $M_{B,B}(f)$
-        es $f(v_j)_B=(\lambda_jv_j)_B=\lambda_je_j$. Por tanto, $M_{B,B}(f)$
+        ($\Leftarrow$) Si $B=\{v_1,\ldots,v_n\}$ es una base de autovectores, con $f(v_j)=\lambda_jv_j$, la columna $j$ de $M_B(f)$
+        es $f(v_j)_B=(\lambda_jv_j)_B=\lambda_je_j$. Por tanto, $M_B(f)$
         es diagonal, con entradas diagonales $\lambda_1,\ldots,\lambda_n$.
     \end{proof}
 \end{frame}
@@ -90,7 +87,7 @@
 
     \begin{corollary}
         Una matriz $A\in M_n(k)$ es diagonalizable si y solo si existe una
-        base $\{u_1,\ldots,u_n\}$ de $k^n$ formada por vectores propios de
+        base $\{u_1,\ldots,u_n\}$ de $k^n$ formada por autovectores de
         $A$. En tal caso, si $Au_j=\lambda_ju_j$, la matriz
         $P=(u_1\mid\cdots\mid u_n)$ es invertible y
         \[
@@ -106,23 +103,31 @@
     \framebreak
 
     \begin{proof}
-        La equivalencia es el teorema anterior aplicado a $f_A$, que es
-        diagonalizable si y solo si $A$ lo es.
+        $A$ es diagonalizable si y solo si lo es $f_A\colon k^n\to k^n$, y
+        los autovectores de $A$ son los de $f_A$. Así, la equivalencia es el
+        teorema anterior aplicado a $f_A$.
 
-        Sea $D$ la matriz diagonal con entradas $\lambda_1,\ldots,\lambda_n$.
-        La matriz $P$ es invertible porque sus columnas forman una base de
-        $k^n$. Calculando por columnas,
+        Sea $B=\{u_1,\ldots,u_n\}$ una base de autovectores, con
+        $Au_j=\lambda_ju_j$, y sea $C$ la base canónica. Por el teorema,
+        $D=M_B(f_A)$ es diagonal con entradas $\lambda_1,\ldots,\lambda_n$.
+        Además:
+        \begin{itemize}
+            \item $M_C(f_A)=A$;
+            \item $M(B,C)=P$, pues sus columnas son las coordenadas
+            canónicas de $u_1,\ldots,u_n$, que son los propios $u_j$;
+            \item $M(C,B)=M(B,C)^{-1}=P^{-1}$; en particular, $P$ es
+            invertible.
+        \end{itemize}
+        La fórmula del cambio de base da
         \[
-            AP=(Au_1\mid\cdots\mid Au_n)=(\lambda_1u_1\mid\cdots\mid\lambda_nu_n)=PD,
+            D=M_B(f_A)=M(C,B)\,M_C(f_A)\,M(B,C)=P^{-1}AP.\qedhere
         \]
-        pues la columna $j$ de $PD$ es $P(\lambda_je_j)=\lambda_ju_j$.
-        Multiplicando a la izquierda por $P^{-1}$ obtenemos $P^{-1}AP=D$.
     \end{proof}
 
     \medskip
 
-    Las entradas diagonales de $D$ son los valores propios, \alert{en el
-    mismo orden} que los vectores propios en las columnas de $P$.
+    Las entradas diagonales de $D$ son los autovalores, \alert{en el
+    mismo orden} que los autovectores en las columnas de $P$.
 \end{frame}
 
 
@@ -132,7 +137,7 @@
     \begin{example}
         \begin{enumerate}
             \item La homotecia $h\colon V\to V$, $h(u)=\mu u$, tiene un único
-            valor propio, $\mu$, y todo vector no nulo es vector propio. Su
+            autovalor, $\mu$, y todo vector no nulo es autovector. Su
             matriz es $\mu I_n$ en \alert{cualquier} base. Casos
             particulares: $\id_V$ ($\mu=1$) y la aplicación nula ($\mu=0$).
             \item La simetría $s\colon\R^2\to\R^2$, $s(u_1,u_2)=(u_2,u_1)$,
@@ -140,10 +145,10 @@
             \[
                 s(1,1)=(1,1),\qquad s(1,-1)=(-1,1)=-(1,-1).
             \]
-            Así, $\{(1,1),(1,-1)\}$ es una base de vectores propios, de
-            valores propios $1$ y $-1$, y $s$ es diagonalizable:
+            Así, $\{(1,1),(1,-1)\}$ es una base de autovectores, de
+            autovalores $1$ y $-1$, y $s$ es diagonalizable:
             \[
-                M_{B,B}(s)=\begin{pmatrix}1&0\\0&-1\end{pmatrix},
+                M_B(s)=\begin{pmatrix}1&0\\0&-1\end{pmatrix},
                 \qquad B=\{(1,1),(1,-1)\}.
             \]
         \end{enumerate}
@@ -152,11 +157,11 @@
 
 
 \begin{frame}
-    \frametitle{Ejemplo: un giro no tiene vectores propios}
+    \frametitle{Ejemplo: un giro no tiene autovectores}
 
     \begin{example}
         El giro de ángulo $\pi/2$, $g\colon\R^2\to\R^2$,
-        $g(u_1,u_2)=(-u_2,u_1)$, no tiene valores propios.
+        $g(u_1,u_2)=(-u_2,u_1)$, no tiene autovalores.
     \end{example}
 
     Supongamos que $g(u)=\lambda u$ con $\lambda\in\R$, es decir,
@@ -171,7 +176,7 @@
 
     Geométricamente: un giro de $\pi/2$ no lleva ninguna recta en sí
     misma. En particular, $g$ \alert{no es diagonalizable}: no hay
-    vectores propios con los que formar una base.
+    autovectores con los que formar una base.
 \end{frame}
 
 
@@ -180,12 +185,12 @@
 
     \begin{example}
         Sea $n\geq1$ y sea $D\colon\R_n[x]\to\R_n[x]$, $D(p)=p'$. Su único
-        valor propio es $0$, y sus vectores propios son los polinomios
+        autovalor es $0$, y sus autovectores son los polinomios
         constantes no nulos. Por tanto, $D$ no es diagonalizable.
     \end{example}
 
     Los polinomios constantes no nulos cumplen $D(p)=0=0\cdot p$, así que
-    son vectores propios de valor propio $0$.
+    son autovectores de autovalor $0$.
 
     \medskip
 
@@ -201,10 +206,10 @@
 
     \framebreak
 
-    Así, todos los vectores propios de $D$ están en el subespacio
+    Así, todos los autovectores de $D$ están en el subespacio
     $\langle1\rangle$ de los polinomios constantes, que tiene dimensión
     $1$. Como $\dim\R_n[x]=n+1\geq2$, no puede haber una base de
-    $\R_n[x]$ formada por vectores propios de $D$.
+    $\R_n[x]$ formada por autovectores de $D$.
 \end{frame}
 
 
@@ -213,7 +218,7 @@
 
     \begin{example}
         La trasposición $T\colon M_2(\R)\to M_2(\R)$, $T(A)=A^t$, tiene
-        valores propios $1$ y $-1$, y es diagonalizable.
+        autovalores $1$ y $-1$, y es diagonalizable.
     \end{example}
 
     Si $T(A)=\lambda A$ con $A\neq0$, aplicando $T$ otra vez,
@@ -223,9 +228,9 @@
     luego $(1-\lambda^2)A=0$ y, como $A\neq0$, $\lambda^2=1$, es decir,
     $\lambda=\pm1$.
     \begin{itemize}
-        \item Los vectores propios de valor propio $1$ son las matrices
+        \item Los autovectores de autovalor $1$ son las matrices
         simétricas ($A^t=A$) no nulas.
-        \item Los de valor propio $-1$ son las matrices antisimétricas
+        \item Los de autovalor $-1$ son las matrices antisimétricas
         ($A^t=-A$) no nulas.
     \end{itemize}
 
@@ -241,9 +246,9 @@
     forman una base $B$ de $M_2(\R)$, pues sus coordenadas en la base
     habitual son $(1,0,0,0)$, $(0,0,0,1)$, $(0,1,1,0)$ y $(0,1,-1,0)$, que
     son linealmente independientes. Las tres primeras son simétricas y la
-    cuarta es antisimétrica, así que $B$ es una base de vectores propios y
+    cuarta es antisimétrica, así que $B$ es una base de autovectores y
     \[
-        M_{B,B}(T)=
+        M_B(T)=
         \begin{pmatrix}
             1&0&0&0\\
             0&1&0&0\\
@@ -270,9 +275,9 @@
     Es un subespacio de $V$, por ser el núcleo del endomorfismo
     $f-\lambda\id_V$. Además:
     \begin{itemize}
-        \item $\lambda$ es valor propio de $f$ si y solo si
+        \item $\lambda$ es autovalor de $f$ si y solo si
         $V_\lambda\neq\{0\}$;
-        \item en ese caso, los vectores propios de valor propio $\lambda$
+        \item en ese caso, los autovectores de autovalor $\lambda$
         son los vectores no nulos de $V_\lambda$.
     \end{itemize}
 
@@ -287,42 +292,16 @@
 
 
 \begin{frame}
-    \frametitle{Valores propios y determinantes}
-
-    \begin{proposition}
-        Sea $A\in M_n(k)$. Un escalar $\lambda\in k$ es un valor propio de $A$
-        si y solo si
-        \[
-            \det(A-\lambda I_n)=0.
-        \]
-    \end{proposition}
-
-    \begin{proof}
-        $\lambda$ es valor propio de $A$ si y solo si el sistema homogéneo
-        $(A-\lambda I_n)u=0$ tiene alguna solución no nula. Por el Tema~1,
-        esto ocurre si y solo si $\rg(A-\lambda I_n)<n$, es decir, si y solo
-        si $A-\lambda I_n$ no es invertible, lo que equivale a
-        $\det(A-\lambda I_n)=0$.
-    \end{proof}
-
-    \medskip
-
-    Esta condición permite \alert{calcular} los valores propios: son las
-    soluciones $\lambda$ de una ecuación.
-\end{frame}
-
-
-\begin{frame}
-    \frametitle{Valores y vectores propios en coordenadas}
+    \frametitle{Autovalores y autovectores en coordenadas}
 
     \begin{proposition}
         Sea $f\colon V\to V$ un endomorfismo, $B$ una base de $V$ y
-        $A=M_{B,B}(f)$. Para $u\in V$ y $\lambda\in k$,
+        $A=M_B(f)$. Para $u\in V$ y $\lambda\in k$,
         \[
             f(u)=\lambda u\quad\Longleftrightarrow\quad Au_B=\lambda u_B.
         \]
-        Por tanto, $f$ y $A$ tienen los mismos valores propios, y $u$ es un
-        vector propio de $f$ si y solo si $u_B$ es un vector propio de $A$.
+        Por tanto, $f$ y $A$ tienen los mismos autovalores, y $u$ es un
+        autovector de $f$ si y solo si $u_B$ es un autovector de $A$.
     \end{proposition}
 
     \begin{proof}
@@ -334,45 +313,35 @@
 
     \medskip
 
-    Así, para estudiar los valores propios de $f$ basta trabajar con
+    Así, para estudiar los autovalores de $f$ basta trabajar con
     cualquiera de sus matrices.
 \end{frame}
 
 
-\begin{frame}[allowframebreaks, t]
-    \frametitle{Ejemplo: cálculo de valores y vectores propios}
+\begin{frame}
+    \frametitle{Autovalores y determinantes}
 
-    \begin{example}
-        Calculemos los valores y vectores propios de
-        $A=\begin{pmatrix}2&1\\1&2\end{pmatrix}\in M_2(\R)$.
-    \end{example}
+    \begin{proposition}
+        Sea $A\in M_n(k)$. Un escalar $\lambda\in k$ es un autovalor de $A$
+        si y solo si
+        \[
+            \det(A-\lambda I_n)=0.
+        \]
+    \end{proposition}
 
-    Los valores propios son las soluciones de
-    \[
-        \det(A-\lambda I_2)=
-        \begin{vmatrix}2-\lambda&1\\1&2-\lambda\end{vmatrix}
-        =(2-\lambda)^2-1=(\lambda-1)(\lambda-3)=0,
-    \]
-    es decir, $\lambda=1$ y $\lambda=3$.
-
-    \framebreak
-
-    Para cada valor propio resolvemos $(A-\lambda I_2)u=0$:
-    \begin{itemize}
-        \item $\lambda=3$:
-        $\begin{pmatrix}-1&1\\1&-1\end{pmatrix}u=0$ equivale a $u_1=u_2$,
-        luego $V_3=\langle(1,1)\rangle$.
-        \item $\lambda=1$:
-        $\begin{pmatrix}1&1\\1&1\end{pmatrix}u=0$ equivale a $u_1=-u_2$,
-        luego $V_1=\langle(1,-1)\rangle$.
-    \end{itemize}
+    \begin{proof}
+        $\lambda$ es autovalor de $A$ si y solo si el sistema homogéneo
+        $(A-\lambda I_n)u=0$ tiene alguna solución no nula. Por el Tema~1,
+        esto ocurre si y solo si $\rg(A-\lambda I_n)<n$, es decir, si y solo
+        si $A-\lambda I_n$ no es invertible, lo que equivale a
+        $\det(A-\lambda I_n)=0$.
+    \end{proof}
 
     \medskip
 
-    Los vectores $(1,1)$ y $(1,-1)$ forman una base de $\R^2$ de vectores
-    propios. Así se obtiene la matriz $P$ del ejemplo anterior:
-    \[
-        P=\begin{pmatrix}1&1\\1&-1\end{pmatrix},\qquad
-        P^{-1}AP=\begin{pmatrix}3&0\\0&1\end{pmatrix}.
-    \]
+    Esta condición permite \alert{calcular} los autovalores: son las
+    soluciones $\lambda$ de la ecuación $\det(A-\lambda I_n)=0$. Para
+    estudiarla, trataremos $\lambda$ como una indeterminada. El
+    determinante resultante es un polinomio, el \alert{polinomio
+    característico} de $A$, y los autovalores son sus raíces.
 \end{frame}

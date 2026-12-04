@@ -1,34 +1,5 @@
 % El polinomio característico
 
-\begin{frame}
-    \frametitle{Determinantes con entradas polinómicas}
-
-    Para hallar los valores propios de $A$ queremos tratar
-    $\det(A-\lambda I_n)$ como una expresión en la incógnita $\lambda$.
-    Para ello consideramos la matriz $A-xI_n$, cuyas entradas son
-    polinomios de $k[x]$.
-
-    \medskip
-
-    $k[x]$ no es un cuerpo ($x$ no tiene inverso en $k[x]$), pero está
-    contenido en el cuerpo $k(x)$ de las \alert{fracciones racionales}
-    $p(x)/q(x)$, con $p,q\in k[x]$ y $q\neq0$, que se operan como las
-    fracciones de números enteros. Es la misma relación que hay entre
-    $\Z$ y $\Q$.
-
-    \medskip
-
-    Todo lo que hemos visto sobre determinantes vale para matrices con
-    entradas en cualquier cuerpo y, en particular, en $k(x)$. Además:
-    \begin{itemize}
-        \item la definición inductiva del determinante solo usa sumas y
-        productos, luego si las entradas están en $k[x]$, el determinante
-        es un polinomio;
-        \item evaluar en $\lambda\in k$ respeta sumas y productos, luego
-        evaluar el determinante en $\lambda$ es lo mismo que calcular el
-        determinante de la matriz evaluada en $\lambda$.
-    \end{itemize}
-\end{frame}
 
 
 \begin{frame}
@@ -50,66 +21,31 @@
 
     \medskip
 
-    Por lo dicho en la transparencia anterior, para cada $\lambda\in k$,
+    Las entradas de $A-xI_n$ son polinomios, pero su determinante se define
+    con la misma fórmula inductiva del Tema~1, que solo usa sumas y
+    productos de las entradas. Por eso $p_A(x)$ es un polinomio y, como
+    evaluar en $\lambda\in k$ respeta sumas y productos,
     \[
-        p_A(\lambda)=\det(A-\lambda I_n).
+        p_A(\lambda)=\det(A-\lambda I_n)\qquad\text{para todo }\lambda\in k.
     \]
-\end{frame}
-
-
-\begin{frame}
-    \frametitle{Ejemplo: matrices de orden $2$}
-
-    \begin{example}
-        Si $A=\begin{pmatrix}a&b\\c&d\end{pmatrix}\in M_2(k)$, entonces
-        \[
-            p_A(x)=\begin{vmatrix}a-x&b\\c&d-x\end{vmatrix}
-            =(a-x)(d-x)-bc
-            =x^2-(a+d)\,x+(ad-bc).
-        \]
-        Es decir,
-        \[
-            p_A(x)=x^2-\operatorname{tr}(A)\,x+\det(A).
-        \]
-    \end{example}
-
-    \medskip
-
-    Por ejemplo, para $A=\begin{pmatrix}2&1\\1&2\end{pmatrix}$ obtenemos
-    $p_A(x)=x^2-4x+3=(x-1)(x-3)$, cuyas raíces son los valores propios $1$
-    y $3$ que ya conocíamos.
-\end{frame}
-
-
-\begin{frame}
-    \frametitle{Ejemplo: una matriz de orden $3$}
-
-    \begin{example}
-        Sea $A=\begin{pmatrix}0&1&0\\0&0&1\\2&-1&2\end{pmatrix}\in M_3(\R)$.
-        Desarrollando por la primera fila,
-        \begin{align*}
-            p_A(x)&=
-            \begin{vmatrix}-x&1&0\\0&-x&1\\2&-1&2-x\end{vmatrix}
-            =-x\begin{vmatrix}-x&1\\-1&2-x\end{vmatrix}
-            -\begin{vmatrix}0&1\\2&2-x\end{vmatrix}\\
-            &=-x\,(x^2-2x+1)+2=-x^3+2x^2-x+2\\
-            &=-(x-2)(x^2+1).
-        \end{align*}
-    \end{example}
-
-    \medskip
-
-    Como $x^2+1$ no tiene raíces reales, el único valor propio de $A$ es
-    $\lambda=2$.
+    Por la misma razón, los resultados del Tema~1 que se deducen solo de la
+    definición, como el desarrollo por cualquier fila, valen también con
+    entradas polinómicas.
 \end{frame}
 
 
 \begin{frame}[allowframebreaks, t]
-    \frametitle{Grado y algunos coeficientes del polinomio característico}
+    \frametitle{Grado y coeficientes del polinomio característico}
 
     \begin{proposition}
-        Sea $A\in M_n(k)$. Entonces $p_A(x)$ es un polinomio de grado $n$ de
-        la forma
+        Sea $A\in M_n(k)$. Entonces:
+        \begin{itemize}
+            \item $p_A(x)$ tiene grado $n$;
+            \item su coeficiente líder es $(-1)^n$;
+            \item el coeficiente de $x^{n-1}$ es $(-1)^{n-1}\operatorname{tr}(A)$;
+            \item su término independiente es $\det(A)$.
+        \end{itemize}
+        Es decir,
         \[
             p_A(x)=(-1)^nx^n+(-1)^{n-1}\operatorname{tr}(A)\,x^{n-1}
             +\cdots+\det(A),
@@ -118,14 +54,12 @@
         (para $n=1$, $p_A(x)=-x+a_{11}$).
     \end{proposition}
 
-    \medskip
-
-    El término independiente es $p_A(0)=\det(A-0\cdot I_n)=\det(A)$. Lo que
-    hay que probar es la forma de los términos de grado $n$ y $n-1$.
-
     \framebreak
 
     \begin{proof}
+        El término independiente es $p_A(0)=\det(A-0\cdot I_n)=\det(A)$.
+        Falta ver la forma de los términos de grado $n$ y $n-1$.
+
         \alert{Un paso previo.} Sea $M$ una matriz cuadrada cuyas entradas son
         polinomios de grado $\leq1$, y sea $r$ el número de filas de $M$
         que contienen alguna entrada no constante. Entonces
@@ -173,28 +107,218 @@
 
 
 \begin{frame}
-    \frametitle{Los valores propios son las raíces del polinomio característico}
+    \frametitle{Ejemplo: matrices de orden $2$}
+
+    \begin{example}
+        Si $A=\begin{pmatrix}a&b\\c&d\end{pmatrix}\in M_2(k)$, entonces
+        \[
+            p_A(x)=\begin{vmatrix}a-x&b\\c&d-x\end{vmatrix}
+            =(a-x)(d-x)-bc
+            =x^2-(a+d)\,x+(ad-bc).
+        \]
+        Es decir,
+        \[
+            p_A(x)=x^2-\operatorname{tr}(A)\,x+\det(A).
+        \]
+    \end{example}
+
+    \medskip
+
+    Es lo que predice la proposición anterior para $n=2$. Por ejemplo, para
+    $A=\begin{pmatrix}2&1\\1&2\end{pmatrix}$, con traza $4$ y determinante
+    $3$, obtenemos $p_A(x)=x^2-4x+3=(x-1)(x-3)$.
+\end{frame}
+
+
+\begin{frame}
+    \frametitle{Los autovalores son las raíces del polinomio característico}
 
     \begin{theorem}
-        Sea $A\in M_n(k)$. Un escalar $\lambda\in k$ es valor propio de $A$
+        Sea $A\in M_n(k)$. Un escalar $\lambda\in k$ es autovalor de $A$
         si y solo si es una raíz de $p_A(x)$, es decir, $p_A(\lambda)=0$.
     \end{theorem}
 
     \begin{proof}
-        Ya vimos que $\lambda$ es valor propio de $A$ si y solo si
+        Ya vimos que $\lambda$ es autovalor de $A$ si y solo si
         $\det(A-\lambda I_n)=0$, y $\det(A-\lambda I_n)=p_A(\lambda)$.
     \end{proof}
 
     \medskip
 
     \begin{corollary}
-        Una matriz $A\in M_n(k)$ tiene a lo sumo $n$ valores propios
+        Una matriz $A\in M_n(k)$ tiene a lo sumo $n$ autovalores
         distintos.
     \end{corollary}
 
     \begin{proof}
         Un polinomio no nulo de grado $n$ tiene a lo sumo $n$ raíces.
     \end{proof}
+\end{frame}
+
+
+\begin{frame}[allowframebreaks, t]
+    \frametitle{Recordatorio: raíces de polinomios}
+
+    Sea $p(x)\in k[x]$ un polinomio no nulo y $\lambda\in k$.
+    \begin{itemize}
+        \item \alert{Teorema del factor:} $p(\lambda)=0$ si y solo si
+        $p(x)=(x-\lambda)\,q(x)$ para algún $q(x)\in k[x]$.
+
+        En efecto, dividiendo $p(x)$ entre $x-\lambda$ obtenemos
+        $p(x)=(x-\lambda)q(x)+c$ con $c\in k$, y evaluando en $\lambda$
+        resulta $c=p(\lambda)$.
+
+        \item La \alert{multiplicidad} de $\lambda$ como raíz de $p(x)$ es el
+        mayor $m\geq0$ tal que $(x-\lambda)^m$ divide a $p(x)$. Equivale a
+        que $p(x)=(x-\lambda)^mq(x)$ con $q(\lambda)\neq0$. La multiplicidad
+        es $\geq1$ si y solo si $\lambda$ es raíz.
+    \end{itemize}
+
+    \framebreak
+
+    \begin{itemize}
+        \item Si $\lambda_1,\ldots,\lambda_r$ son las raíces distintas de
+        $p(x)$ en $k$, con multiplicidades $m_1,\ldots,m_r$, entonces
+        \[
+            p(x)=(x-\lambda_1)^{m_1}\cdots(x-\lambda_r)^{m_r}\,q(x),
+        \]
+        donde $q(x)$ no tiene raíces en $k$. En particular,
+        $m_1+\cdots+m_r\leq\deg p$.
+
+        \item Decimos que $p(x)$ \alert{se descompone en factores lineales}
+        en $k$ si $q(x)$ es constante, es decir, si
+        \[
+            p(x)=c\,(x-\lambda_1)^{m_1}\cdots(x-\lambda_r)^{m_r},
+            \qquad c\in k,
+        \]
+        o, equivalentemente, si $m_1+\cdots+m_r=\deg p$.
+    \end{itemize}
+
+    \medskip
+
+    Por ejemplo, $x^2+1$ no se descompone en factores lineales en $\R$,
+    pero $x^2-1=(x-1)(x+1)$ sí.
+\end{frame}
+
+\begin{frame}[allowframebreaks, t]
+    \frametitle{Multiplicidad algebraica de un autovalor}
+
+    \begin{definition}
+        Sea $A\in M_n(k)$ y $\lambda$ un autovalor de $A$. La
+        \alert{multiplicidad algebraica} de $\lambda$, $m_\lambda$, es su
+        multiplicidad como raíz de $p_A(x)$.
+    \end{definition}
+
+    \begin{proposition}
+        Sean $\lambda_1,\ldots,\lambda_r$ los autovalores distintos de
+        $A\in M_n(k)$. Entonces
+        \[
+            m_{\lambda_1}+\cdots+m_{\lambda_r}\leq n,
+        \]
+        con igualdad si y solo si $p_A(x)$ se descompone en factores
+        lineales en $k$. En ese caso,
+        \[
+            p_A(x)=(-1)^n(x-\lambda_1)^{m_{\lambda_1}}\cdots(x-\lambda_r)^{m_{\lambda_r}}.
+        \]
+    \end{proposition}
+
+    \framebreak
+
+    \begin{proof}
+        Los autovalores son las raíces de $p_A(x)$ en $k$, y $p_A(x)$ tiene
+        grado $n$. Por el recordatorio anterior, la suma de las
+        multiplicidades de sus raíces es $\leq n$, con igualdad si y solo
+        si se descompone en factores lineales. En ese caso, la constante
+        $c$ de la descomposición es el coeficiente líder de $p_A(x)$, que
+        es $(-1)^n$.
+    \end{proof}
+
+    \medskip
+
+    Es decir, \alert{contando cada autovalor tantas veces como su
+    multiplicidad}, una matriz de orden $n$ tiene a lo sumo $n$
+    autovalores, y tiene exactamente $n$ si y solo si su polinomio
+    característico se descompone en factores lineales.
+\end{frame}
+
+
+\begin{frame}
+    \frametitle{Ejemplos de multiplicidades algebraicas}
+
+    \begin{example}
+        \begin{enumerate}
+            \item $A=\begin{pmatrix}2&1\\1&2\end{pmatrix}$: $p_A(x)=(x-1)(x-3)$,
+            con $m_1=m_3=1$. Contados con multiplicidad, $2$ autovalores.
+            \item $A=\begin{pmatrix}1&1\\0&1\end{pmatrix}$: $p_A(x)=(x-1)^2$,
+            con un único autovalor, $\lambda=1$, y $m_1=2$. Contado con
+            multiplicidad, también $2$ autovalores.
+            \item $A=\begin{pmatrix}0&-1\\1&0\end{pmatrix}\in M_2(\R)$:
+            $p_A(x)=x^2+1$ no tiene raíces reales. Ningún autovalor: la
+            suma de multiplicidades es $0<2$.
+        \end{enumerate}
+    \end{example}
+
+    \medskip
+
+    Veremos que sobre $\C$ el tercer caso no se da: todo polinomio se
+    descompone en factores lineales, y una matriz de orden $n$ tiene
+    siempre $n$ autovalores contados con multiplicidad.
+\end{frame}
+
+
+\begin{frame}
+    \frametitle{Ejemplo: una matriz de orden $3$}
+
+    \begin{example}
+        Sea $A=\begin{pmatrix}0&1&0\\0&0&1\\2&-1&2\end{pmatrix}\in M_3(\R)$.
+        Desarrollando por la primera fila,
+        \begin{align*}
+            p_A(x)&=
+            \begin{vmatrix}-x&1&0\\0&-x&1\\2&-1&2-x\end{vmatrix}
+            =-x\begin{vmatrix}-x&1\\-1&2-x\end{vmatrix}
+            -\begin{vmatrix}0&1\\2&2-x\end{vmatrix}\\
+            &=-x\,(x^2-2x+1)+2=-x^3+2x^2-x+2\\
+            &=-(x-2)(x^2+1).
+        \end{align*}
+    \end{example}
+
+    \medskip
+
+    Como $x^2+1$ no tiene raíces reales, el único autovalor de $A$ es
+    $\lambda=2$, con $m_2=1$: contado con multiplicidad, un solo autovalor,
+    aunque $A$ tiene orden $3$.
+\end{frame}
+
+
+\begin{frame}
+    \frametitle{Ejemplo: cálculo de autovalores y autovectores}
+
+    \begin{example}
+        Calculemos los autovalores y autovectores de
+        $A=\begin{pmatrix}2&1\\1&2\end{pmatrix}\in M_2(\R)$.
+    \end{example}
+
+    Ya vimos que $p_A(x)=(x-1)(x-3)$, así que los autovalores de $A$ son
+    sus raíces, $\lambda=1$ y $\lambda=3$. Para cada autovalor resolvemos
+    $(A-\lambda I_2)u=0$:
+    \begin{itemize}
+        \item $\lambda=3$:
+        $\begin{pmatrix}-1&1\\1&-1\end{pmatrix}u=0$ equivale a $u_1=u_2$,
+        luego $V_3=\langle(1,1)\rangle$.
+        \item $\lambda=1$:
+        $\begin{pmatrix}1&1\\1&1\end{pmatrix}u=0$ equivale a $u_1=-u_2$,
+        luego $V_1=\langle(1,-1)\rangle$.
+    \end{itemize}
+
+    \medskip
+
+    Los vectores $(1,1)$ y $(1,-1)$ forman una base de $\R^2$ de
+    autovectores. Así se obtiene la matriz $P$ con la que diagonalizamos $A$
+    al principio del tema:
+    \[
+        P=\begin{pmatrix}1&1\\1&-1\end{pmatrix},\qquad
+        P^{-1}AP=\begin{pmatrix}3&0\\0&1\end{pmatrix}.
+    \]
 \end{frame}
 
 
@@ -207,21 +331,21 @@
         \[
             p_A(x)=(a_{11}-x)(a_{22}-x)\cdots(a_{nn}-x),
         \]
-        y sus valores propios son las entradas de la diagonal principal.
+        y sus autovalores son las entradas de la diagonal principal.
     \end{proposition}
 
     \begin{proof}
-        Si $A$ es triangular superior, también lo es $A-xI_n$, cuya diagonal
-        tiene entradas $a_{ii}-x$. Su determinante es el producto de esas
-        entradas, por el Tema~1 aplicado en el cuerpo $k(x)$. Si $A$ es
-        triangular inferior, $A^t$ es triangular superior y
-        $p_A(x)=\det\bigl((A-xI_n)^t\bigr)=\det(A^t-xI_n)=p_{A^t}(x)$.
+        $A-xI_n$ es triangular, con entradas diagonales $a_{ii}-x$.
+        Desarrollando por la última fila si es triangular superior, o por la
+        primera si es triangular inferior, se obtiene por inducción que su
+        determinante es el producto de las entradas diagonales, como en el
+        Tema~1.
     \end{proof}
 
     \medskip
 
-    En particular, las matrices diagonales también tienen como valores
-    propios las entradas de la diagonal.
+    En particular, los autovalores de una matriz diagonal son las entradas
+    de su diagonal.
 \end{frame}
 
 
@@ -233,18 +357,24 @@
     \end{proposition}
 
     \begin{proof}
-        Sea $A'=P^{-1}AP$. Como $xI_n$ conmuta con cualquier matriz,
-        $P^{-1}(xI_n)P=xI_n$, y por tanto
+        Sea $A'=P^{-1}AP$ y sea $\lambda\in k$. Como $\lambda I_n$ conmuta
+        con cualquier matriz, $P^{-1}(\lambda I_n)P=\lambda I_n$, y por tanto
         \[
-            A'-xI_n=P^{-1}AP-P^{-1}(xI_n)P=P^{-1}(A-xI_n)P.
+            A'-\lambda I_n=P^{-1}AP-P^{-1}(\lambda I_n)P=P^{-1}(A-\lambda I_n)P.
         \]
-        Aplicando la fórmula del determinante de un producto en el cuerpo
-        $k(x)$,
+        Por la fórmula del determinante de un producto,
         \[
-            p_{A'}(x)=\det(P^{-1})\,\det(A-xI_n)\,\det(P)
-            =\det(P)^{-1}\det(P)\,p_A(x)=p_A(x).\qedhere
+            p_{A'}(\lambda)=\det(P^{-1})\,\det(A-\lambda I_n)\,\det(P)
+            =\det(P)^{-1}\det(P)\,p_A(\lambda)=p_A(\lambda).
         \]
+        Así, el polinomio $p_{A'}(x)-p_A(x)$ se anula en todos los
+        $\lambda\in k$. Como $k$ tiene infinitos elementos y un polinomio no
+        nulo tiene un número finito de raíces, $p_{A'}(x)-p_A(x)=0$.
     \end{proof}
+
+    \medskip
+
+    Hemos usado que $k$ es infinito, como $\Q$, $\R$ o $\C$.
 \end{frame}
 
 
@@ -253,7 +383,7 @@
 
     \begin{corollary}
         Dos matrices semejantes tienen la misma traza, el mismo determinante
-        y los mismos valores propios.
+        y los mismos autovalores.
     \end{corollary}
 
     \begin{proof}
@@ -282,11 +412,11 @@
         Sea $f\colon V\to V$ un endomorfismo de un espacio de dimensión
         finita. Su \alert{polinomio característico} es
         \[
-            p_f(x)=p_{M_{B,B}(f)}(x),
+            p_f(x)=p_{M_B(f)}(x),
         \]
         donde $B$ es cualquier base de $V$. Del mismo modo se definen
-        $\operatorname{tr}(f)=\operatorname{tr}\bigl(M_{B,B}(f)\bigr)$ y
-        $\det(f)=\det\bigl(M_{B,B}(f)\bigr)$.
+        $\operatorname{tr}(f)=\operatorname{tr}\bigl(M_B(f)\bigr)$ y
+        $\det(f)=\det\bigl(M_B(f)\bigr)$.
     \end{definition}
 
     \medskip
@@ -296,8 +426,12 @@
 
     \medskip
 
-    Como $f$ y $M_{B,B}(f)$ tienen los mismos valores propios, los valores
-    propios de $f$ son las raíces de $p_f(x)$ en $k$.
+    Como $f$ y $M_B(f)$ tienen los mismos autovalores, los autovalores de
+    $f$ son las raíces de $p_f(x)$ en $k$. La \alert{multiplicidad
+    algebraica} $m_\lambda$ de un autovalor de $f$ es su multiplicidad como
+    raíz de $p_f(x)$, y la suma de las multiplicidades algebraicas es
+    $\leq\dim V$, con igualdad si y solo si $p_f(x)$ se descompone en
+    factores lineales.
 \end{frame}
 
 
@@ -309,17 +443,17 @@
             \item La derivación $D\colon\R_2[x]\to\R_2[x]$ tiene, en la base
             $B=\{1,x,x^2\}$, matriz triangular superior
             \[
-                M_{B,B}(D)=\begin{pmatrix}0&1&0\\0&0&2\\0&0&0\end{pmatrix},
+                M_B(D)=\begin{pmatrix}0&1&0\\0&0&2\\0&0&0\end{pmatrix},
                 \qquad\text{luego}\qquad
                 p_D(x)=-x^3.
             \]
-            Su único valor propio es $0$, como ya sabíamos.
+            Su único autovalor es $0$, como ya sabíamos.
             \item El giro $g(u_1,u_2)=(-u_2,u_1)$ de $\R^2$ tiene matriz
             $\begin{pmatrix}0&-1\\1&0\end{pmatrix}$ en la base canónica y
             \[
                 p_g(x)=x^2+1,
             \]
-            que no tiene raíces reales: $g$ no tiene valores propios.
+            que no tiene raíces reales: $g$ no tiene autovalores.
         \end{enumerate}
     \end{example}
 \end{frame}
@@ -344,5 +478,5 @@
 
     \medskip
 
-    Sus valores propios son $1$ y $-1$, como habíamos visto directamente.
+    Sus autovalores son $1$ y $-1$, como habíamos visto directamente.
 \end{frame}

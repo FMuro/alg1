@@ -1,11 +1,11 @@
 % Criterio de diagonalización
 
 \begin{frame}[allowframebreaks, t]
-    \frametitle{Vectores propios de valores propios distintos}
+    \frametitle{Autovectores de autovalores distintos}
 
     \begin{proposition}
         Sea $f\colon V\to V$ un endomorfismo y sean $v_1,\ldots,v_r$
-        vectores propios de $f$ con valores propios
+        autovectores de $f$ con autovalores
         $\lambda_1,\ldots,\lambda_r$ \alert{distintos dos a dos}. Entonces
         $v_1,\ldots,v_r$ son linealmente independientes.
     \end{proposition}
@@ -51,7 +51,7 @@
     \frametitle{La suma de subespacios propios es directa}
 
     \begin{corollary}
-        Si $\lambda_1,\ldots,\lambda_r$ son valores propios distintos dos a
+        Si $\lambda_1,\ldots,\lambda_r$ son autovalores distintos dos a
         dos de $f\colon V\to V$, la suma $V_{\lambda_1}+\cdots+V_{\lambda_r}$
         es directa:
         \[
@@ -66,8 +66,7 @@
         \[
             (w_1-w_1')+\cdots+(w_r-w_r')=0,
         \]
-        con $w_i-w_i'\in V_{\lambda_i}$. Los sumandos no nulos son vectores
-        propios de valores propios distintos, luego son independientes; como
+        con $w_i-w_i'\in V_{\lambda_i}$. Los sumandos no nulos son autovectores de autovalores distintos, luego son independientes; como
         su suma, con todos los coeficientes iguales a $1$, es $0$, no puede
         haber ninguno. Así, $w_i=w_i'$ para todo $i$.
     \end{proof}
@@ -78,22 +77,20 @@
     \frametitle{Una condición suficiente}
 
     \begin{corollary}
-        Si $\dim V=n$ y $f\colon V\to V$ tiene $n$ valores propios
+        Si $\dim V=n$ y $f\colon V\to V$ tiene $n$ autovalores
         distintos, entonces $f$ es diagonalizable.
     \end{corollary}
 
     \begin{proof}
-        Sean $\lambda_1,\ldots,\lambda_n$ los valores propios y, para cada
-        uno, sea $v_i$ un vector propio de valor propio $\lambda_i$. Por la
+        Sean $\lambda_1,\ldots,\lambda_n$ los autovalores y, para cada
+        uno, sea $v_i$ un autovector de autovalor $\lambda_i$. Por la
         proposición, $v_1,\ldots,v_n$ son $n$ vectores independientes en un
-        espacio de dimensión $n$, luego forman una base de vectores
-        propios.
+        espacio de dimensión $n$, luego forman una base de autovectores.
     \end{proof}
 
     \medskip
 
-    El recíproco es falso: $\id_V$ es diagonalizable y solo tiene el valor
-    propio $1$.
+    El recíproco es falso: $\id_V$ es diagonalizable y solo tiene el autovalor $1$.
 
     \medskip
 
@@ -116,16 +113,16 @@
     \]
     la matriz es triangular superior:
     \[
-        M_{B,B}(f)=\begin{pmatrix}0&1&0\\0&1&2\\0&0&2\end{pmatrix},
+        M_B(f)=\begin{pmatrix}0&1&0\\0&1&2\\0&0&2\end{pmatrix},
         \qquad
         p_f(x)=-x(1-x)(2-x).
     \]
-    Tiene tres valores propios distintos, $0$, $1$ y $2$, en un espacio de
+    Tiene tres autovalores distintos, $0$, $1$ y $2$, en un espacio de
     dimensión $3$: $f$ es diagonalizable.
 
     \framebreak
 
-    En este caso es fácil adivinar vectores propios:
+    En este caso es fácil adivinar autovectores:
     \begin{align*}
         f(1)&=0=0\cdot1,\\
         f(x+1)&=(x+1)\cdot1=1\cdot(x+1),\\
@@ -133,69 +130,21 @@
     \end{align*}
     Así, en la base $B'=\{1,\ x+1,\ (x+1)^2\}$,
     \[
-        M_{B',B'}(f)=\begin{pmatrix}0&0&0\\0&1&0\\0&0&2\end{pmatrix}.
+        M_{B'}(f)=\begin{pmatrix}0&0&0\\0&1&0\\0&0&2\end{pmatrix}.
     \]
 \end{frame}
 
 
-\begin{frame}[allowframebreaks, t]
-    \frametitle{Recordatorio: raíces de polinomios}
-
-    Sea $p(x)\in k[x]$ un polinomio no nulo y $\lambda\in k$.
-    \begin{itemize}
-        \item \alert{Teorema del factor:} $p(\lambda)=0$ si y solo si
-        $p(x)=(x-\lambda)\,q(x)$ para algún $q(x)\in k[x]$.
-
-        En efecto, dividiendo $p(x)$ entre $x-\lambda$ obtenemos
-        $p(x)=(x-\lambda)q(x)+c$ con $c\in k$, y evaluando en $\lambda$
-        resulta $c=p(\lambda)$.
-
-        \item La \alert{multiplicidad} de $\lambda$ como raíz de $p(x)$ es el
-        mayor $m\geq0$ tal que $(x-\lambda)^m$ divide a $p(x)$. Equivale a
-        que $p(x)=(x-\lambda)^mq(x)$ con $q(\lambda)\neq0$. La multiplicidad
-        es $\geq1$ si y solo si $\lambda$ es raíz.
-    \end{itemize}
-
-    \framebreak
-
-    \begin{itemize}
-        \item Si $\lambda_1,\ldots,\lambda_r$ son las raíces distintas de
-        $p(x)$ en $k$, con multiplicidades $m_1,\ldots,m_r$, entonces
-        \[
-            p(x)=(x-\lambda_1)^{m_1}\cdots(x-\lambda_r)^{m_r}\,q(x),
-        \]
-        donde $q(x)$ no tiene raíces en $k$. En particular,
-        $m_1+\cdots+m_r\leq\deg p$.
-
-        \item Decimos que $p(x)$ \alert{se descompone en factores lineales}
-        en $k$ si $q(x)$ es constante, es decir, si
-        \[
-            p(x)=c\,(x-\lambda_1)^{m_1}\cdots(x-\lambda_r)^{m_r},
-            \qquad c\in k,
-        \]
-        o, equivalentemente, si $m_1+\cdots+m_r=\deg p$.
-    \end{itemize}
-
-    \medskip
-
-    Por ejemplo, $x^2+1$ no se descompone en factores lineales en $\R$,
-    pero $x^2-1=(x-1)(x+1)$ sí.
-\end{frame}
-
-
 \begin{frame}
-    \frametitle{Multiplicidad algebraica y multiplicidad geométrica}
+    \frametitle{Multiplicidad geométrica}
 
     \begin{definition}
         Sea $f\colon V\to V$ un endomorfismo de un espacio de dimensión
-        finita y $\lambda$ un valor propio de $f$.
-        \begin{itemize}
-            \item La \alert{multiplicidad algebraica} de $\lambda$, $m_\lambda$,
-            es su multiplicidad como raíz de $p_f(x)$.
-            \item La \alert{multiplicidad geométrica} de $\lambda$, $d_\lambda$,
-            es la dimensión del subespacio propio:
-            $d_\lambda=\dim V_\lambda$.
-        \end{itemize}
+        finita y $\lambda$ un autovalor de $f$. La \alert{multiplicidad
+        geométrica} de $\lambda$ es la dimensión del subespacio propio:
+        \[
+            d_\lambda=\dim V_\lambda.
+        \]
     \end{definition}
 
     \medskip
@@ -204,6 +153,12 @@
     \[
         d_\lambda=\dim V_\lambda=n-\rg(A-\lambda I_n).
     \]
+
+    \medskip
+
+    Recordemos que la multiplicidad algebraica $m_\lambda$ es la
+    multiplicidad de $\lambda$ como raíz del polinomio característico.
+    Vamos a compararlas.
 \end{frame}
 
 
@@ -215,7 +170,7 @@
         \[
             p_A(x)=(1-x)^2=(x-1)^2,
         \]
-        luego su único valor propio es $\lambda=1$, con $m_1=2$. Sin embargo,
+        luego su único autovalor es $\lambda=1$, con $m_1=2$. Sin embargo,
         \[
             d_1=2-\rg\begin{pmatrix}0&1\\0&0\end{pmatrix}=2-1=1.
         \]
@@ -224,8 +179,8 @@
     \medskip
 
     El subespacio propio es $V_1=\langle(1,0)\rangle$, de dimensión $1$.
-    Todos los vectores propios son múltiplos de $(1,0)$, así que no hay una
-    base de $k^2$ de vectores propios: $A$ \alert{no es diagonalizable}.
+    Todos los autovectores son múltiplos de $(1,0)$, así que no hay una
+    base de $k^2$ de autovectores: $A$ \alert{no es diagonalizable}.
 \end{frame}
 
 
@@ -233,35 +188,40 @@
     \frametitle{Determinante de una matriz triangular por bloques}
 
     \begin{lemma}
-        Sea $M$ una matriz cuadrada con entradas en un cuerpo de la forma
+        Sea $M$ una matriz cuadrada de orden $n$ de la forma
         \[
             M=\begin{pmatrix}aI_d&X\\0&Y\end{pmatrix},
         \]
-        donde $a$ es un escalar, $X$ es una matriz $d\times(n-d)$ e $Y$ es
-        cuadrada de orden $n-d$. Entonces $\det(M)=a^d\det(Y)$.
+        donde $X$ es una matriz $d\times(n-d)$ e $Y$ es cuadrada de orden
+        $n-d$, con entradas escalares o polinomios. Entonces
+        $\det(M)=a^d\det(Y)$.
     \end{lemma}
 
     \framebreak
 
     \begin{proof}
-        Por inducción en $d$. Si $d=0$, $M=Y$. Sea $d\geq1$. Como
-        $\det(M)=\det(M^t)$, desarrollamos $\det(M^t)$ por su primera fila,
-        que es la primera columna de $M$, es decir, $(a,0,\ldots,0)$:
+        Por inducción en $m=n-d$. Si $m=0$, $M=aI_d$ es triangular y
+        $\det(M)=a^d$. Sea $m\geq1$. La última fila de $M$ es
+        $(0,\ldots,0,y_{m1},\ldots,y_{mm})$. Desarrollando por ella,
         \[
-            \det(M)=\det(M^t)=a\det\bigl((M^t)_{11}\bigr)=a\det(M_{11}),
+            \det(M)=\sum_{j=1}^m(-1)^{n+d+j}\,y_{mj}\det(M_{n,d+j}).
         \]
-        pues $(M^t)_{11}=(M_{11})^t$. Al suprimir la primera fila y la
-        primera columna de $M$ queda
+        Al suprimir la última fila y la columna $d+j$ queda
         \[
-            M_{11}=\begin{pmatrix}aI_{d-1}&X'\\0&Y\end{pmatrix},
+            M_{n,d+j}=\begin{pmatrix}aI_d&X_j\\0&Y_{mj}\end{pmatrix},
         \]
-        donde $X'$ es $X$ sin su primera fila. Por hipótesis de inducción,
-        $\det(M_{11})=a^{d-1}\det(Y)$, luego $\det(M)=a^d\det(Y)$.
+        donde $X_j$ es $X$ sin su columna $j$. Por hipótesis de inducción,
+        $\det(M_{n,d+j})=a^d\det(Y_{mj})$. Como $(-1)^{n+d+j}=(-1)^{m+j}$,
+        \[
+            \det(M)=a^d\sum_{j=1}^m(-1)^{m+j}\,y_{mj}\det(Y_{mj})=a^d\det(Y),
+        \]
+        desarrollando $\det(Y)$ por su última fila.
     \end{proof}
 
     \medskip
 
-    Lo aplicaremos en el cuerpo $k(x)$, con $a=\lambda-x$.
+    Solo hemos usado el desarrollo por una fila, así que vale con entradas
+    polinómicas. Lo aplicaremos con $a=\lambda-x$.
 \end{frame}
 
 
@@ -269,7 +229,7 @@
     \frametitle{Relación entre las multiplicidades}
 
     \begin{proposition}
-        Si $\lambda$ es un valor propio de $f\colon V\to V$, entonces
+        Si $\lambda$ es un autovalor de $f\colon V\to V$, entonces
         \[
             1\leq d_\lambda\leq m_\lambda.
         \]
@@ -278,7 +238,7 @@
     \medskip
 
     La desigualdad $1\leq d_\lambda$ se cumple porque $V_\lambda\neq\{0\}$,
-    por ser $\lambda$ valor propio. Lo que hay que probar es que
+    por ser $\lambda$ autovalor. Lo que hay que probar es que
     $d_\lambda\leq m_\lambda$.
 
     \framebreak
@@ -287,11 +247,11 @@
         Sea $d=d_\lambda$, sea $\{v_1,\ldots,v_d\}$ una base de $V_\lambda$ y
         ampliémosla a una base $B=\{v_1,\ldots,v_n\}$ de $V$. Como
         $f(v_j)=\lambda v_j$ para $j\leq d$, las $d$ primeras columnas de
-        $M_{B,B}(f)$ son $\lambda e_1,\ldots,\lambda e_d$:
+        $M_B(f)$ son $\lambda e_1,\ldots,\lambda e_d$:
         \[
-            M_{B,B}(f)=\begin{pmatrix}\lambda I_d&X\\0&Y\end{pmatrix}.
+            M_B(f)=\begin{pmatrix}\lambda I_d&X\\0&Y\end{pmatrix}.
         \]
-        Restando $xI_n$ y aplicando el lema en $k(x)$ con $a=\lambda-x$,
+        Restando $xI_n$ y aplicando el lema con $a=\lambda-x$,
         \[
             p_f(x)=\begin{vmatrix}(\lambda-x)I_d&X\\0&Y-xI_{n-d}\end{vmatrix}
             =(\lambda-x)^d\,p_Y(x)=(-1)^d(x-\lambda)^d\,p_Y(x).
@@ -307,7 +267,7 @@
 
     \begin{theorem}
         Sea $f\colon V\to V$ un endomorfismo, $\dim V=n$, y sean
-        $\lambda_1,\ldots,\lambda_r$ sus valores propios distintos. Son
+        $\lambda_1,\ldots,\lambda_r$ sus autovalores distintos. Son
         equivalentes:
         \begin{enumerate}[(1)]
             \item $f$ es diagonalizable;
@@ -332,10 +292,10 @@
     \begin{proof}
         Probamos (1)$\Rightarrow$(4)$\Rightarrow$(3)$\Rightarrow$(2)$\Rightarrow$(1).
 
-        \alert{(1)$\Rightarrow$(4).} Sea $B$ una base de vectores propios y
-        sea $n_i$ el número de vectores de $B$ con valor propio $\lambda_i$.
-        La matriz $M_{B,B}(f)$ es diagonal, y en su diagonal aparecen los
-        valores propios de los vectores de $B$, con $\lambda_i$ repetido
+        \alert{(1)$\Rightarrow$(4).} Sea $B$ una base de autovectores y
+        sea $n_i$ el número de vectores de $B$ con autovalor $\lambda_i$.
+        La matriz $M_B(f)$ es diagonal, y en su diagonal aparecen los
+        autovalores de los vectores de $B$, con $\lambda_i$ repetido
         $n_i$ veces, así que
         \[
             p_f(x)=(\lambda_1-x)^{n_1}\cdots(\lambda_r-x)^{n_r}
@@ -343,7 +303,7 @@
         \]
         Por tanto, $p_f(x)$ se descompone en factores lineales y
         $m_{\lambda_i}=n_i$, pues los demás factores no se anulan en
-        $\lambda_i$. Además, los $n_i$ vectores de $B$ con valor propio
+        $\lambda_i$. Además, los $n_i$ vectores de $B$ con autovalor
         $\lambda_i$ son independientes y están en $V_{\lambda_i}$, luego
         $d_{\lambda_i}\geq n_i=m_{\lambda_i}$. Con la proposición anterior,
         $d_{\lambda_i}=m_{\lambda_i}$.
@@ -371,7 +331,7 @@
 
         \alert{(2)$\Rightarrow$(1).} Si $V=V_{\lambda_1}\oplus\cdots\oplus V_{\lambda_r}$,
         la unión de bases de los $V_{\lambda_i}$ es una base de $V$ (Tema~3).
-        Está formada por vectores propios, luego $f$ es diagonalizable.
+        Está formada por autovectores, luego $f$ es diagonalizable.
     \end{proof}
 \end{frame}
 
@@ -382,16 +342,15 @@
     \begin{itemize}
         \item Si $m_\lambda=1$, entonces $1\leq d_\lambda\leq m_\lambda=1$
         obliga a que $d_\lambda=1$. Por tanto, en (4) basta comprobar
-        $d_\lambda=m_\lambda$ para los valores propios con
+        $d_\lambda=m_\lambda$ para los autovalores con
         $m_\lambda\geq2$.
-        \item Si $f$ es diagonalizable, en cualquier base de vectores
-        propios la matriz diagonal tiene cada $\lambda_i$ repetido
+        \item Si $f$ es diagonalizable, en cualquier base de autovectores la matriz diagonal tiene cada $\lambda_i$ repetido
         exactamente $m_{\lambda_i}$ veces.
         \item Hay dos maneras de no ser diagonalizable:
         \begin{itemize}
             \item que $p_f(x)$ no se descomponga en factores lineales en $k$,
             como el giro $g$ de $\R^2$, con $p_g(x)=x^2+1$;
-            \item que $d_\lambda<m_\lambda$ para algún valor propio, como la
+            \item que $d_\lambda<m_\lambda$ para algún autovalor, como la
             matriz $\begin{pmatrix}1&1\\0&1\end{pmatrix}$.
         \end{itemize}
     \end{itemize}
@@ -406,14 +365,14 @@
         \item Calcular $p_A(x)$ y sus raíces en $k$, con sus multiplicidades
         $m_\lambda$. Si $p_A(x)$ no se descompone en factores lineales en
         $k$, $A$ no es diagonalizable.
-        \item Para cada valor propio con $m_\lambda\geq2$, calcular
+        \item Para cada autovalor con $m_\lambda\geq2$, calcular
         $d_\lambda=n-\rg(A-\lambda I_n)$. Si $d_\lambda<m_\lambda$ para
         alguno, $A$ no es diagonalizable.
-        \item En otro caso, $A$ es diagonalizable. Para cada valor propio,
+        \item En otro caso, $A$ es diagonalizable. Para cada autovalor,
         hallar una base de $V_\lambda$ resolviendo $(A-\lambda I_n)u=0$.
         \item Formar $P$ con los vectores de estas bases como columnas.
         Entonces $P^{-1}AP=D$, donde $D$ es diagonal y su entrada $j$ es el
-        valor propio del vector de la columna $j$ de $P$.
+        autovalor del vector de la columna $j$ de $P$.
     \end{enumerate}
 
     \medskip
@@ -423,7 +382,7 @@
 
 
 \begin{frame}[allowframebreaks, t]
-    \frametitle{Ejemplo: un valor propio doble}
+    \frametitle{Ejemplo: un autovalor doble}
 
     \begin{example}
         Diagonalicemos
@@ -437,7 +396,7 @@
         =(1-x)^3+1+1-3(1-x)\\
         &=-x^3+3x^2=-x^2(x-3).
     \end{align*}
-    Se descompone en factores lineales, con valores propios $0$ ($m_0=2$)
+    Se descompone en factores lineales, con autovalores $0$ ($m_0=2$)
     y $3$ ($m_3=1$).
 
     \alert{Multiplicidad geométrica de $0$.} Como $\rg(A)=1$,
@@ -480,7 +439,7 @@
     \[
         p_A(x)=x^2-\operatorname{tr}(A)\,x+\det(A)=x^2-4x+4=(x-2)^2,
     \]
-    que se descompone en factores lineales, con el valor propio $2$ y
+    que se descompone en factores lineales, con el autovalor $2$ y
     $m_2=2$. Pero
     \[
         d_2=2-\rg(A-2I_2)=2-\rg\begin{pmatrix}1&1\\-1&-1\end{pmatrix}=2-1=1<m_2.
@@ -528,7 +487,7 @@
     \end{example}
 
     La matriz es triangular, así que $p_A(x)=(1-x)^2(2-x)$, que se
-    descompone en factores lineales, con valores propios $1$ ($m_1=2$) y $2$
+    descompone en factores lineales, con autovalores $1$ ($m_1=2$) y $2$
     ($m_2=1$). Basta estudiar $d_1=3-\rg(A-I_3)$, donde
     \[
         A-I_3=\begin{pmatrix}0&a&1\\0&0&b\\0&0&1\end{pmatrix}.

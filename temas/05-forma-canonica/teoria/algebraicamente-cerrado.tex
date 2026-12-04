@@ -9,7 +9,7 @@
     \medskip
 
     \begin{itemize}
-        \item Como matriz de $M_2(\R)$, no tiene valores propios: $x^2+1$ no
+        \item Como matriz de $M_2(\R)$, no tiene autovalores: $x^2+1$ no
         tiene raíces reales. No es diagonalizable.
         \item Como $\R\subset\C$, también podemos verla como matriz de
         $M_2(\C)$. Su polinomio característico es el mismo, pero ahora
@@ -132,29 +132,28 @@
 
 
 \begin{frame}
-    \frametitle{Existencia de valores propios}
+    \frametitle{Existencia de autovalores}
 
     \begin{corollary}
         Sea $k$ algebraicamente cerrado y $f\colon V\to V$ un endomorfismo de
         un espacio de dimensión finita $n\geq1$. Entonces:
         \begin{enumerate}[(1)]
-            \item $f$ tiene al menos un valor propio y, por tanto, algún
-            vector propio;
+            \item $f$ tiene al menos un autovalor y, por tanto, algún
+            autovector;
             \item $p_f(x)$ se descompone en factores lineales, y la suma de
-            las multiplicidades algebraicas de los valores propios es $n$.
+            las multiplicidades algebraicas de los autovalores es $n$.
         \end{enumerate}
     \end{corollary}
 
     \begin{proof}
         $p_f(x)$ tiene grado $n\geq1$, luego tiene alguna raíz en $k$, que es
-        un valor propio, y se descompone en factores lineales por la
+        un autovalor, y se descompone en factores lineales por la
         proposición anterior.
     \end{proof}
 
     \medskip
 
-    Sobre $\R$ esto es falso: el giro $g$ de $\R^2$ no tiene valores
-    propios.
+    Sobre $\R$ esto es falso: el giro $g$ de $\R^2$ no tiene autovalores.
 \end{frame}
 
 
@@ -166,7 +165,7 @@
         un espacio de dimensión finita. Entonces $f$ es diagonalizable si y
         solo si
         \[
-            d_\lambda=m_\lambda\qquad\text{para todo valor propio }\lambda
+            d_\lambda=m_\lambda\qquad\text{para todo autovalor }\lambda
             \text{ de }f.
         \]
     \end{theorem}
@@ -204,7 +203,7 @@
     \medskip
 
     Lo mismo ocurre con la matriz de la derivación de $\C_n[x]$ para
-    $n\geq1$: su único valor propio es $0$, con $m_0=n+1$ y $d_0=1$.
+    $n\geq1$: su único autovalor es $0$, con $m_0=n+1$ y $d_0=1$.
 
     \medskip
 
@@ -253,12 +252,12 @@
 
 
 \begin{frame}[allowframebreaks, t]
-    \frametitle{Valores propios complejos de una matriz real}
+    \frametitle{Autovalores complejos de una matriz real}
 
     \begin{proposition}
-        Sea $A\in M_n(\R)$. Si $\lambda\in\C$ es un valor propio de $A$ con
-        vector propio $u\in\C^n$, entonces su conjugado $\bar\lambda$ también
-        es valor propio de $A$, con vector propio $\bar u$, el vector cuyas
+        Sea $A\in M_n(\R)$. Si $\lambda\in\C$ es un autovalor de $A$ con
+        autovector $u\in\C^n$, entonces su conjugado $\bar\lambda$ también
+        es autovalor de $A$, con autovector $\bar u$, el vector cuyas
         entradas son las conjugadas de las de $u$.
     \end{proposition}
 
@@ -275,14 +274,14 @@
 
     \framebreak
 
-    Los valores propios no reales de una matriz real aparecen, pues, por
-    parejas conjugadas, y los vectores propios correspondientes también.
+    Los autovalores no reales de una matriz real aparecen, pues, por
+    parejas conjugadas, y los autovectores correspondientes también.
     En los ejemplos anteriores:
     \begin{itemize}
         \item $\begin{pmatrix}0&-1\\1&0\end{pmatrix}$: $i$ y $-i$, con
-        vectores propios $(1,-i)$ y $(1,i)$;
+        autovectores $(1,-i)$ y $(1,i)$;
         \item $\begin{pmatrix}0&1&0\\0&0&1\\2&-1&2\end{pmatrix}$: $i$ y $-i$,
-        con vectores propios $(1,i,-1)$ y $(1,-i,-1)$.
+        con autovectores $(1,i,-1)$ y $(1,-i,-1)$.
     \end{itemize}
 
     \medskip
@@ -290,12 +289,12 @@
     Como $p_A(x)$ tiene coeficientes reales, conjugando
     $p_A(x)=(x-\lambda)^mq(x)$ se ve que $\lambda$ y $\bar\lambda$ tienen la
     misma multiplicidad. Por tanto, si $n$ es impar, una matriz real tiene
-    algún valor propio real.
+    algún autovalor real.
 \end{frame}
 
 
 \begin{frame}[allowframebreaks, t]
-    \frametitle{Traza, determinante y valores propios}
+    \frametitle{Traza, determinante y autovalores}
 
     \begin{proposition}
         Sea $A\in M_n(k)$ y supongamos que $p_A(x)$ se descompone en factores
@@ -303,7 +302,7 @@
         \[
             p_A(x)=(-1)^n(x-\mu_1)\cdots(x-\mu_n),
         \]
-        donde cada valor propio aparece tantas veces como su multiplicidad
+        donde cada autovalor aparece tantas veces como su multiplicidad
         algebraica. Entonces
         \[
             \operatorname{tr}(A)=\mu_1+\cdots+\mu_n,
