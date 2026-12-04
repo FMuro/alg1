@@ -1,0 +1,227 @@
+\documentclass{exam}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\pointpoints{punto}{puntos}
+
+% Descomentar para imprimir las soluciones
+\printanswers
+\renewcommand{\solutiontitle}{\noindent\textbf{Solución:}\enspace}
+
+\newcommand{\R}{\mathbb{R}}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\im}{im}
+
+\pagestyle{headandfoot}
+\firstpagefooter{Álgebra Lineal y Geometría I}{Examen}{\today}
+\firstpagefootrule
+
+\begin{document}
+
+\hskip -0.5cm\begin{tabular}{|c|c|}
+    \hline    & $\phantom{\hskip 14.2cm}$ \\
+    Apellidos & \\[2ex]
+    \hline    & \\
+    Nombre    & \\[2ex]
+    \hline
+\end{tabular}
+\bigskip
+
+Preguntas:
+
+\begin{questions}
+
+\question[10] Denotamos por $\R_2[x]$ el espacio vectorial real de los polinomios
+de grado menor o igual que $2$ con coeficientes reales. Para cada $a\in\R$ se
+considera la aplicación
+\[
+    f_a\colon \R_2[x]\longrightarrow \R_2[x],\qquad f_a(p)=p(x)+p(a)\,x^2.
+\]
+
+\begin{parts}
+    \part[1\half] Demuestra que $f_a$ es un endomorfismo y calcula su matriz
+    $M_B(f_a)$ respecto de la base $B=\{1,x,x^2\}$. Prueba que $f_a$ es un
+    automorfismo para todo $a\in\R$.
+
+    \begin{solution}
+        Si $p,q\in\R_2[x]$ y $\lambda,\mu\in\R$, la evaluación en $a$ es lineal,
+        $(\lambda p+\mu q)(a)=\lambda p(a)+\mu q(a)$, luego
+        \[
+            f_a(\lambda p+\mu q)
+            =\lambda p+\mu q+\bigl(\lambda p(a)+\mu q(a)\bigr)x^2
+            =\lambda f_a(p)+\mu f_a(q).
+        \]
+        Además $f_a(p)$ tiene grado menor o igual que $2$, así que $f_a$ es un
+        endomorfismo de $\R_2[x]$. Como
+        \[
+            f_a(1)=1+x^2,\qquad f_a(x)=x+a\,x^2,\qquad f_a(x^2)=(1+a^2)\,x^2,
+        \]
+        la matriz pedida es
+        \[
+            M_B(f_a)=
+            \begin{pmatrix}
+                1 & 0 & 0     \\
+                0 & 1 & 0     \\
+                1 & a & 1+a^2
+            \end{pmatrix}.
+        \]
+        Es triangular, así que $\det M_B(f_a)=1+a^2>0$. Por tanto $M_B(f_a)$ es
+        invertible y $f_a$ es un automorfismo para todo $a\in\R$.
+    \end{solution}
+
+    \part[1\half] Calcula una base de la imagen de $f_a-\id$. Usa el teorema de
+    la dimensión para determinar la dimensión de su núcleo y da una base de
+    este.
+
+    \begin{solution}
+        Para todo $p\in\R_2[x]$ se tiene $(f_a-\id)(p)=p(a)\,x^2$, así que
+        $\im(f_a-\id)\subseteq\langle x^2\rangle$. Además
+        $(f_a-\id)(1)=x^2\neq 0$, luego $\im(f_a-\id)=\langle x^2\rangle$ y una
+        base de la imagen es $\{x^2\}$.
+
+        Por el teorema de la dimensión,
+        \[
+            \dim\ker(f_a-\id)=\dim\R_2[x]-\dim\im(f_a-\id)=3-1=2.
+        \]
+        Por otra parte, $\ker(f_a-\id)=\{p\in\R_2[x] : p(a)=0\}$. Los
+        polinomios $x-a$ y $x^2-a^2$ se anulan en $a$, así que están en el
+        núcleo, y son linealmente independientes porque tienen grados
+        distintos. Dos vectores linealmente independientes en un espacio de
+        dimensión $2$ forman una base, luego una base del núcleo es
+        \[
+            \{\,x-a,\; x^2-a^2\,\}.
+        \]
+    \end{solution}
+
+    \part[2\half] Calcula los autovalores de $f_a$, con sus multiplicidades
+    algebraica y geométrica. Determina para qué valores de $a$ es diagonalizable
+    $f_a$.
+
+    \begin{solution}
+        Como $M_B(f_a)$ es triangular,
+        \[
+            p_{f_a}(x)=\det\bigl(M_B(f_a)-xI_3\bigr)=(1-x)^2\,(1+a^2-x).
+        \]
+        Todas sus raíces son reales, así que $f_a$ es diagonalizable si y solo si
+        la multiplicidad geométrica de cada autovalor coincide con la algebraica.
+        Además, por el apartado anterior, $d_1=\dim\ker(f_a-\id)=2$ para todo $a$.
+        \begin{itemize}
+            \item Si $a\neq 0$, entonces $1+a^2\neq 1$. Los autovalores son
+                  $\lambda=1$, con $m_1=2$ y $d_1=2$, y $\lambda=1+a^2$, con
+                  $m_{1+a^2}=1$ y, por tanto, $d_{1+a^2}=1$ (pues
+                  $1\le d_\lambda\le m_\lambda$). Las multiplicidades coinciden y
+                  $f_a$ es \textbf{diagonalizable}.
+            \item Si $a=0$, el único autovalor es $\lambda=1$, con $m_1=3$ y
+                  $d_1=2$. Como $d_1<m_1$, $f_0$ \textbf{no es diagonalizable}.
+        \end{itemize}
+    \end{solution}
+
+    \part[1\half] Para $a=1$, da una base de $\R_2[x]$ formada por autovectores
+    de $f_1$ y una matriz invertible $P$ tal que $P^{-1}M_B(f_1)P$ sea diagonal.
+
+    \begin{solution}
+        Para $a=1$, los autovalores son $1$ y $2$. Por el apartado 2,
+        $V_1=\langle x-1,\,x^2-1\rangle$. Para $\lambda=2$,
+        \[
+            M_B(f_1)-2I_3=
+            \begin{pmatrix}
+                -1 & 0  & 0 \\
+                0  & -1 & 0 \\
+                1  & 1  & 0
+            \end{pmatrix},
+        \]
+        cuyo núcleo está dado por $v_1=v_2=0$; luego $V_2=\langle x^2\rangle$
+        (también se ve directamente: $f_1(x^2)=2x^2$). Una base de autovectores
+        es $\{x-1,\;x^2-1,\;x^2\}$ y
+        \[
+            P=
+            \begin{pmatrix}
+                -1 & -1 & 0 \\
+                1  & 0  & 0 \\
+                0  & 1  & 1
+            \end{pmatrix},
+            \qquad
+            P^{-1}M_B(f_1)P=
+            \begin{pmatrix}
+                1 & 0 & 0 \\
+                0 & 1 & 0 \\
+                0 & 0 & 2
+            \end{pmatrix}.
+        \]
+    \end{solution}
+
+    \part[3] Sea $V$ un espacio vectorial de dimensión $n\geq 2$ sobre un cuerpo
+    $k$ y sea $g$ un endomorfismo de $V$ tal que $\dim\im(g-\id)=1$.
+
+    \begin{subparts}
+        \subpart[2] Demuestra que $g$ es diagonalizable si y solo si
+        $\tr(g)\neq n$.
+
+        \subpart[1] Dada una matriz no nula $C\in M_2(\R)$, se considera el
+        endomorfismo
+        \[
+            g_C\colon M_2(\R)\longrightarrow M_2(\R),\qquad
+            g_C(X)=X+\tr(X)\,C.
+        \]
+        Determina para qué matrices $C$ es diagonalizable $g_C$.
+    \end{subparts}
+
+    \begin{solution}
+        \textbf{(i)} Sea $h=g-\id$. Para todo $v\in V$ y $\lambda\in k$,
+        $g(v)=\lambda v$ si y solo si $h(v)=(\lambda-1)v$. Por tanto $g$ y $h$
+        tienen los mismos autovectores, y $g$ es diagonalizable si y solo si lo
+        es $h$. Además, si $M$ es la matriz de $g$ en una base, la de $h$ es
+        $M-I_n$, luego $\tr(h)=\tr(g)-n$. Basta probar, pues, que $h$ es
+        diagonalizable si y solo si $c=\tr(h)$ es no nulo.
+
+        Por el teorema de la dimensión, $\dim\ker h=n-\dim\im h=n-1\geq 1$. Así,
+        $0$ es autovalor de $h$ con $d_0=n-1$ y, como $d_0\le m_0$, se tiene
+        $m_0\geq n-1$. Entonces $x^{n-1}$ divide a $p_h(x)$, que tiene grado $n$
+        y coeficiente principal $(-1)^n$, luego
+        \[
+            p_h(x)=(-1)^n x^{n-1}(x-c')
+        \]
+        para algún $c'\in k$. El coeficiente de $x^{n-1}$ es
+        $(-1)^{n-1}c'$, y debe ser $(-1)^{n-1}\tr(h)$; por tanto $c'=\tr(h)=c$.
+        \begin{itemize}
+            \item Si $c\neq 0$, los autovalores de $h$ son $0$, con
+                  $m_0=n-1=d_0$, y $c$, con $m_c=1=d_c$. Todas las raíces de
+                  $p_h$ están en $k$ y las multiplicidades coinciden, así que
+                  $h$ es diagonalizable.
+            \item Si $c=0$, entonces $p_h(x)=(-1)^nx^n$; el único autovalor es
+                  $0$, con $m_0=n$ y $d_0=n-1$. Luego $h$ no es diagonalizable.
+        \end{itemize}
+
+        \textbf{(ii)} Sea $h=g_C-\id$, es decir, $h(X)=\tr(X)\,C$. Como la
+        traza es lineal, $g_C$ es un endomorfismo. Su imagen está contenida en
+        $\langle C\rangle$ y contiene a $h(E_{11})=C\neq 0$, así que
+        $\im(g_C-\id)=\langle C\rangle$ tiene dimensión $1$ y podemos aplicar
+        el apartado anterior con $n=\dim M_2(\R)=4$.
+
+        Calculamos la traza de $g_C$ con su matriz respecto de la base
+        $\{E_{11},E_{12},E_{21},E_{22}\}$. Si $C=(c_{ij})$, se tiene
+        \[
+            g_C(E_{11})=E_{11}+C,\quad g_C(E_{12})=E_{12},\quad
+            g_C(E_{21})=E_{21},\quad g_C(E_{22})=E_{22}+C,
+        \]
+        luego
+        \[
+            M(g_C)=
+            \begin{pmatrix}
+                1+c_{11} & 0 & 0 & c_{11}   \\
+                c_{12}   & 1 & 0 & c_{12}   \\
+                c_{21}   & 0 & 1 & c_{21}   \\
+                c_{22}   & 0 & 0 & 1+c_{22}
+            \end{pmatrix}
+        \]
+        y $\tr(g_C)=4+c_{11}+c_{22}=4+\tr(C)$. Por el apartado anterior,
+        $g_C$ es diagonalizable si y solo si $\tr(C)\neq 0$.
+    \end{solution}
+\end{parts}
+
+\end{questions}
+
+\end{document}
