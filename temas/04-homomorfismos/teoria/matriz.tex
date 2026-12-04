@@ -97,6 +97,27 @@
 \end{frame}
 
 
+\begin{frame}
+    \frametitle{Matriz de un endomorfismo}
+
+    Si $f\colon V\to V$ es un endomorfismo, podemos tomar la misma base $B$
+    de $V$ en el dominio y en el codominio. En ese caso escribimos
+    \[
+        M_B(f)=M_{B,B}(f)
+    \]
+    y decimos que es la \alert{matriz de $f$ respecto de $B$}. Es una
+    matriz cuadrada de orden $\dim V$ y cumple
+    \[
+        f(u)_B=M_B(f)\,u_B\qquad\text{para todo }u\in V.
+    \]
+
+    \medskip
+
+    Si en el dominio y en el codominio tomamos bases distintas $B$ y $B'$
+    de $V$, seguimos escribiendo $M_{B,B'}(f)$.
+\end{frame}
+
+
 \begin{frame}[fragile]
     \frametitle{La matriz representa al homomorfismo}
 
@@ -135,11 +156,11 @@
             \item Si $B$ y $B'$ son bases de $V$, la matriz de
             $\id_V\colon V\to V$ respecto de $B$ y $B'$ es
             $M_{B,B'}(\id_V)=M(B,B')$, la \alert{matriz de cambio de base}
-            del Tema~2; en particular, $M_{B,B}(\id_V)=I_n$.
+            del Tema~2; en particular, $M_B(\id_V)=I_n$.
             \item La aplicación nula $0\colon V\to V'$ tiene matriz nula $M_{B,B'}(0)=0$ en
             cualquier par de bases.
             \item La homotecia $h\colon V\to V$, $h(u)=\lambda u$, tiene
-            matriz $M_{B,B}(h)=\lambda I_n$ si tomamos la misma base $B$ en el dominio y el codominio pues $f(u)_B=(\lambda u)_B=\lambda u_B=\lambda I_n u_B$.
+            matriz $M_B(h)=\lambda I_n$ respecto de cualquier base $B$ de $V$, pues $h(u)_B=(\lambda u)_B=\lambda u_B=\lambda I_n u_B$.
             \item Si $\dim V=n$ y $C$ es la base canónica de $k^n$, la
             aplicación de coordenadas $c_B\colon V\to k^n$ cumple
             $M_{B,C}(c_B)=I_n$.
@@ -188,7 +209,7 @@
     \begin{example}
         Sea $T\colon M_2(k)\to M_2(k)$, $T(A)=A^t$, y sea
         $B=\{E_{11},E_{12},E_{21},E_{22}\}$ la base habitual. Calculemos
-        $M_{B,B}(T)$.
+        $M_B(T)$.
     \end{example}
 
     Las coordenadas de $\begin{pmatrix}a&b\\c&d\end{pmatrix}$ en $B$ son
@@ -199,7 +220,7 @@
     \]
     las columnas de la matriz son $e_1,e_3,e_2,e_4$:
     \[
-        M_{B,B}(T)=
+        M_B(T)=
         \begin{pmatrix}
             1&0&0&0\\
             0&0&1&0\\
@@ -305,7 +326,7 @@
     Recordemos que el giro de ángulo $\theta$ es el homomorfismo
     $f_\theta\colon\R^2\to\R^2$ de matriz, respecto de la base canónica $C$,
     \[
-        M_{C,C}(f_\theta)=R_\theta=\begin{pmatrix}
+        M_C(f_\theta)=R_\theta=\begin{pmatrix}
             \cos\theta&-\sin\theta\\\sin\theta&\cos\theta
         \end{pmatrix}.
     \]
@@ -389,9 +410,9 @@
         \[
             A=\begin{pmatrix}2&1\\1&2\end{pmatrix}.
         \]
-        Tomemos la base $B=\{(1,1),(1,-1)\}$ y la base canónica $C=\{(1,0),(0,1)\}$. Entonces $M_{C,C}(f)=A$ y
+        Tomemos la base $B=\{(1,1),(1,-1)\}$ y la base canónica $C=\{(1,0),(0,1)\}$. Entonces $M_C(f)=A$ y
         \[
-            M_{B,B}(f)=M(C,B)\,M_{C,C}(f)\,M(B,C).
+            M_B(f)=M(C,B)\,M_C(f)\,M(B,C).
         \] 
         Por un lado, $M(B,C)$ es la matriz cuyas columnas son los vectores de $B$ en coordenadas canónicas:
         \[
@@ -408,7 +429,7 @@
         \]
         Por tanto,
         \[
-            M_{B,B}(f)=\frac12\begin{pmatrix}1&1\\1&-1\end{pmatrix}
+            M_B(f)=\frac12\begin{pmatrix}1&1\\1&-1\end{pmatrix}
             \begin{pmatrix}2&1\\1&2\end{pmatrix}
             \begin{pmatrix}1&1\\1&-1\end{pmatrix}
             =\begin{pmatrix}3&0\\0&1\end{pmatrix}.
@@ -433,8 +454,8 @@
         \alert{(1)$\Rightarrow$(2).} Si $f$ es un isomorfismo, $f^{-1}$ también. Como $f^{-1}\circ f=\id_V$ y $f\circ f^{-1}=\id_{V'}$, el teorema
         sobre la composición da
         \begin{align*}
-            M_{B',B}(f^{-1})\,M_{B,B'}(f)&=M_{B,B}(\id_V)=I,\\
-            M_{B,B'}(f)\,M_{B',B}(f^{-1})&=M_{B',B'}(\id_{V'})=I.
+            M_{B',B}(f^{-1})\,M_{B,B'}(f)&=M_B(\id_V)=I,\\
+            M_{B,B'}(f)\,M_{B',B}(f^{-1})&=M_{B'}(\id_{V'})=I.
         \end{align*}
 
         Por tanto $M_{B,B'}(f)$ es invertible, con inversa
@@ -455,8 +476,8 @@
         Por la unicidad en el teorema sobre la matriz de un homomorfismo,
         $M_{B',B}(g)=M_{B,B'}(f)^{-1}$. Por el teorema sobre la composición,
         \begin{align*}
-            M_{B,B}(g\circ f)&=M_{B',B}(g)\,M_{B,B'}(f)=I=M_{B,B}(\id_V),\\
-            M_{B',B'}(f\circ g)&=M_{B,B'}(f)\,M_{B',B}(g)=I=M_{B',B'}(\id_{V'}).
+            M_B(g\circ f)&=M_{B',B}(g)\,M_{B,B'}(f)=I=M_B(\id_V),\\
+            M_{B'}(f\circ g)&=M_{B,B'}(f)\,M_{B',B}(g)=I=M_{B'}(\id_{V'}).
         \end{align*}
         Como un homomorfismo queda determinado por su matriz,
         $g\circ f=\id_V$ y $f\circ g=\id_{V'}$. Luego $f$ es biyectivo, es
