@@ -270,78 +270,38 @@
         \]
     \end{definition}
 
-    \medskip
-
-    Es un subespacio de $V$, por ser el núcleo del endomorfismo
-    $f-\lambda\id_V$. Además:
+    Es un subespacio de $V$, por ser el núcleo de un endomorfismo. Además:
     \begin{itemize}
         \item $\lambda$ es autovalor de $f$ si y solo si
         $V_\lambda\neq\{0\}$;
         \item en ese caso, los autovectores de autovalor $\lambda$
         son los vectores no nulos de $V_\lambda$.
+        \item Si $V$ es de dimensión finita $n$, unas ecuaciones implícitas de $V_\lambda$ respecto de una base $B$ de $V$ son \[V_\lambda\colon \left(M_B(f)-\lambda I_n\right)x=0;\]
+        \item $\lambda$ es autovalor de $f$ si y solo si
+        $\det(M_B(f)-\lambda I_n)=0$;
+        \item la \alert{multiplicidad geométrica} de un autovalor $\lambda$ de $f$ es \[\mu_\lambda=\dim V_\lambda=n-\rg(M_B(f)-\lambda I_n).\]
     \end{itemize}
 
-    \medskip
-
-    Para una matriz $A\in M_n(k)$, $V_\lambda$ es el conjunto de soluciones
-    del sistema homogéneo $(A-\lambda I_n)u=0$, luego
-    \[
-        \dim V_\lambda=n-\rg(A-\lambda I_n).
-    \]
 \end{frame}
 
-
 \begin{frame}
-    \frametitle{Autovalores y autovectores en coordenadas}
+    \frametitle{Subespacios propios}
 
-    \begin{proposition}
-        Sea $f\colon V\to V$ un endomorfismo, $B$ una base de $V$ y
-        $A=M_B(f)$. Para $u\in V$ y $\lambda\in k$,
+    \begin{definition}
+        Sea $A\in M_n(k)$ una matriz y $\lambda\in k$. El
+        \alert{subespacio propio} de $A$ asociado a $\lambda$ es
         \[
-            f(u)=\lambda u\quad\Longleftrightarrow\quad Au_B=\lambda u_B.
+            V_\lambda=\{u\in k^n:\ Au=\lambda u\}\colon (A-\lambda I_n)x=0.
         \]
-        Por tanto, $f$ y $A$ tienen los mismos autovalores, y $u$ es un
-        autovector de $f$ si y solo si $u_B$ es un autovector de $A$.
-    \end{proposition}
+    \end{definition}
 
-    \begin{proof}
-        Como $f(u)_B=Au_B$ y $(\lambda u)_B=\lambda u_B$, la igualdad
-        $f(u)=\lambda u$ equivale a $Au_B=\lambda u_B$, pues la aplicación
-        de coordenadas es biyectiva. Además, $u\neq0$ si y solo si
-        $u_B\neq0$.
-    \end{proof}
+    Es un subespacio de $k^n$ al estar definido por unas ecuaciones implícitas. Además:
+    \begin{itemize}
+        \item $\lambda$ es autovalor de $A$ si y solo si
+        $V_\lambda\neq\{0\}$, es decir, si y solo si $\det(A-\lambda I_n)=0$;
+        \item en ese caso, los autovectores de autovalor $\lambda$
+        son los vectores no nulos de $V_\lambda$.
+        \item La \alert{multiplicidad geométrica} de un autovalor $\lambda$ de $A$ es \[\mu_\lambda=\dim V_\lambda=n-\rg(A-\lambda I_n).\]
+    \end{itemize}
 
-    \medskip
-
-    Así, para estudiar los autovalores de $f$ basta trabajar con
-    cualquiera de sus matrices.
-\end{frame}
-
-
-\begin{frame}
-    \frametitle{Autovalores y determinantes}
-
-    \begin{proposition}
-        Sea $A\in M_n(k)$. Un escalar $\lambda\in k$ es un autovalor de $A$
-        si y solo si
-        \[
-            \det(A-\lambda I_n)=0.
-        \]
-    \end{proposition}
-
-    \begin{proof}
-        $\lambda$ es autovalor de $A$ si y solo si el sistema homogéneo
-        $(A-\lambda I_n)u=0$ tiene alguna solución no nula. Por el Tema~1,
-        esto ocurre si y solo si $\rg(A-\lambda I_n)<n$, es decir, si y solo
-        si $A-\lambda I_n$ no es invertible, lo que equivale a
-        $\det(A-\lambda I_n)=0$.
-    \end{proof}
-
-    \medskip
-
-    Esta condición permite \alert{calcular} los autovalores: son las
-    soluciones $\lambda$ de la ecuación $\det(A-\lambda I_n)=0$. Para
-    estudiarla, trataremos $\lambda$ como una indeterminada. El
-    determinante resultante es un polinomio, el \alert{polinomio
-    característico} de $A$, y los autovalores son sus raíces.
 \end{frame}

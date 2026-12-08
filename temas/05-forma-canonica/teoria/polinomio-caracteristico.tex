@@ -18,19 +18,27 @@
             \in k[x].
         \]
     \end{definition}
+\end{frame}
 
-    \medskip
 
-    Las entradas de $A-xI_n$ son polinomios, pero su determinante se define
-    con la misma fórmula inductiva del Tema~1, que solo usa sumas y
-    productos de las entradas. Por eso $p_A(x)$ es un polinomio y, como
-    evaluar en $\lambda\in k$ respeta sumas y productos,
-    \[
-        p_A(\lambda)=\det(A-\lambda I_n)\qquad\text{para todo }\lambda\in k.
-    \]
-    Por la misma razón, los resultados del Tema~1 que se deducen solo de la
-    definición, como el desarrollo por cualquier fila, valen también con
-    entradas polinómicas.
+\begin{frame}
+    \frametitle{Ejemplo: matrices de orden $2$}
+
+    \begin{example}
+        Si $A=\begin{pmatrix}a_{11}&a_{12}\\a_{21}&a_{22}\end{pmatrix}\in M_2(k)$,
+        entonces
+        \[
+            \begin{aligned}
+                p_A(x)&=\begin{vmatrix}a_{11}-x&a_{12}\\a_{21}&a_{22}-x\end{vmatrix}\\
+                &=(a_{11}-x)(a_{22}-x)-a_{12}a_{21}\\
+                &=x^2-(a_{11}+a_{22})\,x+(a_{11}a_{22}-a_{12}a_{21}).
+            \end{aligned}
+        \]
+        Es decir,
+        \[
+            p_A(x)=x^2-\operatorname{tr}(A)\,x+\det(A).
+        \]
+    \end{example}
 \end{frame}
 
 
@@ -42,16 +50,14 @@
         \begin{itemize}
             \item $p_A(x)$ tiene grado $n$;
             \item su coeficiente líder es $(-1)^n$;
-            \item el coeficiente de $x^{n-1}$ es $(-1)^{n-1}\operatorname{tr}(A)$;
+            \item el coeficiente de grado $n-1$ es $(-1)^{n-1}\operatorname{tr}(A)$;
             \item su término independiente es $\det(A)$.
         \end{itemize}
         Es decir,
         \[
             p_A(x)=(-1)^nx^n+(-1)^{n-1}\operatorname{tr}(A)\,x^{n-1}
-            +\cdots+\det(A),
+            +\cdots+\det(A).
         \]
-        donde los puntos suspensivos son términos de grado menor que $n-1$
-        (para $n=1$, $p_A(x)=-x+a_{11}$).
     \end{proposition}
 
     \framebreak
@@ -60,73 +66,30 @@
         El término independiente es $p_A(0)=\det(A-0\cdot I_n)=\det(A)$.
         Falta ver la forma de los términos de grado $n$ y $n-1$.
 
-        \alert{Un paso previo.} Sea $M$ una matriz cuadrada cuyas entradas son
-        polinomios de grado $\leq1$, y sea $r$ el número de filas de $M$
-        que contienen alguna entrada no constante. Entonces
-        $\deg\det(M)\leq r$ (si $\det(M)\neq0$).
+        \medskip
 
-        Por inducción en el orden de $M$: en
-        $\det(M)=\sum_j(-1)^{1+j}m_{1j}\det(M_{1j})$, si la primera fila es
-        constante, cada sumando tiene grado $\leq r$ por hipótesis de
-        inducción; si no lo es, $\deg m_{1j}\leq1$ y $M_{1j}$ tiene a lo
-        sumo $r-1$ filas no constantes, luego cada sumando tiene grado
-        $\leq1+(r-1)=r$.
-
-        \framebreak
-
-        \alert{La proposición}, por inducción en $n$. Para $n=1$ es
-        evidente. Sea $n>1$. Desarrollando $\det(A-xI_n)$ por la primera
-        fila,
+        Sean $f_1,\ldots,f_n$ las filas de $A$ y $e_1,\ldots,e_n$ las de
+        $I_n$, y denotemos por $\det(w_1,\ldots,w_n)$ el determinante de la
+        matriz cuyas filas son $w_1,\ldots,w_n$. La fila $i$ de $A-xI_n$ es
+        $f_i-xe_i$, así que
         \[
-            p_A(x)=(a_{11}-x)\,\det(A_{11}-xI_{n-1})
-            +\sum_{j=2}^n(-1)^{1+j}a_{1j}\det\bigl((A-xI_n)_{1j}\bigr).
+            p_A(x)=\det(f_1-xe_1,\,f_2-xe_2,\,\ldots,\,f_n-xe_n).
         \]
-        Para $j\geq2$, la matriz $(A-xI_n)_{1j}$ se obtiene suprimiendo la
-        fila $1$ y la columna $j$, que contienen las entradas $a_{11}-x$ y
-        $a_{jj}-x$. Solo le quedan $n-2$ filas con alguna $x$, así que, por el
-        paso previo, esos sumandos tienen grado $\leq n-2$.
-
-        \framebreak
-
-        Por hipótesis de inducción,
+        Por la linealidad respecto de la primera fila,
         \[
-            \det(A_{11}-xI_{n-1})=p_{A_{11}}(x)
-            =(-1)^{n-1}x^{n-1}+(-1)^{n-2}\operatorname{tr}(A_{11})\,x^{n-2}
-            +\cdots.
+            p_A(x)=\det(f_1,\,f_2-xe_2,\,\ldots,\,f_n-xe_n)
+            -x\det(e_1,\,f_2-xe_2,\,\ldots,\,f_n-xe_n).
         \]
-        Multiplicando por $a_{11}-x$, los términos de grado $n$ y $n-1$ de
-        $p_A(x)$ son
-        \[
-            (-1)^nx^n+(-1)^{n-1}\bigl(a_{11}+\operatorname{tr}(A_{11})\bigr)x^{n-1}
-            =(-1)^nx^n+(-1)^{n-1}\operatorname{tr}(A)\,x^{n-1},
-        \]
-        pues $\operatorname{tr}(A)=a_{11}+a_{22}+\cdots+a_{nn}
-        =a_{11}+\operatorname{tr}(A_{11})$.
+        Seguidamente, aplicaríamos linealidad respecto de la segunda fila en cada uno de estos dos determinantes, y así sucesivamente. Al final, $p_A(x)$ queda como suma de $2^n$ sumandos: en cada fila $i$ se elige $f_i$ o $e_i$, y el determinante de la matriz resultante, que es una constante, se multiplica por $(-x)^m$, donde $m$ es el número de filas en las que se ha elegido $e_i$.
+
+        \medskip
+
+        El grado máximo es $n$ y se obtiene solamente eligiendo $e_i$ en todas las filas. Este sumando es $(-x)^n\det(I_n)=(-1)^nx^n$.
+
+        \medskip
+
+        El grado $n-1$ se obtiene eligiendo $e_i$ en todas las filas salvo una, en la que se elige $f_i$. Es decir, de los $2^n$ sumandos, hay $n$ que tienen grado $n-1$. Como $f_i=a_{i1}e_1+\cdots+a_{in}e_n$, aplicando la linealidad con respecto a esa fila y usando que una matriz con dos filas iguales tiene determinante $0$, se obtiene que el sumando es $(-x)^{n-1}a_{ii}$. Sumando todos estos obtenemos que la parte de grado $n-1$ del polinomio característico es $(-1)^{n-1}(a_{11}+\cdots+a_{nn})\,x^{n-1}=(-1)^{n-1}\operatorname{tr}(A)\,x^{n-1}$.
     \end{proof}
-\end{frame}
-
-
-\begin{frame}
-    \frametitle{Ejemplo: matrices de orden $2$}
-
-    \begin{example}
-        Si $A=\begin{pmatrix}a&b\\c&d\end{pmatrix}\in M_2(k)$, entonces
-        \[
-            p_A(x)=\begin{vmatrix}a-x&b\\c&d-x\end{vmatrix}
-            =(a-x)(d-x)-bc
-            =x^2-(a+d)\,x+(ad-bc).
-        \]
-        Es decir,
-        \[
-            p_A(x)=x^2-\operatorname{tr}(A)\,x+\det(A).
-        \]
-    \end{example}
-
-    \medskip
-
-    Es lo que predice la proposición anterior para $n=2$. Por ejemplo, para
-    $A=\begin{pmatrix}2&1\\1&2\end{pmatrix}$, con traza $4$ y determinante
-    $3$, obtenemos $p_A(x)=x^2-4x+3=(x-1)(x-3)$.
 \end{frame}
 
 
@@ -161,8 +124,10 @@
 
     Sea $p(x)\in k[x]$ un polinomio no nulo y $\lambda\in k$.
     \begin{itemize}
-        \item \alert{Teorema del factor:} $p(\lambda)=0$ si y solo si
+        \item \alert{Teorema del factor:} $p(\lambda)=0$ si y solo si $(x-\lambda)$ divide a $p(x)$, es decir, si y solo si
         $p(x)=(x-\lambda)\,q(x)$ para algún $q(x)\in k[x]$.
+
+        \smallskip
 
         En efecto, dividiendo $p(x)$ entre $x-\lambda$ obtenemos
         $p(x)=(x-\lambda)q(x)+c$ con $c\in k$, y evaluando en $\lambda$
@@ -172,11 +137,7 @@
         mayor $m\geq0$ tal que $(x-\lambda)^m$ divide a $p(x)$. Equivale a
         que $p(x)=(x-\lambda)^mq(x)$ con $q(\lambda)\neq0$. La multiplicidad
         es $\geq1$ si y solo si $\lambda$ es raíz.
-    \end{itemize}
 
-    \framebreak
-
-    \begin{itemize}
         \item Si $\lambda_1,\ldots,\lambda_r$ son las raíces distintas de
         $p(x)$ en $k$, con multiplicidades $m_1,\ldots,m_r$, entonces
         \[
@@ -184,20 +145,25 @@
         \]
         donde $q(x)$ no tiene raíces en $k$. En particular,
         $m_1+\cdots+m_r\leq\deg p$.
+    \end{itemize}
 
+    \framebreak
+
+    \begin{itemize}
         \item Decimos que $p(x)$ \alert{se descompone en factores lineales}
-        en $k$ si $q(x)$ es constante, es decir, si
+        en $k$ si
         \[
             p(x)=c\,(x-\lambda_1)^{m_1}\cdots(x-\lambda_r)^{m_r},
             \qquad c\in k,
         \]
-        o, equivalentemente, si $m_1+\cdots+m_r=\deg p$.
+        o, equivalentemente, si $m_1+\cdots+m_r=\deg p$. La constante $c$ es el coeficiente líder de $p(x)$.
+        \item Todo polinomio se descompone en factores lineales en $\C$, pero no necesariamente en $\R$ o $\Q$.
     \end{itemize}
 
     \medskip
 
     Por ejemplo, $x^2+1$ no se descompone en factores lineales en $\R$,
-    pero $x^2-1=(x-1)(x+1)$ sí.
+    pero $x^2-1=(x-1)(x+1)$ sí. En $\C$, $x^2+1=(x-i)(x+i)$.
 \end{frame}
 
 \begin{frame}[allowframebreaks, t]
@@ -254,15 +220,9 @@
             multiplicidad, también $2$ autovalores.
             \item $A=\begin{pmatrix}0&-1\\1&0\end{pmatrix}\in M_2(\R)$:
             $p_A(x)=x^2+1$ no tiene raíces reales. Ningún autovalor: la
-            suma de multiplicidades es $0<2$.
+            suma de multiplicidades es $0<2$. En cambio, en $\C$ se descompone como $(x-i)(x+i)$, con $m_i=m_{-i}=1$.
         \end{enumerate}
     \end{example}
-
-    \medskip
-
-    Veremos que sobre $\C$ el tercer caso no se da: todo polinomio se
-    descompone en factores lineales, y una matriz de orden $n$ tiene
-    siempre $n$ autovalores contados con multiplicidad.
 \end{frame}
 
 
@@ -277,16 +237,13 @@
             \begin{vmatrix}-x&1&0\\0&-x&1\\2&-1&2-x\end{vmatrix}
             =-x\begin{vmatrix}-x&1\\-1&2-x\end{vmatrix}
             -\begin{vmatrix}0&1\\2&2-x\end{vmatrix}\\
-            &=-x\,(x^2-2x+1)+2=-x^3+2x^2-x+2\\
-            &=-(x-2)(x^2+1).
+            &=-x\,(x^2-2x+1)+2=-x^3+2x^2-x+2=-(x-2)(x^2+1).
         \end{align*}
     \end{example}
 
-    \medskip
-
     Como $x^2+1$ no tiene raíces reales, el único autovalor de $A$ es
     $\lambda=2$, con $m_2=1$: contado con multiplicidad, un solo autovalor,
-    aunque $A$ tiene orden $3$.
+    aunque $A$ tiene orden $3$. En $\C$, $p_A(x)=-(x-2)(x-i)(x+i)$, con $m_2=m_i=m_{-i}=1$: contado con multiplicidad, $3$ autovalores.
 \end{frame}
 
 
@@ -300,14 +257,18 @@
 
     Ya vimos que $p_A(x)=(x-1)(x-3)$, así que los autovalores de $A$ son
     sus raíces, $\lambda=1$ y $\lambda=3$. Para cada autovalor resolvemos
-    $(A-\lambda I_2)u=0$:
+    $(A-\lambda I_2)u=0$ escalonando su matriz de coeficientes:
     \begin{itemize}
         \item $\lambda=3$:
-        $\begin{pmatrix}-1&1\\1&-1\end{pmatrix}u=0$ equivale a $u_1=u_2$,
-        luego $V_3=\langle(1,1)\rangle$.
+        $A-3I_2=\left(\begin{smallmatrix}-1&1\\1&-1\end{smallmatrix}\right)
+        \xrightarrow{\;F_2+F_1\;}
+        \left(\begin{smallmatrix}-1&1\\0&0\end{smallmatrix}\right)$,
+        luego $u_2$ es una variable libre, $u_1=u_2$ y $V_3=\langle(1,1)\rangle$.
         \item $\lambda=1$:
-        $\begin{pmatrix}1&1\\1&1\end{pmatrix}u=0$ equivale a $u_1=-u_2$,
-        luego $V_1=\langle(1,-1)\rangle$.
+        $A-I_2=\left(\begin{smallmatrix}1&1\\1&1\end{smallmatrix}\right)
+        \xrightarrow{\;F_2-F_1\;}
+        \left(\begin{smallmatrix}1&1\\0&0\end{smallmatrix}\right)$,
+        luego $u_2$ es una variable libre, $u_1=-u_2$ y $V_1=\langle(1,-1)\rangle$.
     \end{itemize}
 
     \medskip
@@ -323,33 +284,6 @@
 
 
 \begin{frame}
-    \frametitle{Matrices triangulares}
-
-    \begin{proposition}
-        Si $A=(a_{ij})\in M_n(k)$ es triangular (superior o inferior),
-        entonces
-        \[
-            p_A(x)=(a_{11}-x)(a_{22}-x)\cdots(a_{nn}-x),
-        \]
-        y sus autovalores son las entradas de la diagonal principal.
-    \end{proposition}
-
-    \begin{proof}
-        $A-xI_n$ es triangular, con entradas diagonales $a_{ii}-x$.
-        Desarrollando por la última fila si es triangular superior, o por la
-        primera si es triangular inferior, se obtiene por inducción que su
-        determinante es el producto de las entradas diagonales, como en el
-        Tema~1.
-    \end{proof}
-
-    \medskip
-
-    En particular, los autovalores de una matriz diagonal son las entradas
-    de su diagonal.
-\end{frame}
-
-
-\begin{frame}
     \frametitle{Matrices semejantes tienen el mismo polinomio característico}
 
     \begin{proposition}
@@ -357,24 +291,25 @@
     \end{proposition}
 
     \begin{proof}
-        Sea $A'=P^{-1}AP$ y sea $\lambda\in k$. Como $\lambda I_n$ conmuta
-        con cualquier matriz, $P^{-1}(\lambda I_n)P=\lambda I_n$, y por tanto
+        Sea $A'=P^{-1}AP$ y sea $\lambda\in k$. Como $P^{-1}(x I_n)P=x(P^{-1} I_nP)=x(P^{-1} P)=x I_n$, y por tanto
         \[
-            A'-\lambda I_n=P^{-1}AP-P^{-1}(\lambda I_n)P=P^{-1}(A-\lambda I_n)P.
+            A'-x I_n=P^{-1}AP-P^{-1}(x I_n)P=P^{-1}(A-x I_n)P.
         \]
         Por la fórmula del determinante de un producto,
         \[
-            p_{A'}(\lambda)=\det(P^{-1})\,\det(A-\lambda I_n)\,\det(P)
-            =\det(P)^{-1}\det(P)\,p_A(\lambda)=p_A(\lambda).
+            p_{A'}(x)=\det(P^{-1})\,\det(A-x I_n)\,\det(P)
+            =\det(P)^{-1}\det(P)\,p_A(x)=p_A(x).\qedhere
         \]
-        Así, el polinomio $p_{A'}(x)-p_A(x)$ se anula en todos los
-        $\lambda\in k$. Como $k$ tiene infinitos elementos y un polinomio no
-        nulo tiene un número finito de raíces, $p_{A'}(x)-p_A(x)=0$.
     \end{proof}
 
-    \medskip
-
-    Hemos usado que $k$ es infinito, como $\Q$, $\R$ o $\C$.
+    El recíproco es falso. Las matrices
+    \[
+        I_2=\begin{pmatrix}1&0\\0&1\end{pmatrix},
+        \qquad
+        A=\begin{pmatrix}1&1\\0&1\end{pmatrix}
+    \]
+    tienen el mismo polinomio característico, $(1-x)^2$, pero no son
+    semejantes.
 \end{frame}
 
 
@@ -386,97 +321,45 @@
         y los mismos autovalores.
     \end{corollary}
 
-    \begin{proof}
-        Son, salvo signo, coeficientes del polinomio característico y las
-        raíces de este, respectivamente.
-    \end{proof}
-
-    \medskip
-
-    El recíproco es falso. Las matrices
-    \[
-        I_2=\begin{pmatrix}1&0\\0&1\end{pmatrix},
-        \qquad
-        A=\begin{pmatrix}1&1\\0&1\end{pmatrix}
-    \]
-    tienen el mismo polinomio característico, $(1-x)^2$, pero no son
-    semejantes: la única matriz semejante a $I_2$ es
-    $P^{-1}I_2P=I_2$.
-\end{frame}
-
-
-\begin{frame}
-    \frametitle{Polinomio característico de un endomorfismo}
-
     \begin{definition}
         Sea $f\colon V\to V$ un endomorfismo de un espacio de dimensión
         finita. Su \alert{polinomio característico} es
         \[
             p_f(x)=p_{M_B(f)}(x),
         \]
-        donde $B$ es cualquier base de $V$. Del mismo modo se definen
-        $\operatorname{tr}(f)=\operatorname{tr}\bigl(M_B(f)\bigr)$ y
-        $\det(f)=\det\bigl(M_B(f)\bigr)$.
+        donde $B$ es cualquier base de $V$. No depende de la base elegida pues las matrices de $f$ en dos bases son
+        semejantes.
+
+        \medskip
+
+        La \alert{multiplicidad
+        algebraica} $m_\lambda$ de un autovalor $\lambda$ de $f$ es su multiplicidad como
+        raíz de $p_f(x)$, y la suma de las multiplicidades algebraicas es
+        $\leq\dim V$, con igualdad si y solo si $p_f(x)$ se descompone en
+        factores lineales.
     \end{definition}
-
-    \medskip
-
-    No dependen de la base elegida: las matrices de $f$ en dos bases son
-    semejantes y, por tanto, tienen el mismo polinomio característico.
-
-    \medskip
-
-    Como $f$ y $M_B(f)$ tienen los mismos autovalores, los autovalores de
-    $f$ son las raíces de $p_f(x)$ en $k$. La \alert{multiplicidad
-    algebraica} $m_\lambda$ de un autovalor de $f$ es su multiplicidad como
-    raíz de $p_f(x)$, y la suma de las multiplicidades algebraicas es
-    $\leq\dim V$, con igualdad si y solo si $p_f(x)$ se descompone en
-    factores lineales.
 \end{frame}
 
+\begin{frame}[allowframebreaks, t]
+    \frametitle{Multiplicidad geométrica y multiplicidad algebraica}
 
-\begin{frame}
-    \frametitle{Ejemplos de polinomios característicos}
+    \begin{proposition}
+        Dado un endomorfismo $f\colon V\to V$ de un espacio $V$ de $\dim V=n$, y un autovalor $\lambda$ de $f$, su multiplicidad geométrica $\mu_\lambda$ es menor o igual que su multiplicidad algebraica $m_\lambda$, \[1\leq \mu_\lambda\leq m_\lambda\leq n\]
+    \end{proposition}
 
-    \begin{example}
-        \begin{enumerate}
-            \item La derivación $D\colon\R_2[x]\to\R_2[x]$ tiene, en la base
-            $B=\{1,x,x^2\}$, matriz triangular superior
-            \[
-                M_B(D)=\begin{pmatrix}0&1&0\\0&0&2\\0&0&0\end{pmatrix},
-                \qquad\text{luego}\qquad
-                p_D(x)=-x^3.
-            \]
-            Su único autovalor es $0$, como ya sabíamos.
-            \item El giro $g(u_1,u_2)=(-u_2,u_1)$ de $\R^2$ tiene matriz
-            $\begin{pmatrix}0&-1\\1&0\end{pmatrix}$ en la base canónica y
-            \[
-                p_g(x)=x^2+1,
-            \]
-            que no tiene raíces reales: $g$ no tiene autovalores.
-        \end{enumerate}
-    \end{example}
-\end{frame}
-
-
-\begin{frame}
-    \frametitle{Ejemplo: polinomio característico de la trasposición}
-
-    \begin{example}
-        La trasposición $T\colon M_2(\R)\to M_2(\R)$ tiene, en la base
-        habitual, la matriz calculada en el Tema~4. Desarrollando por la
-        primera fila y después por la última,
+    \begin{proof}
+        Sea $\{v_1,\dots,v_{\mu_\lambda}\}$ una base de $V_\lambda$. La extendemos a una base $B=\{v_1,\dots,v_{\mu_\lambda},v_{\mu_\lambda+1},\dots,v_n\}$ de $V$. En esta base, la matriz de $f$ es
         \[
-            p_T(x)=
-            \begin{vmatrix}
-                1-x&0&0&0\\0&-x&1&0\\0&1&-x&0\\0&0&0&1-x
-            \end{vmatrix}
-            =(1-x)^2\begin{vmatrix}-x&1\\1&-x\end{vmatrix}
-            =(x-1)^3(x+1).
+            M_B(f)=\begin{pmatrix}\lambda I_{\mu_\lambda}&*\\0&A
+            \end{pmatrix}.
         \]
-    \end{example}
+        El polinomio característico de $f$ es
+        \[
+            p_f(x)=\det(M_B(f)-xI_n)=\det\begin{pmatrix}(\lambda-x)I_{\mu_\lambda}&*\\0&A-xI_{n-\mu_\lambda}\end{pmatrix}.
+        \]
+        El determinante de una matriz triangular superior por cajas es el producto de los determinantes de las cajas diagonales, así que
+        \[p_f(x)=\det\left((\lambda-x)I_{\mu_\lambda}\right)\det(A-xI_{n-\mu_\lambda})=(\lambda-x)^{\mu_\lambda}p_A(x).\]
+        Por tanto, $(\lambda-x)^{\mu_\lambda}$ divide a $p_f(x)$, así que $\mu_\lambda\leq m_\lambda$.
+    \end{proof}
 
-    \medskip
-
-    Sus autovalores son $1$ y $-1$, como habíamos visto directamente.
 \end{frame}
