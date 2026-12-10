@@ -206,6 +206,73 @@
 
 
 \begin{frame}[allowframebreaks, t]
+    \frametitle{Ejemplo: una matriz de orden $3$, sobre $\R$ y sobre $\C$}
+
+    \begin{example}
+        Diagonalicemos, si es posible,
+        $A=\begin{pmatrix}0&1&0\\0&0&1\\2&-1&2\end{pmatrix}\in M_3(\R)$.
+    \end{example}
+
+    \alert{Polinomio característico.} Desarrollando por la primera fila,
+    \begin{align*}
+        p_A(x)&=
+        \begin{vmatrix}-x&1&0\\0&-x&1\\2&-1&2-x\end{vmatrix}
+        =-x\begin{vmatrix}-x&1\\-1&2-x\end{vmatrix}
+        -\begin{vmatrix}0&1\\2&2-x\end{vmatrix}\\
+        &=-x\,(x^2-2x+1)+2=-x^3+2x^2-x+2=-(x-2)(x^2+1).
+    \end{align*}
+
+    \alert{Sobre $\R$.} La matriz $A$ es de orden $3$ pero posee un único autovalor real, $\lambda=2$, de multiplicidad algebraica $m_2=1$. Por tanto $A$
+    \alert{no es diagonalizable} sobre $\R$.
+
+    \framebreak
+
+    \alert{Sobre $\C$.} El polinomio característico es $p_A(x)=-(x-2)(x-i)(x+i)$, luego $A\in M_3(\C)$ tiene tres autovalores distintos, así que es diagonalizable. Todos los autovalores tienen multiplicidad algebraica y geométrica $1$.
+
+    \medskip
+
+    \alert{Subespacios propios.} Escalonamos $A-\lambda I_3$ para cada
+    autovalor.
+    \begin{itemize}
+        \item $\lambda=2$:
+        \[
+            \begin{pmatrix}-2&1&0\\0&-2&1\\2&-1&0\end{pmatrix}
+            \xrightarrow{\;F_3+F_1\;}
+            \begin{pmatrix}-2&1&0\\0&-2&1\\0&0&0\end{pmatrix}.
+        \]
+        Con $u_3$ libre, $u_2=\tfrac12u_3$ y $u_1=\tfrac12u_2=\tfrac14u_3$;
+        tomando $u_3=4$, $V_2=\langle(1,2,4)\rangle$.
+    \end{itemize}
+
+    \framebreak
+
+    \begin{itemize}
+        \item $\lambda=i$:
+        \[
+            \begin{pmatrix}-i&1&0\\0&-i&1\\2&-1&2-i\end{pmatrix}
+            \xrightarrow{\;F_3-2iF_1\;}
+            \begin{pmatrix}-i&1&0\\0&-i&1\\0&-1-2i&2-i\end{pmatrix}
+            \xrightarrow{\;F_3-(2-i)F_2\;}
+            \begin{pmatrix}-i&1&0\\0&-i&1\\0&0&0\end{pmatrix}.
+        \]
+        Con $u_3$ libre, $u_2=-iu_3$ y $u_1=-iu_2=-u_3$; tomando $u_3=-1$,
+        $V_i=\langle(1,i,-1)\rangle$.
+        \item $\lambda=-i$: por ser $A$ real, no hace falta escalonar:
+        $V_{-i}=\overline{V_i}=\langle(1,-i,-1)\rangle$.
+    \end{itemize}
+
+    \medskip
+
+    \alert{Diagonalización.}
+    \[
+        P=\begin{pmatrix}1&1&1\\2&i&-i\\4&-1&-1\end{pmatrix},
+        \qquad
+        D=P^{-1}AP=\begin{pmatrix}2&0&0\\0&i&0\\0&0&-i\end{pmatrix}.
+    \]
+\end{frame}
+
+
+\begin{frame}[allowframebreaks, t]
     \frametitle{Ejemplo: un autovalor doble}
 
     \begin{example}
@@ -275,36 +342,6 @@
     Aquí la matriz no es triangular: no se ve a simple vista que haya un
     problema.
 \end{frame}
-
-
-\begin{frame}
-    \frametitle{Ejemplo: diagonalizar depende del cuerpo}
-
-    \begin{example}
-        El polinomio característico de $A=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$ es $p_A(x)=x^2-\operatorname{tr}(A)\,x+\det(A)=x^2+1$.
-    \end{example}
-
-    \alert{Sobre $\R$.} $x^2+1$ no tiene raíces reales, así que
-    $A\in M_2(\R)$ no es diagonalizable.
-
-    \alert{Sobre $\C$.} Ahora $x^2+1=(x-i)(x+i)$ tiene dos raíces
-    distintas, así que $A\in M_2(\C)$ es diagonalizable.
-    \begin{itemize}
-        \item $\lambda=i$: $(A-iI_2)u=0$ es
-        $\left(\begin{smallmatrix}-i&1\\-1&-i\end{smallmatrix}\right)u=0$. La primera ecuación da
-        $u_2=iu_1$, y la segunda es la primera multiplicada por $-i$. Así,
-        $V_i=\langle(1,i)\rangle$.
-        \item $\lambda=-i$: del mismo modo, $u_2=-iu_1$ y
-        $V_{-i}=\langle(1,-i)\rangle$.
-    \end{itemize}
-    Por tanto,
-    \[
-        P=\begin{pmatrix}1&1\\i&-i\end{pmatrix},
-        \qquad
-        D=P^{-1}AP=\begin{pmatrix}i&0\\0&-i\end{pmatrix}.
-    \]
-\end{frame}
-
 
 
 \begin{frame}

@@ -158,12 +158,25 @@
         \]
         o, equivalentemente, si $m_1+\cdots+m_r=\deg p$. La constante $c$ es el coeficiente líder de $p(x)$.
         \item Todo polinomio se descompone en factores lineales en $\C$, pero no necesariamente en $\R$ o $\Q$.
+        \item Si $p(x)$ tiene coeficientes reales, sus raíces complejas no
+        reales aparecen por \alert{pares conjugados}: si $\lambda\in\C\setminus\R$
+        es raíz de $p(x)$ con multiplicidad $m$, entonces $\overline{\lambda}$
+        también lo es, y con la misma multiplicidad $m$.
+
+        \smallskip
+
+        En efecto, si $p(x)=(x-\lambda)^m q(x)$ con $q(\lambda)\neq0$,
+        conjugamos todos los coeficientes de ambos miembros. La conjugación
+        respeta sumas y productos y deja fijo $p(x)$, porque es real, así que
+        $p(x)=(x-\overline{\lambda})^m\,\overline{q}(x)$, donde $\overline{q}(x)$
+        es el polinomio con los coeficientes de $q(x)$ conjugados. Además,
+        $\overline{q}(\overline{\lambda})=\overline{q(\lambda)}\neq0$.
     \end{itemize}
 
     \medskip
 
     Por ejemplo, $x^2+1$ no se descompone en factores lineales en $\R$,
-    pero $x^2-1=(x-1)(x+1)$ sí. En $\C$, $x^2+1=(x-i)(x+i)$.
+    pero $x^2-1=(x-1)(x+1)$ sí. En $\C$, $x^2+1=(x-i)(x+i)$. Ambas raíces complejas, $i$ y $-i$, son conjugadas, y ambas tienen multiplicidad $1$.
 \end{frame}
 
 \begin{frame}[allowframebreaks, t]
@@ -205,6 +218,10 @@
     multiplicidad}, una matriz de orden $n$ tiene a lo sumo $n$
     autovalores, y tiene exactamente $n$ si y solo si su polinomio
     característico se descompone en factores lineales.
+
+    \medskip
+
+    Si $A$ es una matriz real, su polinomio característico $p_A(x)$ tiene coeficientes reales. Al ver $A$ como matriz compleja, si $\lambda \in \C \setminus \R$ es un autovalor de $A$, entonces $\overline{\lambda}$ también lo es, y ambos tienen la misma multiplicidad algebraica.
 \end{frame}
 
 
@@ -220,30 +237,9 @@
             multiplicidad, también $2$ autovalores.
             \item $A=\begin{pmatrix}0&-1\\1&0\end{pmatrix}\in M_2(\R)$:
             $p_A(x)=x^2+1$ no tiene raíces reales. Ningún autovalor: la
-            suma de multiplicidades es $0<2$. En cambio, en $\C$ se descompone como $(x-i)(x+i)$, con $m_i=m_{-i}=1$.
+            suma de multiplicidades es $0<2$. En cambio, en $\C$ se descompone como $(x-i)(x+i)$, con $m_i=m_{-i}=1$. Dos autovalores complejos conjugados con la misma multiplicidad algebraica.
         \end{enumerate}
     \end{example}
-\end{frame}
-
-
-\begin{frame}
-    \frametitle{Ejemplo: una matriz de orden $3$}
-
-    \begin{example}
-        Sea $A=\begin{pmatrix}0&1&0\\0&0&1\\2&-1&2\end{pmatrix}\in M_3(\R)$.
-        Desarrollando por la primera fila,
-        \begin{align*}
-            p_A(x)&=
-            \begin{vmatrix}-x&1&0\\0&-x&1\\2&-1&2-x\end{vmatrix}
-            =-x\begin{vmatrix}-x&1\\-1&2-x\end{vmatrix}
-            -\begin{vmatrix}0&1\\2&2-x\end{vmatrix}\\
-            &=-x\,(x^2-2x+1)+2=-x^3+2x^2-x+2=-(x-2)(x^2+1).
-        \end{align*}
-    \end{example}
-
-    Como $x^2+1$ no tiene raíces reales, el único autovalor de $A$ es
-    $\lambda=2$, con $m_2=1$: contado con multiplicidad, un solo autovalor,
-    aunque $A$ tiene orden $3$. En $\C$, $p_A(x)=-(x-2)(x-i)(x+i)$, con $m_2=m_i=m_{-i}=1$: contado con multiplicidad, $3$ autovalores.
 \end{frame}
 
 

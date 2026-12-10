@@ -305,3 +305,25 @@
     \end{itemize}
 
 \end{frame}
+
+
+
+\begin{frame}[allowframebreaks, t]
+    \frametitle{Matrices reales vistas sobre $\C$}
+
+    Dada
+    $B=(b_{ij})\in M_n(\C)$, su \alert{conjugada} es $\overline{B}=(\overline{b}_{ij})$. La conjugación respeta sumas, productos y determinantes, y en particular rangos. Si $V\subset\C^n$ es un subespacio, su conjugado $\overline{V}=\{\overline{v}\colon v\in V\}$ también. Es más, si $V\colon Bx=0$ entonces $\overline{V}\colon \overline{B}x=0$, así que $\dim\overline{V}=\dim V$, y la conjugación lleva una base de $V$ en una base de $\overline{V}$.
+
+    \begin{proposition}
+        Si $A\in M_n(\R)\subset M_n(\C)$ y $\lambda\in\C\setminus\R$ un autovalor de
+        $A$, entonces también lo es $\overline{\lambda}$ y $V_{\overline{\lambda}}=\overline{V_{\lambda}}$, luego $\mu_{\overline{\lambda}}=\mu_\lambda$.
+    \end{proposition}
+
+    \vspace{-10pt}
+
+    \begin{proof}
+        Si $\lambda$ es autovalor de $A$, entonces $V_{\lambda}\colon(A-\lambda I_n)x=0$ tiene dimensión no nula. Como 
+        \[\overline{A-\lambda I_n}=\overline{A}-\overline{\lambda}\,\overline{I_n}=A-\overline{\lambda}I_n,\]
+        el subespacio $\overline{V_\lambda}\colon(A-\overline{\lambda}I_n)x=0$ es $\overline{V_\lambda}$, que tiene la misma dimensión (no nula) que $V_\lambda$. En particular, $\overline{\lambda}$ es autovalor de $A$ y $\mu_{\overline{\lambda}}=\mu_\lambda$.
+    \end{proof}
+\end{frame}
