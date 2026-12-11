@@ -143,7 +143,7 @@
         finita y $\lambda$ un autovalor de $f$. La \alert{multiplicidad
         geométrica} de $\lambda$ es la dimensión del subespacio propio:
         \[
-            d_\lambda=\dim V_\lambda.
+            \mu_\lambda=\dim V_\lambda.
         \]
     \end{definition}
 
@@ -151,7 +151,7 @@
 
     Para una matriz $A\in M_n(k)$,
     \[
-        d_\lambda=\dim V_\lambda=n-\rg(A-\lambda I_n).
+        \mu_\lambda=\dim V_\lambda=n-\rg(A-\lambda I_n).
     \]
 
     \medskip
@@ -172,7 +172,7 @@
         \]
         luego su único autovalor es $\lambda=1$, con $m_1=2$. Sin embargo,
         \[
-            d_1=2-\rg\begin{pmatrix}0&1\\0&0\end{pmatrix}=2-1=1.
+            \mu_1=2-\rg\begin{pmatrix}0&1\\0&0\end{pmatrix}=2-1=1.
         \]
     \end{example}
 
@@ -231,20 +231,20 @@
     \begin{proposition}
         Si $\lambda$ es un autovalor de $f\colon V\to V$, entonces
         \[
-            1\leq d_\lambda\leq m_\lambda.
+            1\leq \mu_\lambda\leq m_\lambda.
         \]
     \end{proposition}
 
     \medskip
 
-    La desigualdad $1\leq d_\lambda$ se cumple porque $V_\lambda\neq\{0\}$,
+    La desigualdad $1\leq \mu_\lambda$ se cumple porque $V_\lambda\neq\{0\}$,
     por ser $\lambda$ autovalor. Lo que hay que probar es que
-    $d_\lambda\leq m_\lambda$.
+    $\mu_\lambda\leq m_\lambda$.
 
     \framebreak
 
     \begin{proof}
-        Sea $d=d_\lambda$, sea $\{v_1,\ldots,v_d\}$ una base de $V_\lambda$ y
+        Sea $d=\mu_\lambda$, sea $\{v_1,\ldots,v_d\}$ una base de $V_\lambda$ y
         ampliémosla a una base $B=\{v_1,\ldots,v_n\}$ de $V$. Como
         $f(v_j)=\lambda v_j$ para $j\leq d$, las $d$ primeras columnas de
         $M_B(f)$ son $\lambda e_1,\ldots,\lambda e_d$:
@@ -272,9 +272,9 @@
         \begin{enumerate}[(1)]
             \item $f$ es diagonalizable;
             \item $V=V_{\lambda_1}\oplus\cdots\oplus V_{\lambda_r}$;
-            \item $d_{\lambda_1}+\cdots+d_{\lambda_r}=n$;
+            \item $\mu_{\lambda_1}+\cdots+\mu_{\lambda_r}=n$;
             \item $p_f(x)$ se descompone en factores lineales en $k$ y
-            $d_{\lambda_i}=m_{\lambda_i}$ para todo $i=1,\ldots,r$.
+            $\mu_{\lambda_i}=m_{\lambda_i}$ para todo $i=1,\ldots,r$.
         \end{enumerate}
     \end{theorem}
 
@@ -305,8 +305,8 @@
         $m_{\lambda_i}=n_i$, pues los demás factores no se anulan en
         $\lambda_i$. Además, los $n_i$ vectores de $B$ con autovalor
         $\lambda_i$ son independientes y están en $V_{\lambda_i}$, luego
-        $d_{\lambda_i}\geq n_i=m_{\lambda_i}$. Con la proposición anterior,
-        $d_{\lambda_i}=m_{\lambda_i}$.
+        $\mu_{\lambda_i}\geq n_i=m_{\lambda_i}$. Con la proposición anterior,
+        $\mu_{\lambda_i}=m_{\lambda_i}$.
 
         \framebreak
 
@@ -314,7 +314,7 @@
         descompone en factores lineales,
         $m_{\lambda_1}+\cdots+m_{\lambda_r}=n$. Por tanto,
         \[
-            d_{\lambda_1}+\cdots+d_{\lambda_r}
+            \mu_{\lambda_1}+\cdots+\mu_{\lambda_r}
             =m_{\lambda_1}+\cdots+m_{\lambda_r}=n.
         \]
 
@@ -323,7 +323,7 @@
         \alert{(3)$\Rightarrow$(2).} La suma $W=V_{\lambda_1}+\cdots+V_{\lambda_r}$
         es directa, luego
         \[
-            \dim W=d_{\lambda_1}+\cdots+d_{\lambda_r}=n=\dim V.
+            \dim W=\mu_{\lambda_1}+\cdots+\mu_{\lambda_r}=n=\dim V.
         \]
         Como $W\subseteq V$ tienen la misma dimensión, $W=V$.
 
@@ -340,9 +340,9 @@
     \frametitle{Observaciones sobre el criterio}
 
     \begin{itemize}
-        \item Si $m_\lambda=1$, entonces $1\leq d_\lambda\leq m_\lambda=1$
-        obliga a que $d_\lambda=1$. Por tanto, en (4) basta comprobar
-        $d_\lambda=m_\lambda$ para los autovalores con
+        \item Si $m_\lambda=1$, entonces $1\leq \mu_\lambda\leq m_\lambda=1$
+        obliga a que $\mu_\lambda=1$. Por tanto, en (4) basta comprobar
+        $\mu_\lambda=m_\lambda$ para los autovalores con
         $m_\lambda\geq2$.
         \item Si $f$ es diagonalizable, en cualquier base de autovectores la matriz diagonal tiene cada $\lambda_i$ repetido
         exactamente $m_{\lambda_i}$ veces.
@@ -350,7 +350,7 @@
         \begin{itemize}
             \item que $p_f(x)$ no se descomponga en factores lineales en $k$,
             como el giro $g$ de $\R^2$, con $p_g(x)=x^2+1$;
-            \item que $d_\lambda<m_\lambda$ para algún autovalor, como la
+            \item que $\mu_\lambda<m_\lambda$ para algún autovalor, como la
             matriz $\begin{pmatrix}1&1\\0&1\end{pmatrix}$.
         \end{itemize}
     \end{itemize}
@@ -366,7 +366,7 @@
         $m_\lambda$. Si $p_A(x)$ no se descompone en factores lineales en
         $k$, $A$ no es diagonalizable.
         \item Para cada autovalor con $m_\lambda\geq2$, calcular
-        $d_\lambda=n-\rg(A-\lambda I_n)$. Si $d_\lambda<m_\lambda$ para
+        $\mu_\lambda=n-\rg(A-\lambda I_n)$. Si $\mu_\lambda<m_\lambda$ para
         alguno, $A$ no es diagonalizable.
         \item En otro caso, $A$ es diagonalizable. Para cada autovalor,
         hallar una base de $V_\lambda$ resolviendo $(A-\lambda I_n)u=0$.
@@ -400,7 +400,7 @@
     y $3$ ($m_3=1$).
 
     \alert{Multiplicidad geométrica de $0$.} Como $\rg(A)=1$,
-    $d_0=3-1=2=m_0$. Por el criterio, $A$ es diagonalizable.
+    $\mu_0=3-1=2=m_0$. Por el criterio, $A$ es diagonalizable.
 
     \framebreak
 
@@ -442,7 +442,7 @@
     que se descompone en factores lineales, con el autovalor $2$ y
     $m_2=2$. Pero
     \[
-        d_2=2-\rg(A-2I_2)=2-\rg\begin{pmatrix}1&1\\-1&-1\end{pmatrix}=2-1=1<m_2.
+        \mu_2=2-\rg(A-2I_2)=2-\rg\begin{pmatrix}1&1\\-1&-1\end{pmatrix}=2-1=1<m_2.
     \]
     Por tanto, $A$ \alert{no es diagonalizable}.
 
@@ -462,7 +462,7 @@
             una matriz triangular superior con ceros en la diagonal en la
             base $\{1,x,\ldots,x^n\}$, luego $p_D(x)=(-x)^{n+1}$ y
             $m_0=n+1$. Pero $V_0=\ker D=\langle1\rangle$, así que
-            $d_0=1<m_0$: no es diagonalizable.
+            $\mu_0=1<m_0$: no es diagonalizable.
             \item La trasposición $T\colon M_2(\R)\to M_2(\R)$ tiene
             $p_T(x)=(x-1)^3(x+1)$. Sus subespacios propios son el de las
             matrices simétricas, de dimensión $3=m_1$, y el de las
@@ -488,7 +488,7 @@
 
     La matriz es triangular, así que $p_A(x)=(1-x)^2(2-x)$, que se
     descompone en factores lineales, con autovalores $1$ ($m_1=2$) y $2$
-    ($m_2=1$). Basta estudiar $d_1=3-\rg(A-I_3)$, donde
+    ($m_2=1$). Basta estudiar $\mu_1=3-\rg(A-I_3)$, donde
     \[
         A-I_3=\begin{pmatrix}0&a&1\\0&0&b\\0&0&1\end{pmatrix}.
     \]
@@ -498,9 +498,9 @@
     \begin{itemize}
         \item Si $a\neq0$, las filas primera y tercera, $(0,a,1)$ y
         $(0,0,1)$, son independientes, y la primera columna es nula, luego
-        $\rg(A-I_3)=2$ y $d_1=1<m_1$: $A$ no es diagonalizable.
+        $\rg(A-I_3)=2$ y $\mu_1=1<m_1$: $A$ no es diagonalizable.
         \item Si $a=0$, las tres filas son múltiplos de $(0,0,1)$, luego
-        $\rg(A-I_3)=1$ y $d_1=2=m_1$: $A$ es diagonalizable.
+        $\rg(A-I_3)=1$ y $\mu_1=2=m_1$: $A$ es diagonalizable.
     \end{itemize}
 
     Por tanto, $A$ es diagonalizable si y solo si $a=0$, para cualquier

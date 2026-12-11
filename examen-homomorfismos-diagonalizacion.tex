@@ -14,6 +14,7 @@
 \DeclareMathOperator{\tr}{tr}
 \DeclareMathOperator{\id}{id}
 \DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\rg}{rg}
 
 \pagestyle{headandfoot}
 \firstpagefooter{Álgebra Lineal y Geometría I}{Examen}{\today}
@@ -34,7 +35,7 @@ Preguntas:
 
 \begin{questions}
 
-\question[10] Denotamos por $\R_2[x]$ el espacio vectorial real de los polinomios
+\question[7] Denotamos por $\R_2[x]$ el espacio vectorial real de los polinomios
 de grado menor o igual que $2$ con coeficientes reales. Para cada $a\in\R$ se
 considera la aplicación
 \[
@@ -47,19 +48,24 @@ considera la aplicación
     automorfismo para todo $a\in\R$.
 
     \begin{solution}
-        Si $p,q\in\R_2[x]$ y $\lambda,\mu\in\R$, la evaluación en $a$ es lineal,
-        $(\lambda p+\mu q)(a)=\lambda p(a)+\mu q(a)$, luego
-        \[
+        Si $p,q\in\R_2[x]$ y $\lambda,\mu\in\R$, 
+        \begin{align*}
             f_a(\lambda p+\mu q)
-            =\lambda p+\mu q+\bigl(\lambda p(a)+\mu q(a)\bigr)x^2
-            =\lambda f_a(p)+\mu f_a(q).
-        \]
+            &=(\lambda p+\mu q)(x)+(\lambda p+\mu q)(a)\,x^2\\
+            &=\lambda p(x)+\mu q(x)+\bigl(\lambda p(a)+\mu q(a)\bigr)x^2\\
+            &=\lambda p(x)+\mu q(x)+\lambda p(a)\,x^2+\mu q(a)\,x^2\\
+            &=\lambda\bigl(p(x)+p(a)\,x^2\bigr)+\mu\bigl(q(x)+q(a)\,x^2\bigr)\\
+            &=\lambda f_a(p)+\mu f_a(q).
+        \end{align*}
         Además $f_a(p)$ tiene grado menor o igual que $2$, así que $f_a$ es un
-        endomorfismo de $\R_2[x]$. Como
-        \[
-            f_a(1)=1+x^2,\qquad f_a(x)=x+a\,x^2,\qquad f_a(x^2)=(1+a^2)\,x^2,
-        \]
-        la matriz pedida es
+        endomorfismo de $\R_2[x]$. Las imágenes de los vectores de $B$ y sus
+        coordenadas respecto de $B$ son
+        \begin{align*}
+            f_a(1)&=1+x^2, & f_a(1)_B&=(1,0,1),\\
+            f_a(x)&=x+a\,x^2, & f_a(x)_B&=(0,1,a),\\
+            f_a(x^2)&=(1+a^2)\,x^2, & f_a(x^2)_B&=(0,0,1+a^2).
+        \end{align*}
+        Colocándolas por columnas, la matriz pedida es
         \[
             M_B(f_a)=
             \begin{pmatrix}
@@ -72,11 +78,12 @@ considera la aplicación
         invertible y $f_a$ es un automorfismo para todo $a\in\R$.
     \end{solution}
 
-    \part[1\half] Calcula una base de la imagen de $f_a-\id$. Usa el teorema de
-    la dimensión para determinar la dimensión de su núcleo y da una base de
-    este.
+    \part[1\half] Calcula una base de la imagen y una base del núcleo de
+    $f_a-\id$.
 
     \begin{solution}
+        Resolveremos este apartado de dos maneras: razonando sobre los polinomios y resolviendo un sistema de ecuaciones lineales.
+
         Para todo $p\in\R_2[x]$ se tiene $(f_a-\id)(p)=p(a)\,x^2$, así que
         $\im(f_a-\id)\subseteq\langle x^2\rangle$. Además
         $(f_a-\id)(1)=x^2\neq 0$, luego $\im(f_a-\id)=\langle x^2\rangle$ y una
@@ -94,6 +101,35 @@ considera la aplicación
         \[
             \{\,x-a,\; x^2-a^2\,\}.
         \]
+
+        \medskip
+        \noindent\textbf{Resolución sistemática.} Por el apartado anterior,
+        \[
+            M_B(f_a-\id)=M_B(f_a)-I_3=
+            \begin{pmatrix}
+                0 & 0 & 0   \\
+                0 & 0 & 0   \\
+                1 & a & a^2
+            \end{pmatrix}.
+        \]
+        La imagen está generada por los vectores cuyas coordenadas son las
+        columnas, $(0,0,1)$, $(0,0,a)$ y $(0,0,a^2)$, que son múltiplos de
+        $(0,0,1)\neq 0$. El vector de coordenadas $(0,0,1)$ es $x^2$, así que $\{x^2\}$ es una base de la imagen.
+
+        Un sistema de ecuaciones implícitas del núcleo respecto de la base $B$ es
+        $M_B(f_a-\id)\,x=0$. La forma escalonada de la matriz de coeficientes se obtiene intercambiando la primera y la tercera fila:
+        \[
+            \begin{pmatrix}
+                1 & a & a^2   \\
+                0 & 0 & 0   \\
+                0 & 0 & 0
+            \end{pmatrix}.
+        \]
+        Las variables libres son $x_2=\alpha$ y $x_3=\beta$, $\alpha,\beta\in \R$, y la variable dependiente es $x_1=-a\,\alpha-a^2\beta$. Por tanto, la solución general del sistema es 
+        \[x = \begin{pmatrix}  -a\,\alpha-a^2\beta \\ \alpha \\ \beta \end{pmatrix}=\alpha\begin{pmatrix}  -a \\ 1 \\ 0 \end{pmatrix}+\beta\begin{pmatrix} -a^2 \\ 0 \\ 1 \end{pmatrix}.\]
+        Una base del núcleo en coordenadas respecto de $B$ es
+        \[\left\{\begin{pmatrix} -a \\ 1 \\ 0 \end{pmatrix}, \begin{pmatrix} -a^2 \\ 0 \\ 1 \end{pmatrix}\right\}.\]
+        Corresponden a los polinomios $-a+x$ y $-a^2+x^2$, así que una base del núcleo es \[\{-a+x, -a^2+x^2\}.\]
     \end{solution}
 
     \part[2\half] Calcula los autovalores de $f_a$, con sus multiplicidades
@@ -101,113 +137,237 @@ considera la aplicación
     $f_a$.
 
     \begin{solution}
+        Resolvemos este apartado de dos maneras: razonando sobre los polinomios y resolviendo un sistema de ecuaciones lineales.
+
         Como $M_B(f_a)$ es triangular,
         \[
             p_{f_a}(x)=\det\bigl(M_B(f_a)-xI_3\bigr)=(1-x)^2\,(1+a^2-x).
         \]
         Todas sus raíces son reales, así que $f_a$ es diagonalizable si y solo si
         la multiplicidad geométrica de cada autovalor coincide con la algebraica.
-        Además, por el apartado anterior, $d_1=\dim\ker(f_a-\id)=2$ para todo $a$.
+        Además, por el apartado anterior, $\mu_1=\dim\ker(f_a-\id)=2$ para todo $a$.
         \begin{itemize}
             \item Si $a\neq 0$, entonces $1+a^2\neq 1$. Los autovalores son
-                  $\lambda=1$, con $m_1=2$ y $d_1=2$, y $\lambda=1+a^2$, con
-                  $m_{1+a^2}=1$ y, por tanto, $d_{1+a^2}=1$ (pues
-                  $1\le d_\lambda\le m_\lambda$). Las multiplicidades coinciden y
+                  $\lambda=1$, con $m_1=2$ y $\mu_1=2$, y $\lambda=1+a^2$, con
+                  $m_{1+a^2}=1$ y, por tanto, $\mu_{1+a^2}=1$ (pues
+                  $1\le \mu_\lambda\le m_\lambda$). Las multiplicidades coinciden y
                   $f_a$ es \textbf{diagonalizable}.
             \item Si $a=0$, el único autovalor es $\lambda=1$, con $m_1=3$ y
-                  $d_1=2$. Como $d_1<m_1$, $f_0$ \textbf{no es diagonalizable}.
+                  $\mu_1=2$. Como $\mu_1<m_1$, $f_0$ \textbf{no es diagonalizable}.
         \end{itemize}
+
+        \medskip
+        \noindent\textbf{Resolución sistemática.} Las multiplicidades
+        geométricas se calculan con la fórmula
+        \[
+            \mu_\lambda=3-\rg\bigl(M_B(f_a)-\lambda I_3\bigr).
+        \]
+        Para $\lambda=1$, la matriz $M_B(f_a)-I_3$ del apartado
+        anterior tiene una única fila no nula (su tercera fila empieza por
+        $1$), así que su rango es $1$ y $\mu_1=3-1=2$ para todo $a$. Si
+        $a\neq0$, la multiplicidad algebraica de $\lambda=1+a^2$ ya hemos visto que es $1$, por tanto la geométrica también es $1$. 
+
+        Si $a=0$, entonces $\lambda=1$ es el único autovalor y su multiplicidad algebraica es $3$, mientras que la geométrica es $2$. Por tanto, $f_0$ no es diagonalizable.
+
+        Si $a\neq0$, los autovalores son $\lambda=1$ y $\lambda=1+a^2$, con multiplicidades algebraica y geométrica iguales, $2$ para $\lambda=1$ y $1$ para $\lambda=1+a^2$. Así que $f_a$ es diagonalizable.
     \end{solution}
 
     \part[1\half] Para $a=1$, da una base de $\R_2[x]$ formada por autovectores
     de $f_1$ y una matriz invertible $P$ tal que $P^{-1}M_B(f_1)P$ sea diagonal.
 
     \begin{solution}
-        Para $a=1$, los autovalores son $1$ y $2$. Por el apartado 2,
-        $V_1=\langle x-1,\,x^2-1\rangle$. Para $\lambda=2$,
+        Para $a=1$, los autovalores son $1$ y $2$. Por el apartado (b), una base de $V_1=\ker(f_1-\id)$ es $\{x-1,\,x^2-1\}$. Para $\lambda=2$, $V_2=\ker(f_1-2\id)$ posee ecuaciones implícitas $(M_B(f_1)-2I_3)x=0$ respecto de $B$. La matriz de coeficientes es
         \[
             M_B(f_1)-2I_3=
             \begin{pmatrix}
                 -1 & 0  & 0 \\
                 0  & -1 & 0 \\
                 1  & 1  & 0
+            \end{pmatrix}
+            \xrightarrow{\;F_3+F_1\;}
+            \begin{pmatrix}
+                -1 & 0  & 0 \\
+                0  & -1 & 0 \\
+                0  & 1  & 0
+            \end{pmatrix}
+            \xrightarrow{\;F_3+F_2\;}
+            \begin{pmatrix}
+                -1 & 0  & 0 \\
+                0  & -1 & 0 \\
+                0  & 0  & 0
             \end{pmatrix},
         \]
-        cuyo núcleo está dado por $v_1=v_2=0$; luego $V_2=\langle x^2\rangle$
-        (también se ve directamente: $f_1(x^2)=2x^2$). Una base de autovectores
-        es $\{x-1,\;x^2-1,\;x^2\}$ y
+        La variable libre es $x_3=\alpha$, $\alpha\in\R$, y las variables dependientes son $x_1=x_2=0$. Por tanto, una base de $V_2$está dada por el vector de coordenadas $(0,0,1)$, que corresponde al polinomio $x^2$. Así, $\{x^2\}$ es una base de $V_2$.
+
+        Uniendo las bases anteriores de $V_1$ y $V_2$ obtenemos base de $V$ formada por autovectores:
+        $\{x-1,\;x^2-1,\;x^2\}$, y $P$ es la matriz de cambio de base de esta base a $B$, es decir, las coordenadas de estos vectores respecto de $B$ por columnas:
         \[
             P=
             \begin{pmatrix}
                 -1 & -1 & 0 \\
                 1  & 0  & 0 \\
                 0  & 1  & 1
-            \end{pmatrix},
-            \qquad
-            P^{-1}M_B(f_1)P=
-            \begin{pmatrix}
-                1 & 0 & 0 \\
-                0 & 1 & 0 \\
-                0 & 0 & 2
             \end{pmatrix}.
         \]
     \end{solution}
 
-    \part[3] Sea $V$ un espacio vectorial de dimensión $n\geq 2$ sobre un cuerpo
-    $k$ y sea $g$ un endomorfismo de $V$ tal que $\dim\im(g-\id)=1$.
+\end{parts}
 
-    \begin{subparts}
-        \subpart[2] Demuestra que $g$ es diagonalizable si y solo si
-        $\tr(g)\neq n$.
+\question[3] Sea $V$ un espacio vectorial de dimensión $n\geq 2$ sobre un
+cuerpo $k$ y sea $g$ un endomorfismo de $V$ tal que $\dim\im(g-\id)=1$.
 
-        \subpart[1] Dada una matriz no nula $C\in M_2(\R)$, se considera el
-        endomorfismo
-        \[
-            g_C\colon M_2(\R)\longrightarrow M_2(\R),\qquad
-            g_C(X)=X+\tr(X)\,C.
-        \]
-        Determina para qué matrices $C$ es diagonalizable $g_C$.
-    \end{subparts}
+\begin{parts}
+    \part[2] Sea $A$ la matriz de $g$ respecto de una base cualquiera
+    de $V$. Demuestra que $g$ es diagonalizable si y solo si
+    $\tr(A)\neq n$.
 
     \begin{solution}
-        \textbf{(i)} Sea $h=g-\id$. Para todo $v\in V$ y $\lambda\in k$,
-        $g(v)=\lambda v$ si y solo si $h(v)=(\lambda-1)v$. Por tanto $g$ y $h$
-        tienen los mismos autovectores, y $g$ es diagonalizable si y solo si lo
-        es $h$. Además, si $M$ es la matriz de $g$ en una base, la de $h$ es
-        $M-I_n$, luego $\tr(h)=\tr(g)-n$. Basta probar, pues, que $h$ es
-        diagonalizable si y solo si $c=\tr(h)$ es no nulo.
-
-        Por el teorema de la dimensión, $\dim\ker h=n-\dim\im h=n-1\geq 1$. Así,
-        $0$ es autovalor de $h$ con $d_0=n-1$ y, como $d_0\le m_0$, se tiene
-        $m_0\geq n-1$. Entonces $x^{n-1}$ divide a $p_h(x)$, que tiene grado $n$
-        y coeficiente principal $(-1)^n$, luego
+        Consideramos el subespacio propio $V_1=\ker(g-\id)=\{v\in V : g(v)=v\}$. Por el teorema de
+        la dimensión aplicado a $g-\id$,
         \[
-            p_h(x)=(-1)^n x^{n-1}(x-c')
+            \dim V_1=\dim V-\dim\im(g-\id)=n-1\geq 1.
         \]
-        para algún $c'\in k$. El coeficiente de $x^{n-1}$ es
-        $(-1)^{n-1}c'$, y debe ser $(-1)^{n-1}\tr(h)$; por tanto $c'=\tr(h)=c$.
+        Como $V_1\neq\{0\}$, hay vectores no nulos $v$ con $g(v)=v$, es decir,
+        $1$ es un autovalor de $g$, y su multiplicidad geométrica es
+        $\mu_1=\dim V_1=n-1$.
+
+        Tomamos una base $\{v_1,\ldots,v_{n-1}\}$ de $V_1$ y la ampliamos a una
+        base $B'=\{v_1,\ldots,v_{n-1},v_n\}$ de $V$. Para $j\le n-1$ se tiene
+        $g(v_j)=v_j$, así que la columna $j$-ésima de $M_{B'}(g)$ es la columna
+        $j$-ésima de la identidad. De la última columna, que contiene las
+        coordenadas de $g(v_n)$ respecto de $B'$, no sabemos nada a priori;
+        llamamos $\alpha$ a su última entrada:
+        \[
+            M_{B'}(g)=
+            \begin{pmatrix}
+                1      & \cdots & 0      & b_1     \\
+                \vdots & \ddots & \vdots & \vdots  \\
+                0      & \cdots & 1      & b_{n-1} \\
+                0      & \cdots & 0      & \alpha
+            \end{pmatrix}.
+        \]
+        Esta matriz es triangular superior, con diagonal
+        $(1,\ldots,1,\alpha)$. Por tanto $M_{B'}(g)-xI_n$ también es triangular
+        superior, con diagonal $(1-x,\ldots,1-x,\alpha-x)$, y
+        \[
+            p_g(x)=(1-x)^{n-1}(\alpha-x)=(-1)^n(x-1)^{n-1}(x-\alpha).
+        \]
+        Este polinomio factoriza como producto de factores lineales, así que $g$ es diagonalizable
+        si y solo si la multiplicidad geométrica de cada autovalor coincide con
+        la algebraica. Distinguimos dos casos.
         \begin{itemize}
-            \item Si $c\neq 0$, los autovalores de $h$ son $0$, con
-                  $m_0=n-1=d_0$, y $c$, con $m_c=1=d_c$. Todas las raíces de
-                  $p_h$ están en $k$ y las multiplicidades coinciden, así que
-                  $h$ es diagonalizable.
-            \item Si $c=0$, entonces $p_h(x)=(-1)^nx^n$; el único autovalor es
-                  $0$, con $m_0=n$ y $d_0=n-1$. Luego $h$ no es diagonalizable.
+            \item Si $\alpha\neq 1$, los autovalores son $1$, con $m_1=n-1=\mu_1$,
+                  y $\alpha$, con $m_\alpha=1$ y, por tanto, $\mu_\alpha=1$ (pues
+                  $1\le\mu_\alpha\le m_\alpha$). Las multiplicidades coinciden, luego
+                  $g$ es diagonalizable.
+            \item Si $\alpha=1$, entonces $p_g(x)=(-1)^n(x-1)^n$; el único
+                  autovalor es $1$, con $m_1=n$ y $\mu_1=n-1<m_1$. Luego $g$ no es
+                  diagonalizable.
         \end{itemize}
+        Así, $g$ es diagonalizable si y solo si $\alpha\neq1$.
 
-        \textbf{(ii)} Sea $h=g_C-\id$, es decir, $h(X)=\tr(X)\,C$. Como la
-        traza es lineal, $g_C$ es un endomorfismo. Su imagen está contenida en
-        $\langle C\rangle$ y contiene a $h(E_{11})=C\neq 0$, así que
-        $\im(g_C-\id)=\langle C\rangle$ tiene dimensión $1$ y podemos aplicar
-        el apartado anterior con $n=\dim M_2(\R)=4$.
-
-        Calculamos la traza de $g_C$ con su matriz respecto de la base
-        $\{E_{11},E_{12},E_{21},E_{22}\}$. Si $C=(c_{ij})$, se tiene
+        Falta relacionar $\alpha$ con $\tr(A)$. Las matrices $A$ y $M_{B'}(g)$
+        son matrices del mismo endomorfismo $g$ respecto de dos bases, luego son
+        semejantes y tienen la misma traza:
         \[
-            g_C(E_{11})=E_{11}+C,\quad g_C(E_{12})=E_{12},\quad
-            g_C(E_{21})=E_{21},\quad g_C(E_{22})=E_{22}+C,
+            \tr(A)=\tr M_{B'}(g)=\underbrace{1+\cdots+1}_{n-1}+\alpha=(n-1)+\alpha.
         \]
-        luego
+        Por tanto $\tr(A)\neq n$ si y solo si $\alpha\neq 1$, que es justo la
+        condición para que $g$ sea diagonalizable.
+
+        \medskip
+        \noindent\textbf{Otra resolución, usando la forma canónica de Jordan.}
+        En el primer párrafo hemos visto que $1$ es un autovalor de $g$ con multiplicidad
+        geométrica $\mu_1=n-1$. Como $1\leq\mu_1\le m_1\le n$, la multiplicidad
+        algebraica $m_1$ solo puede valer $n-1$ o $n$. Estudiamos cada caso por
+        separado y calculamos $\tr(A)$, recordando que matrices semejantes
+        tienen la misma traza.
+        \begin{itemize}
+            \item Si $m_1=n$, entonces $g$ \textbf{no es diagonalizable}, porque
+                  la multiplicidad geométrica del autovalor $1$ es menor que la
+                  algebraica: $\mu_1=n-1<n=m_1$.
+
+                  Calculemos ahora la traza. El polinomio característico es
+                  $p_g(x)=(-1)^n(x-1)^n$, que factoriza como producto de factores
+                  lineales, así que $g$ tiene forma canónica de Jordan $J$. Su
+                  único autovalor es $1$, y el número de bloques de Jordan de $J$
+                  es $\mu_1=n-1$. Como los tamaños de los bloques suman $n$, hay
+                  un bloque de tamaño $2$ y $n-2$ bloques de tamaño~$1$:
+                  \[
+                      J=
+                      \begin{pmatrix}
+                          1 & 1 &   &        &   \\
+                            & 1 &   &        &   \\
+                            &   & 1 &        &   \\
+                            &   &   & \ddots &   \\
+                            &   &   &        & 1
+                      \end{pmatrix}.
+                  \]
+                  Como $A$ es semejante a $J$, se tiene $\tr(A)=\tr(J)=n$.
+            \item Si $m_1=n-1$, entonces $g$ \textbf{es diagonalizable}. En
+                  efecto, $(x-1)^{n-1}$ divide a $p_g(x)$, que tiene grado $n$ y
+                  coeficiente principal $(-1)^n$, luego
+                  $p_g(x)=(-1)^n(x-1)^{n-1}(x-\alpha)$ para algún $\alpha\in k$,
+                  y $\alpha\neq1$ porque $m_1=n-1$. Así, $p_g$ factoriza como
+                  producto de factores lineales y sus raíces son $1$, con
+                  $m_1=n-1=\mu_1$, y $\alpha$, con $m_\alpha=1$ y, por tanto,
+                  $\mu_\alpha=1$ (pues $1\le\mu_\alpha\le m_\alpha$). Las
+                  multiplicidades coinciden, luego $g$ es diagonalizable.
+
+                  Calculemos ahora la traza. Como $g$ es diagonalizable, $A$ es
+                  semejante a la matriz diagonal con diagonal
+                  $(1,\ldots,1,\alpha)$. Por tanto
+                  \[
+                      \tr(A)=(n-1)+\alpha\neq n.
+                  \]
+        \end{itemize}
+        Los dos casos son los únicos posibles. En el primero $g$ no es
+        diagonalizable y $\tr(A)=n$; en el segundo $g$ es diagonalizable y
+        $\tr(A)\neq n$. Por tanto $g$ es diagonalizable si y solo si
+        $\tr(A)\neq n$.
+    \end{solution}
+
+    \part[1] Dada una matriz no nula $C\in M_2(\R)$, se considera el
+    endomorfismo
+    \[
+        g_C\colon M_2(\R)\longrightarrow M_2(\R),\qquad
+        g_C(X)=X+\tr(X)\,C.
+    \]
+    Demuestra que $g_C$ es diagonalizable si y solo si $\tr(C)\neq 0$.
+
+    \begin{solution}
+        Para todo $X\in M_2(\R)$ se tiene $(g_C-\id)(X)=\tr(X)\,C$, que es un
+        múltiplo de $C$. La traza puede ser cualquier escalar, por lo tanto
+        $\im(g_C-\id)=\langle C\rangle$, que tiene dimensión $1$ al ser $C\neq 0$.
+        Podemos aplicar el criterio del apartado anterior con
+        $V=M_2(\R)$ y $n=\dim M_2(\R)=4$: $g_C$ es diagonalizable si y solo si
+        la traza de su matriz respecto de una base cualquiera es distinta de $4$.
+
+        Calculamos la matriz de $g_C$ respecto de la base estándar
+        \[
+            \left\{
+            \left(\begin{smallmatrix} 1 & 0 \\ 0 & 0 \end{smallmatrix}\right),
+            \left(\begin{smallmatrix} 0 & 1 \\ 0 & 0 \end{smallmatrix}\right),
+            \left(\begin{smallmatrix} 0 & 0 \\ 1 & 0 \end{smallmatrix}\right),
+            \left(\begin{smallmatrix} 0 & 0 \\ 0 & 1 \end{smallmatrix}\right)
+            \right\}.
+        \]
+        Si $C=\left(\begin{smallmatrix} c_{11} & c_{12} \\ c_{21} & c_{22} \end{smallmatrix}\right)$,
+        como las trazas de estas cuatro matrices son $1$, $0$, $0$ y $1$,
+        respectivamente, se tiene
+        \begin{align*}
+            g_C\left(\begin{smallmatrix} 1 & 0 \\ 0 & 0 \end{smallmatrix}\right)
+            &=\left(\begin{smallmatrix} 1 & 0 \\ 0 & 0 \end{smallmatrix}\right)+C
+            =\left(\begin{smallmatrix} 1+c_{11} & c_{12} \\ c_{21} & c_{22} \end{smallmatrix}\right), &
+            g_C\left(\begin{smallmatrix} 0 & 1 \\ 0 & 0 \end{smallmatrix}\right)
+            &=\left(\begin{smallmatrix} 0 & 1 \\ 0 & 0 \end{smallmatrix}\right),\\
+            g_C\left(\begin{smallmatrix} 0 & 0 \\ 0 & 1 \end{smallmatrix}\right)
+            &=\left(\begin{smallmatrix} 0 & 0 \\ 0 & 1 \end{smallmatrix}\right)+C
+            =\left(\begin{smallmatrix} c_{11} & c_{12} \\ c_{21} & 1+c_{22} \end{smallmatrix}\right), &
+            g_C\left(\begin{smallmatrix} 0 & 0 \\ 1 & 0 \end{smallmatrix}\right)
+            &=\left(\begin{smallmatrix} 0 & 0 \\ 1 & 0 \end{smallmatrix}\right).
+        \end{align*}
+        Colocando por columnas las coordenadas de estas matrices,
         \[
             M(g_C)=
             \begin{pmatrix}
@@ -215,10 +375,11 @@ considera la aplicación
                 c_{12}   & 1 & 0 & c_{12}   \\
                 c_{21}   & 0 & 1 & c_{21}   \\
                 c_{22}   & 0 & 0 & 1+c_{22}
-            \end{pmatrix}
+            \end{pmatrix}.
         \]
-        y $\tr(g_C)=4+c_{11}+c_{22}=4+\tr(C)$. Por el apartado anterior,
-        $g_C$ es diagonalizable si y solo si $\tr(C)\neq 0$.
+        Su traza es $\tr M(g_C)=4+c_{11}+c_{22}=4+\tr(C)$, que es distinta de
+        $4$ si y solo si $\tr(C)\neq 0$. Por el apartado anterior, $g_C$ es
+        diagonalizable si y solo si $\tr(C)\neq 0$.
     \end{solution}
 \end{parts}
 
