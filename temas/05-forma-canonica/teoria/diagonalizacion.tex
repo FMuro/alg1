@@ -10,16 +10,14 @@
         $v_1,\ldots,v_r$ son linealmente independientes.
     \end{proposition}
 
-    \framebreak
-
     \begin{proof}
         Por inducción en $r$. Si $r=1$, $v_1$ es independiente porque
         $v_1\neq0$. Sea $r>1$ y supongamos el resultado cierto para $r-1$
-        vectores. Sea
+        vectores. Consideramos una relación de dependencia lineal
         \[
-            \alpha_1v_1+\cdots+\alpha_rv_r=0.\tag{$*$}
+            \alpha_1v_1+\cdots+\alpha_rv_r=0.
         \]
-        Aplicando $f$ y multiplicando $(*)$ por $\lambda_r$ obtenemos,
+        Si por un lado aplicamos $f$ a esta expresión y por otro la m multiplicamos por $\lambda_r$ obtenemos,
         respectivamente,
         \begin{align*}
             \alpha_1\lambda_1v_1+\cdots+\alpha_{r-1}\lambda_{r-1}v_{r-1}
@@ -32,16 +30,13 @@
             \alpha_1(\lambda_1-\lambda_r)v_1+\cdots
             +\alpha_{r-1}(\lambda_{r-1}-\lambda_r)v_{r-1}=0.
         \]
-
-        \framebreak
-
         Por hipótesis de inducción, $v_1,\ldots,v_{r-1}$ son
         independientes, luego
         \[
             \alpha_i(\lambda_i-\lambda_r)=0\qquad\text{para }i=1,\ldots,r-1.
         \]
         Como $\lambda_i\neq\lambda_r$, se tiene $\alpha_i=0$ para
-        $i=1,\ldots,r-1$. Entonces $(*)$ se reduce a $\alpha_rv_r=0$ y, como
+        $i=1,\ldots,r-1$. Entonces, la relación de dependencia lineal se reduce a $\alpha_rv_r=0$ y, como
         $v_r\neq0$, también $\alpha_r=0$.
     \end{proof}
 \end{frame}
@@ -52,11 +47,8 @@
 
     \begin{corollary}
         Si $\lambda_1,\ldots,\lambda_r$ son autovalores distintos dos a
-        dos de $f\colon V\to V$, la suma $V_{\lambda_1}+\cdots+V_{\lambda_r}$
-        es directa:
-        \[
-            V_{\lambda_1}\oplus\cdots\oplus V_{\lambda_r}.
-        \]
+        dos de $f\colon V\to V$, la suma de sus subespacios propios
+        es directa, $V_{\lambda_1}\oplus\cdots\oplus V_{\lambda_r}$.
     \end{corollary}
 
     \begin{proof}
@@ -66,7 +58,7 @@
         \[
             (w_1-w_1')+\cdots+(w_r-w_r')=0,
         \]
-        con $w_i-w_i'\in V_{\lambda_i}$. Los sumandos no nulos son autovectores de autovalores distintos, luego son independientes; como
+        con $w_i-w_i'\in V_{\lambda_i}$. Los sumandos no nulos son autovectores de autovalores distintos, luego son linealmente independientes; como
         su suma, con todos los coeficientes iguales a $1$, es $0$, no puede
         haber ninguno. Así, $w_i=w_i'$ para todo $i$.
     \end{proof}
@@ -94,173 +86,8 @@
 
     \medskip
 
-    En términos de matrices: si $p_A(x)$ tiene $n$ raíces distintas en
-    $k$, entonces $A\in M_n(k)$ es diagonalizable.
+    En términos de matrices: si $A\in M_n(k)$ tiene $n$ autovalores distintos entonces es diagonalizable.
 \end{frame}
-
-
-\begin{frame}[allowframebreaks, t]
-    \frametitle{Ejemplo: un endomorfismo de polinomios}
-
-    \begin{example}
-        Sea $f\colon\R_2[x]\to\R_2[x]$, $f(p)=(x+1)\,p'$. Veamos que es
-        diagonalizable.
-    \end{example}
-
-    En la base $B=\{1,x,x^2\}$, como
-    \[
-        f(1)=0,\qquad f(x)=1+x,\qquad f(x^2)=2x(x+1)=2x+2x^2,
-    \]
-    la matriz es triangular superior:
-    \[
-        M_B(f)=\begin{pmatrix}0&1&0\\0&1&2\\0&0&2\end{pmatrix},
-        \qquad
-        p_f(x)=-x(1-x)(2-x).
-    \]
-    Tiene tres autovalores distintos, $0$, $1$ y $2$, en un espacio de
-    dimensión $3$: $f$ es diagonalizable.
-
-    \framebreak
-
-    En este caso es fácil adivinar autovectores:
-    \begin{align*}
-        f(1)&=0=0\cdot1,\\
-        f(x+1)&=(x+1)\cdot1=1\cdot(x+1),\\
-        f\bigl((x+1)^2\bigr)&=(x+1)\cdot2(x+1)=2\,(x+1)^2.
-    \end{align*}
-    Así, en la base $B'=\{1,\ x+1,\ (x+1)^2\}$,
-    \[
-        M_{B'}(f)=\begin{pmatrix}0&0&0\\0&1&0\\0&0&2\end{pmatrix}.
-    \]
-\end{frame}
-
-
-\begin{frame}
-    \frametitle{Multiplicidad geométrica}
-
-    \begin{definition}
-        Sea $f\colon V\to V$ un endomorfismo de un espacio de dimensión
-        finita y $\lambda$ un autovalor de $f$. La \alert{multiplicidad
-        geométrica} de $\lambda$ es la dimensión del subespacio propio:
-        \[
-            \mu_\lambda=\dim V_\lambda.
-        \]
-    \end{definition}
-
-    \medskip
-
-    Para una matriz $A\in M_n(k)$,
-    \[
-        \mu_\lambda=\dim V_\lambda=n-\rg(A-\lambda I_n).
-    \]
-
-    \medskip
-
-    Recordemos que la multiplicidad algebraica $m_\lambda$ es la
-    multiplicidad de $\lambda$ como raíz del polinomio característico.
-    Vamos a compararlas.
-\end{frame}
-
-
-\begin{frame}
-    \frametitle{Ejemplo: las dos multiplicidades pueden ser distintas}
-
-    \begin{example}
-        Sea $A=\begin{pmatrix}1&1\\0&1\end{pmatrix}\in M_2(k)$. Entonces
-        \[
-            p_A(x)=(1-x)^2=(x-1)^2,
-        \]
-        luego su único autovalor es $\lambda=1$, con $m_1=2$. Sin embargo,
-        \[
-            \mu_1=2-\rg\begin{pmatrix}0&1\\0&0\end{pmatrix}=2-1=1.
-        \]
-    \end{example}
-
-    \medskip
-
-    El subespacio propio es $V_1=\langle(1,0)\rangle$, de dimensión $1$.
-    Todos los autovectores son múltiplos de $(1,0)$, así que no hay una
-    base de $k^2$ de autovectores: $A$ \alert{no es diagonalizable}.
-\end{frame}
-
-
-\begin{frame}[allowframebreaks, t]
-    \frametitle{Determinante de una matriz triangular por bloques}
-
-    \begin{lemma}
-        Sea $M$ una matriz cuadrada de orden $n$ de la forma
-        \[
-            M=\begin{pmatrix}aI_d&X\\0&Y\end{pmatrix},
-        \]
-        donde $X$ es una matriz $d\times(n-d)$ e $Y$ es cuadrada de orden
-        $n-d$, con entradas escalares o polinomios. Entonces
-        $\det(M)=a^d\det(Y)$.
-    \end{lemma}
-
-    \framebreak
-
-    \begin{proof}
-        Por inducción en $m=n-d$. Si $m=0$, $M=aI_d$ es triangular y
-        $\det(M)=a^d$. Sea $m\geq1$. La última fila de $M$ es
-        $(0,\ldots,0,y_{m1},\ldots,y_{mm})$. Desarrollando por ella,
-        \[
-            \det(M)=\sum_{j=1}^m(-1)^{n+d+j}\,y_{mj}\det(M_{n,d+j}).
-        \]
-        Al suprimir la última fila y la columna $d+j$ queda
-        \[
-            M_{n,d+j}=\begin{pmatrix}aI_d&X_j\\0&Y_{mj}\end{pmatrix},
-        \]
-        donde $X_j$ es $X$ sin su columna $j$. Por hipótesis de inducción,
-        $\det(M_{n,d+j})=a^d\det(Y_{mj})$. Como $(-1)^{n+d+j}=(-1)^{m+j}$,
-        \[
-            \det(M)=a^d\sum_{j=1}^m(-1)^{m+j}\,y_{mj}\det(Y_{mj})=a^d\det(Y),
-        \]
-        desarrollando $\det(Y)$ por su última fila.
-    \end{proof}
-
-    \medskip
-
-    Solo hemos usado el desarrollo por una fila, así que vale con entradas
-    polinómicas. Lo aplicaremos con $a=\lambda-x$.
-\end{frame}
-
-
-\begin{frame}[allowframebreaks, t]
-    \frametitle{Relación entre las multiplicidades}
-
-    \begin{proposition}
-        Si $\lambda$ es un autovalor de $f\colon V\to V$, entonces
-        \[
-            1\leq \mu_\lambda\leq m_\lambda.
-        \]
-    \end{proposition}
-
-    \medskip
-
-    La desigualdad $1\leq \mu_\lambda$ se cumple porque $V_\lambda\neq\{0\}$,
-    por ser $\lambda$ autovalor. Lo que hay que probar es que
-    $\mu_\lambda\leq m_\lambda$.
-
-    \framebreak
-
-    \begin{proof}
-        Sea $d=\mu_\lambda$, sea $\{v_1,\ldots,v_d\}$ una base de $V_\lambda$ y
-        ampliémosla a una base $B=\{v_1,\ldots,v_n\}$ de $V$. Como
-        $f(v_j)=\lambda v_j$ para $j\leq d$, las $d$ primeras columnas de
-        $M_B(f)$ son $\lambda e_1,\ldots,\lambda e_d$:
-        \[
-            M_B(f)=\begin{pmatrix}\lambda I_d&X\\0&Y\end{pmatrix}.
-        \]
-        Restando $xI_n$ y aplicando el lema con $a=\lambda-x$,
-        \[
-            p_f(x)=\begin{vmatrix}(\lambda-x)I_d&X\\0&Y-xI_{n-d}\end{vmatrix}
-            =(\lambda-x)^d\,p_Y(x)=(-1)^d(x-\lambda)^d\,p_Y(x).
-        \]
-        Así, $(x-\lambda)^d$ divide a $p_f(x)$, luego
-        $d\leq m_\lambda$.
-    \end{proof}
-\end{frame}
-
 
 \begin{frame}
     \frametitle{Criterio de diagonalización}
@@ -278,11 +105,8 @@
         \end{enumerate}
     \end{theorem}
 
-    \medskip
-
-    La condición (4) es la que se comprueba en la práctica; (2) dice que
-    $V$ se descompone en subespacios en los que $f$ actúa como una
-    homotecia.
+    Si $k=\C$, todo polinomio se descompone en factores lineales, así que (4) se reduce a
+    $\mu_{\lambda_i}=m_{\lambda_i}$ para todo $i=1,\ldots,r$.
 \end{frame}
 
 
@@ -291,6 +115,8 @@
 
     \begin{proof}
         Probamos (1)$\Rightarrow$(4)$\Rightarrow$(3)$\Rightarrow$(2)$\Rightarrow$(1).
+
+        \medskip
 
         \alert{(1)$\Rightarrow$(4).} Sea $B$ una base de autovectores y
         sea $n_i$ el número de vectores de $B$ con autovalor $\lambda_i$.
@@ -305,7 +131,7 @@
         $m_{\lambda_i}=n_i$, pues los demás factores no se anulan en
         $\lambda_i$. Además, los $n_i$ vectores de $B$ con autovalor
         $\lambda_i$ son independientes y están en $V_{\lambda_i}$, luego
-        $\mu_{\lambda_i}\geq n_i=m_{\lambda_i}$. Con la proposición anterior,
+        $\mu_{\lambda_i}\geq n_i=m_{\lambda_i}$. La otra desigualdad es siempre cierta, así que
         $\mu_{\lambda_i}=m_{\lambda_i}$.
 
         \framebreak
@@ -348,10 +174,8 @@
         exactamente $m_{\lambda_i}$ veces.
         \item Hay dos maneras de no ser diagonalizable:
         \begin{itemize}
-            \item que $p_f(x)$ no se descomponga en factores lineales en $k$,
-            como el giro $g$ de $\R^2$, con $p_g(x)=x^2+1$;
-            \item que $\mu_\lambda<m_\lambda$ para algún autovalor, como la
-            matriz $\begin{pmatrix}1&1\\0&1\end{pmatrix}$.
+            \item que $p_f(x)$ no se descomponga en factores lineales en $k$, es decir, que $m_{\lambda_1}+\cdots+m_{\lambda_r}<n$;
+            \item que $\mu_\lambda<m_\lambda$ para algún autovalor $\lambda$.
         \end{itemize}
     \end{itemize}
 \end{frame}
@@ -371,13 +195,80 @@
         \item En otro caso, $A$ es diagonalizable. Para cada autovalor,
         hallar una base de $V_\lambda$ resolviendo $(A-\lambda I_n)u=0$.
         \item Formar $P$ con los vectores de estas bases como columnas.
-        Entonces $P^{-1}AP=D$, donde $D$ es diagonal y su entrada $j$ es el
+        Entonces $P^{-1}AP=D$, donde $D$ es diagonal y su entrada $j$ de la diagonal es el
         autovalor del vector de la columna $j$ de $P$.
     \end{enumerate}
 
     \medskip
 
-    No hace falta calcular $P^{-1}$ para conocer $D$.
+    Para diagonalizar un endomorfismo $f\colon V\to V$, basta elegir una base $B$ de $V$ y aplicar el método a la matriz $A=M_B(f)$. La base de autovectores de $f$, en coordenadas respecto de $B$, es la unión de las bases obtenidas en el paso 3.
+\end{frame}
+
+
+\begin{frame}[allowframebreaks, t]
+    \frametitle{Ejemplo: una matriz de orden $3$, sobre $\R$ y sobre $\C$}
+
+    \begin{example}
+        Diagonalicemos, si es posible,
+        $A=\begin{pmatrix}0&1&0\\0&0&1\\2&-1&2\end{pmatrix}\in M_3(\R)$.
+    \end{example}
+
+    \alert{Polinomio característico.} Desarrollando por la primera fila,
+    \begin{align*}
+        p_A(x)&=
+        \begin{vmatrix}-x&1&0\\0&-x&1\\2&-1&2-x\end{vmatrix}
+        =-x\begin{vmatrix}-x&1\\-1&2-x\end{vmatrix}
+        -\begin{vmatrix}0&1\\2&2-x\end{vmatrix}\\
+        &=-x\,(x^2-2x+1)+2=-x^3+2x^2-x+2=-(x-2)(x^2+1).
+    \end{align*}
+
+    \alert{Sobre $\R$.} La matriz $A$ es de orden $3$ pero posee un único autovalor real, $\lambda=2$, de multiplicidad algebraica $m_2=1$. Por tanto $A$
+    \alert{no es diagonalizable} sobre $\R$.
+
+    \framebreak
+
+    \alert{Sobre $\C$.} El polinomio característico es $p_A(x)=-(x-2)(x-i)(x+i)$, luego $A\in M_3(\C)$ tiene tres autovalores distintos, así que es diagonalizable. Todos los autovalores tienen multiplicidad algebraica y geométrica $1$.
+
+    \medskip
+
+    \alert{Subespacios propios.} Escalonamos $A-\lambda I_3$ para cada
+    autovalor.
+    \begin{itemize}
+        \item $\lambda=2$:
+        \[
+            \begin{pmatrix}-2&1&0\\0&-2&1\\2&-1&0\end{pmatrix}
+            \xrightarrow{\;F_3+F_1\;}
+            \begin{pmatrix}-2&1&0\\0&-2&1\\0&0&0\end{pmatrix}.
+        \]
+        Con $u_3$ libre, $u_2=\tfrac12u_3$ y $u_1=\tfrac12u_2=\tfrac14u_3$;
+        tomando $u_3=4$, $V_2=\langle(1,2,4)\rangle$.
+    \end{itemize}
+
+    \framebreak
+
+    \begin{itemize}
+        \item $\lambda=i$:
+        \[
+            \begin{pmatrix}-i&1&0\\0&-i&1\\2&-1&2-i\end{pmatrix}
+            \xrightarrow{\;F_3-2iF_1\;}
+            \begin{pmatrix}-i&1&0\\0&-i&1\\0&-1-2i&2-i\end{pmatrix}
+            \xrightarrow{\;F_3-(2-i)F_2\;}
+            \begin{pmatrix}-i&1&0\\0&-i&1\\0&0&0\end{pmatrix}.
+        \]
+        Con $u_3$ libre, $u_2=-iu_3$ y $u_1=-iu_2=-u_3$; tomando $u_3=-1$,
+        $V_i=\langle(1,i,-1)\rangle$.
+        \item $\lambda=-i$: por ser $A$ real, no hace falta escalonar:
+        $V_{-i}=\overline{V_i}=\langle(1,-i,-1)\rangle$.
+    \end{itemize}
+
+    \medskip
+
+    \alert{Diagonalización.}
+    \[
+        P=\begin{pmatrix}1&1&1\\2&i&-i\\4&-1&-1\end{pmatrix},
+        \qquad
+        D=P^{-1}AP=\begin{pmatrix}2&0&0\\0&i&0\\0&0&-i\end{pmatrix}.
+    \]
 \end{frame}
 
 
@@ -422,7 +313,7 @@
     \[
         P=\begin{pmatrix}-1&-1&1\\1&0&1\\0&1&1\end{pmatrix},
         \qquad
-        P^{-1}AP=\begin{pmatrix}0&0&0\\0&0&0\\0&0&3\end{pmatrix}.
+        D=P^{-1}AP=\begin{pmatrix}0&0&0\\0&0&0\\0&0&3\end{pmatrix}.
     \]
 \end{frame}
 
@@ -473,96 +364,4 @@
             es la descomposición en simétricas y antisimétricas del Tema~3.
         \end{enumerate}
     \end{example}
-\end{frame}
-
-
-\begin{frame}[allowframebreaks, t]
-    \frametitle{Ejemplo: una familia de matrices con un parámetro}
-
-    \begin{example}
-        Sean $a,b\in\R$. ¿Para qué valores de $a$ y $b$ es diagonalizable
-        \[
-            A=\begin{pmatrix}1&a&1\\0&1&b\\0&0&2\end{pmatrix}?
-        \]
-    \end{example}
-
-    La matriz es triangular, así que $p_A(x)=(1-x)^2(2-x)$, que se
-    descompone en factores lineales, con autovalores $1$ ($m_1=2$) y $2$
-    ($m_2=1$). Basta estudiar $\mu_1=3-\rg(A-I_3)$, donde
-    \[
-        A-I_3=\begin{pmatrix}0&a&1\\0&0&b\\0&0&1\end{pmatrix}.
-    \]
-
-    \framebreak
-
-    \begin{itemize}
-        \item Si $a\neq0$, las filas primera y tercera, $(0,a,1)$ y
-        $(0,0,1)$, son independientes, y la primera columna es nula, luego
-        $\rg(A-I_3)=2$ y $\mu_1=1<m_1$: $A$ no es diagonalizable.
-        \item Si $a=0$, las tres filas son múltiplos de $(0,0,1)$, luego
-        $\rg(A-I_3)=1$ y $\mu_1=2=m_1$: $A$ es diagonalizable.
-    \end{itemize}
-
-    Por tanto, $A$ es diagonalizable si y solo si $a=0$, para cualquier
-    valor de $b$.
-
-    \medskip
-
-    Para $a=0$: $V_1$ está dado por $u_3=0$, con base
-    $\{(1,0,0),(0,1,0)\}$, y $V_2$ por $-u_1+u_3=0$, $-u_2+bu_3=0$, con base
-    $\{(1,b,1)\}$. Así,
-    \[
-        P=\begin{pmatrix}1&0&1\\0&1&b\\0&0&1\end{pmatrix},
-        \qquad
-        P^{-1}AP=\begin{pmatrix}1&0&0\\0&1&0\\0&0&2\end{pmatrix}.
-    \]
-\end{frame}
-
-
-\begin{frame}
-    \frametitle{Aplicación: potencias de una matriz}
-
-    \begin{proposition}
-        Si $P^{-1}AP=D$, entonces $A^m=PD^mP^{-1}$ para todo $m\geq1$. Si
-        $D$ es diagonal con entradas $\lambda_1,\ldots,\lambda_n$, $D^m$ es
-        diagonal con entradas $\lambda_1^m,\ldots,\lambda_n^m$.
-    \end{proposition}
-
-    \begin{proof}
-        Como $A=PDP^{-1}$, en el producto de $m$ factores
-        \[
-            A^m=(PDP^{-1})(PDP^{-1})\cdots(PDP^{-1})
-        \]
-        cada $P^{-1}P$ intermedio es $I_n$, y queda $PD^mP^{-1}$. La
-        afirmación sobre $D^m$ se prueba por inducción en $m$, multiplicando
-        matrices diagonales.
-    \end{proof}
-
-    \medskip
-
-    Así, calcular $A^m$ se reduce a calcular potencias de números.
-\end{frame}
-
-
-\begin{frame}
-    \frametitle{Ejemplo: potencias de una matriz}
-
-    \begin{example}
-        Para $A=\begin{pmatrix}2&1\\1&2\end{pmatrix}$ teníamos
-        $P=\begin{pmatrix}1&1\\1&-1\end{pmatrix}$ y
-        $D=\begin{pmatrix}3&0\\0&1\end{pmatrix}$. Por tanto,
-        \begin{align*}
-            A^m&=\begin{pmatrix}1&1\\1&-1\end{pmatrix}
-            \begin{pmatrix}3^m&0\\0&1\end{pmatrix}
-            \frac12\begin{pmatrix}1&1\\1&-1\end{pmatrix}
-            =\frac12\begin{pmatrix}3^m&1\\3^m&-1\end{pmatrix}
-            \begin{pmatrix}1&1\\1&-1\end{pmatrix}\\
-            &=\frac12\begin{pmatrix}3^m+1&3^m-1\\3^m-1&3^m+1\end{pmatrix}.
-        \end{align*}
-    \end{example}
-
-    \medskip
-
-    Para $m=1$ recuperamos $A$. Calcular $A^m$ multiplicando $A$ por sí
-    misma $m$ veces no habría dado una fórmula cerrada.
 \end{frame}
