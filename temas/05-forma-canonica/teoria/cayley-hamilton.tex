@@ -1,0 +1,176 @@
+% Teorema de Cayley-Hamilton y polinomio mínimo (matrices con forma de Jordan)
+
+\begin{frame}
+    \frametitle{Polinomios evaluados en una matriz}
+
+    Si $q(x)=a_0+a_1x+\cdots+a_dx^d\in k[x]$ y $A\in M_n(k)$, escribimos
+    \[
+        q(A)=a_0I_n+a_1A+\cdots+a_dA^d\in M_n(k).
+    \]
+    Usaremos tres propiedades inmediatas:
+    \begin{itemize}
+        \item $(qr)(A)=q(A)\,r(A)$, porque $A^iA^j=A^{i+j}$. En particular,
+        $q(A)$ y $r(A)$ conmutan.
+        \item $q(P^{-1}AP)=P^{-1}q(A)P$, porque
+        $(P^{-1}AP)^i=P^{-1}A^iP$.
+        \item Si $A=A_1\oplus\cdots\oplus A_r$ es diagonal por cajas,
+        $q(A)=q(A_1)\oplus\cdots\oplus q(A_r)$, porque las potencias de $A$
+        se calculan caja a caja.
+    \end{itemize}
+\end{frame}
+
+
+\begin{frame}
+    \frametitle{El teorema de Cayley--Hamilton}
+
+    \begin{theorem}[Cayley--Hamilton]
+        Si $A\in M_n(k)$ y $p_A(x)$ se descompone en factores lineales,
+        entonces $p_A(A)=0$.
+    \end{theorem}
+
+    \begin{proof}
+        Sea $J=P^{-1}AP$ la forma de Jordan de $A$. Como
+        $p_A(J)=P^{-1}p_A(A)P$, basta ver que $p_A(J)=0$, y para ello que
+        $p_A(J_m(\lambda))=0$ para cada caja $J_m(\lambda)$ de $J$.
+
+        \medskip
+
+        Escribamos $p_A(x)=(x-\lambda)^{m_\lambda}\,c(x)$. Las cajas de $J$
+        con autovalor $\lambda$ tienen órdenes que suman $m_\lambda$, así que
+        $m\leq m_\lambda$ y
+        \[
+            p_A(J_m(\lambda))
+            =\big(J_m(\lambda)-\lambda I_m\big)^{m_\lambda}c(J_m(\lambda))
+            =J_m^{m_\lambda}\,c(J_m(\lambda))=0,
+        \]
+        pues $J_m^{m_\lambda}=0$.
+    \end{proof}
+
+    \medskip
+
+    Si $A\in M_n(\R)$, $p_A(x)$ se descompone en factores lineales en $\C$,
+    así que $p_A(A)=0$ vista como matriz compleja, y por tanto también como
+    matriz real. El teorema vale, pues, para \alert{toda} matriz real o compleja.
+\end{frame}
+
+
+\begin{frame}
+    \frametitle{Ejemplos}
+
+    \begin{example}
+        \begin{enumerate}
+            \item Para $A=\begin{pmatrix}3&1\\-1&1\end{pmatrix}$,
+            $p_A(x)=(x-2)^2$ y, en efecto,
+            $(A-2I_2)^2=\begin{pmatrix}1&1\\-1&-1\end{pmatrix}^2=0$.
+            \item Para la matriz $A$ de orden $4$ del último ejemplo,
+            $p_A(x)=(x-2)^4$ y $(A-2I_4)^4=0$. De hecho, ya
+            $(A-2I_4)^3=0$: el teorema da un polinomio que anula a $A$, pero
+            no necesariamente el de menor grado.
+        \end{enumerate}
+    \end{example}
+
+    Como aplicación, si $A$ es invertible, la inversa es un polinomio en
+    $A$. Por ejemplo, en el primer caso $A^2-4A+4I_2=0$, es decir,
+    $A(4I_2-A)=4I_2$, luego
+    \[
+        A^{-1}=\frac14(4I_2-A)=\frac14\begin{pmatrix}1&-1\\1&3\end{pmatrix}.
+    \]
+\end{frame}
+
+
+\begin{frame}
+    \frametitle{El polinomio mínimo}
+
+    Sea $A\in M_n(k)$ con $p_A(x)$ descompuesto en factores lineales. Por el
+    teorema de Cayley--Hamilton, hay polinomios no nulos que anulan a $A$.
+
+    \begin{definition}
+        El \alert{polinomio mínimo} de $A$ es el polinomio mónico $m_A(x)$
+        de menor grado tal que $m_A(A)=0$.
+    \end{definition}
+
+    Es único: si $q$ y $q'$ son mónicos del mismo grado mínimo y anulan a
+    $A$, entonces $q-q'$ anula a $A$ y tiene grado menor; si no fuera nulo,
+    dividiéndolo por su coeficiente líder obtendríamos un polinomio mónico de
+    grado menor que anula a $A$. Luego $q=q'$.
+
+    \medskip
+
+    Dos matrices semejantes tienen el mismo polinomio mínimo, ya que
+    $q(P^{-1}AP)=P^{-1}q(A)P$ es nula si y solo si lo es $q(A)$.
+\end{frame}
+
+
+\begin{frame}[allowframebreaks, t]
+    \frametitle{Polinomio mínimo y forma de Jordan}
+
+    \begin{theorem}
+        Sean $\lambda_1,\ldots,\lambda_r$ los autovalores distintos de $A$ y,
+        para cada $j$, sea $s_j$ el orden de la mayor caja de Jordan de $A$ con
+        autovalor $\lambda_j$. Entonces
+        \[
+            m_A(x)=(x-\lambda_1)^{s_1}\cdots(x-\lambda_r)^{s_r}.
+        \]
+    \end{theorem}
+
+    \begin{proof}
+        Sea $J=P^{-1}AP$ la forma de Jordan de $A$ y
+        $q(x)=(x-\lambda_1)^{s_1}\cdots(x-\lambda_r)^{s_r}$. Como $A$ y $J$
+        tienen los mismos polinomios anuladores, trabajamos con $J$, caja a
+        caja.
+
+        \medskip
+
+        \alert{$q$ anula a $J$.} En una caja $J_m(\lambda_j)$, el factor
+        $(J_m(\lambda_j)-\lambda_jI_m)^{s_j}=J_m^{s_j}$ es nulo porque
+        $m\leq s_j$. Como los factores conmutan, $q(J_m(\lambda_j))=0$.
+
+        \framebreak
+
+        \alert{Ningún polinomio de grado menor anula a $J$.} Sea $c(x)$ un polinomio no nulo
+        con $c(J)=0$, sea $e_j$ la multiplicidad de $\lambda_j$
+        como raíz de $c$, y escribamos $c(x)=(x-\lambda_j)^{e_j}h(x)$ con
+        $h(\lambda_j)\neq0$. En una caja $J_{s_j}(\lambda_j)$,
+        \[
+            0=c\big(J_{s_j}(\lambda_j)\big)
+            =J_{s_j}^{e_j}\,h\big(J_{s_j}(\lambda_j)\big).
+        \]
+        La matriz $h(J_{s_j}(\lambda_j))$ es triangular con diagonal
+        $h(\lambda_j)\neq0$, porque las potencias de una matriz triangular
+        son triangulares con diagonal las potencias de la diagonal; luego es
+        invertible. Así, $J_{s_j}^{e_j}=0$, es decir, $e_j\geq s_j$. Por
+        tanto, $\deg c\geq e_1+\cdots+e_r\geq s_1+\cdots+s_r=\deg q$.
+
+        \medskip
+
+        Así, $q$ es mónico, anula a $A$ y tiene el menor grado posible, es
+        decir, $q=m_A$.
+    \end{proof}
+\end{frame}
+
+
+\begin{frame}
+    \frametitle{Consecuencias y ejemplos}
+
+    \begin{itemize}
+        \item Como $s_j\leq m_{\lambda_j}$, \alert{$m_A(x)$ divide a
+        $p_A(x)$}, y ambos tienen las mismas raíces.
+        \item $A$ es diagonalizable si y solo si todas sus cajas tienen orden
+        $1$, es decir, si y solo si $m_A(x)$ no tiene raíces múltiples.
+        \item En la práctica, $s_j$ es el primer $i$ con
+        $\rg\big((A-\lambda_jI_n)^i\big)=n-m_{\lambda_j}$.
+    \end{itemize}
+
+    \begin{example}
+        \begin{enumerate}
+            \item $m_{I_n}(x)=x-1$, mientras que $p_{I_n}(x)=(1-x)^n$.
+            \item Para $A=\begin{pmatrix}3&1\\-1&1\end{pmatrix}$, con forma de
+            Jordan $J_2(2)$, $m_A(x)=(x-2)^2=p_A(x)$.
+            \item Para la matriz de orden $3$ con forma de Jordan
+            $J_2(1)\oplus J_1(2)$, $m_A(x)=(x-1)^2(x-2)=-p_A(x)$.
+            \item Para la matriz de orden $4$ con forma de Jordan
+            $J_3(2)\oplus J_1(2)$, $m_A(x)=(x-2)^3$, mientras que
+            $p_A(x)=(x-2)^4$.
+        \end{enumerate}
+    \end{example}
+\end{frame}

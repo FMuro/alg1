@@ -1,0 +1,1205 @@
+% Forma canónica de Jordan
+
+% --------------------------------------------------------------------------
+% Cajas de Jordan
+% --------------------------------------------------------------------------
+
+\begin{frame}
+    \frametitle{Cajas de Jordan}
+
+    \begin{definition}
+        Dado $n\geq1$, la \alert{caja de Jordan} de orden $n$ es
+        \[
+            J_n=
+            \begin{pmatrix}
+                0&1&&&\\
+                &0&1&&\\
+                &&\ddots&\ddots&\\
+                &&&0&1\\
+                &&&&0
+            \end{pmatrix}\in M_n(k),
+        \]
+        con $1$ justo encima de la diagonal principal y $0$ en el resto de
+        entradas.
+    \end{definition}
+
+    Por ejemplo,
+    \[
+        J_1=(0),\qquad
+        J_2=\begin{pmatrix}0&1\\0&0\end{pmatrix},\qquad
+        J_3=\begin{pmatrix}0&1&0\\0&0&1\\0&0&0\end{pmatrix}.
+    \]
+\end{frame}
+
+
+\begin{frame}
+    \frametitle{Las cajas de Jordan no son diagonalizables}
+
+    \begin{proposition}
+        La caja $J_n$ tiene un único autovalor, $0$, con
+        \[
+            m_0=n,\qquad \mu_0=1.
+        \]
+        En particular, si $n\geq2$, $J_n$ no es diagonalizable.
+    \end{proposition}
+
+    \begin{proof}
+        Como $J_n$ es triangular, $p_{J_n}(x)=(-x)^n$, luego $0$ es el
+        único autovalor y $m_0=n$. Además, $J_n$ está escalonada y tiene
+        $n-1$ filas no nulas, así que $\mu_0=n-\rg J_n=n-(n-1)=1$. Si
+        $n\geq2$, entonces $\mu_0<m_0$ y $J_n$ no es diagonalizable por el
+        criterio de diagonalización.
+    \end{proof}
+
+    \medskip
+
+    Es el caso extremo: multiplicidad algebraica máxima y geométrica
+    mínima. Veremos que las cajas de Jordan son las piezas con las que se
+    construye cualquier endomorfismo con $p_f(x)$ descompuesto en factores
+    lineales.
+\end{frame}
+
+
+\begin{frame}
+    \frametitle{Potencias de una caja de Jordan}
+
+    Sea $e_1,\ldots,e_n$ la base canónica de $k^n$. La columna $j$ de
+    $J_n$ es $e_{j-1}$ si $j\geq2$, y $0$ si $j=1$. Es decir, $J_n$
+    recorre la base canónica hacia atrás:
+    \[
+        e_n\xmapsto{\;J_n\;}e_{n-1}\xmapsto{\;J_n\;}\cdots
+        \xmapsto{\;J_n\;}e_2\xmapsto{\;J_n\;}e_1\xmapsto{\;J_n\;}0.
+    \]
+    Por tanto, para $i\geq0$,
+    \[
+        J_n^ie_j=
+        \begin{cases}
+            e_{j-i}&\text{si }j>i,\\
+            0&\text{si }j\leq i,
+        \end{cases}
+        \qquad\text{y}\qquad
+        \rg\big(J_n^i\big)=
+        \begin{cases}
+            n-i&\text{si }i\leq n,\\
+            0&\text{si }i\geq n,
+        \end{cases}
+    \]
+    ya que las columnas no nulas de $J_n^i$ son $e_1,\ldots,e_{n-i}$. Por
+    ejemplo,
+    \[
+        J_3=\begin{pmatrix}0&1&0\\0&0&1\\0&0&0\end{pmatrix},\qquad
+        J_3^2=\begin{pmatrix}0&0&1\\0&0&0\\0&0&0\end{pmatrix},\qquad
+        J_3^3=0.
+    \]
+\end{frame}
+
+
+% --------------------------------------------------------------------------
+% Endomorfismos nilpotentes
+% --------------------------------------------------------------------------
+
+\begin{frame}
+    \frametitle{Endomorfismos y matrices nilpotentes}
+
+    Dado $g\in\End(V)$, escribimos $g^0=\id_V$ y $g^i=g\circ\cdots\circ g$
+    ($i$ veces). Si $B$ es una base de $V$, $M_B(g^i)=M_B(g)^i$.
+
+    \begin{definition}
+        Un endomorfismo $f\colon V\to V$ es \alert{nilpotente} si $f^s=0$
+        para algún $s\geq1$, y el menor tal $s$ es su \alert{índice de
+        nilpotencia}. Análogamente, $N\in M_n(k)$ es \alert{nilpotente} si
+        $N^s=0$ para algún $s\geq1$, y el menor tal $s$ es su \alert{índice
+        de nilpotencia}.
+    \end{definition}
+
+    Como $M_B(f^s)=M_B(f)^s$ y $M_B(f^s)=0$ si y solo si $f^s=0$, $f$ es
+    nilpotente si y solo si lo es su matriz en cualquier base, y ambos
+    tienen el mismo índice de nilpotencia. En particular, dos matrices
+    semejantes, que representan al mismo endomorfismo, son nilpotentes o
+    no a la vez, y en caso afirmativo tienen el mismo índice.
+\end{frame}
+
+
+\begin{frame}
+    \frametitle{Ejemplos de endomorfismos nilpotentes}
+
+    \begin{example}
+        \begin{enumerate}
+            \item $J_n$ es nilpotente de índice $n$.
+            \item La derivación $D\colon\R_n[x]\to\R_n[x]$ es nilpotente de
+            índice $n+1$: $D^{n+1}=0$, pero $D^n(x^n)=n!\neq0$.
+            \item $f\colon M_2(\R)\to M_2(\R)$, $f(X)=J_2\,X$, es nilpotente
+            de índice $2$, pues $f^2(X)=J_2^2X=0$ y $f\neq0$.
+        \end{enumerate}
+    \end{example}
+\end{frame}
+
+
+\begin{frame}
+    \frametitle{Autovalores de un endomorfismo nilpotente}
+
+    \begin{proposition}
+        Si $V\neq\{0\}$ y $f\colon V\to V$ es nilpotente, su único autovalor
+        es $0$. Por tanto, $f$ es diagonalizable si y solo si $f=0$.
+    \end{proposition}
+
+    \begin{proof}
+        Sea $s$ el índice de nilpotencia. Si $f(u)=\alpha u$ con $u\neq0$,
+        entonces $0=f^s(u)=\alpha^su$, luego $\alpha^s=0$ y $\alpha=0$.
+        Además, $0$ es autovalor: si $f$ fuera inyectiva, también lo sería
+        $f^s=0$, lo que es imposible porque $V\neq\{0\}$.
+
+        \medskip
+
+        Si $f$ es diagonalizable, su matriz en una base de autovectores es
+        diagonal con su único autovalor, $0$, en la diagonal, es decir, es
+        la matriz nula. Por tanto $f=0$.
+    \end{proof}
+
+    \medskip
+
+    Así, los endomorfismos nilpotentes no nulos son el ejemplo típico de
+    endomorfismos no diagonalizables, aunque, como veremos, su polinomio
+    característico siempre se descompone en factores lineales.
+\end{frame}
+
+
+\begin{frame}
+    \frametitle{Matrices de Jordan nilpotentes}
+
+    \begin{definition}
+        Una \alert{matriz de Jordan nilpotente} es una matriz diagonal por
+        cajas cuyas cajas diagonales son cajas de Jordan,
+        \[
+            J=\begin{pmatrix}
+                J_{n_1}&&\\
+                &\ddots&\\
+                &&J_{n_s}
+            \end{pmatrix}.
+        \]
+        Abreviadamente, $J=J_{n_1}\oplus\cdots\oplus J_{n_s}$.
+    \end{definition}
+
+    Las potencias de $J$ se calculan caja a caja,
+    $J^i=J_{n_1}^i\oplus\cdots\oplus J_{n_s}^i$, así que $J$ es
+    nilpotente, con índice el mayor de los $n_j$. Por ejemplo,
+    $J_3\oplus J_1$ es nilpotente de índice~$3$.
+\end{frame}
+
+
+\begin{frame}
+    \frametitle{Forma de Jordan de un endomorfismo nilpotente}
+
+    \begin{theorem}
+        Sea $f\colon V\to V$ un endomorfismo nilpotente, $\dim V=n$.
+        Entonces:
+        \begin{enumerate}[(1)]
+            \item existe una base $B$ de $V$ tal que $M_B(f)$ es una matriz de
+            Jordan nilpotente;
+            \item esta matriz es única salvo el orden de las cajas. Más
+            concretamente, si $N$ es la matriz de $f$ en cualquier base e
+            $i\geq1$, el número de cajas $J_m$ con $m\geq i$ es
+            \[
+                \rg\big(N^{i-1}\big)-\rg\big(N^{i}\big).
+            \]
+        \end{enumerate}
+    \end{theorem}
+
+    La matriz $M_B(f)$ es la \alert{forma canónica de Jordan} de $f$, y $B$
+    es una \alert{base de Jordan}.
+
+    \medskip
+
+    En términos de matrices: toda matriz nilpotente $N\in M_n(k)$ es
+    semejante a una matriz de Jordan nilpotente $J=P^{-1}NP$, única salvo
+    el orden de las cajas. No hace falta ninguna hipótesis sobre el cuerpo
+    $k$.
+\end{frame}
+
+
+\begin{frame}
+    \frametitle{Núcleos de las potencias de un nilpotente}
+
+    \begin{lemma}
+        Sea $f\colon V\to V$ nilpotente de índice $s$ y sea $K_i=\ker f^i$.
+        Entonces
+        \[
+            \{0\}=K_0\subsetneq K_1\subsetneq\cdots\subsetneq K_s=V.
+        \]
+        En particular, $s\leq\dim V$.
+    \end{lemma}
+
+    \begin{proof}
+        Si $f^i(u)=0$, entonces $f^{i+1}(u)=0$, luego $K_i\subseteq K_{i+1}$.
+        Si $K_i=K_{i+1}$, también $K_{i+1}=K_{i+2}$: si $f^{i+2}(u)=0$,
+        entonces $f(u)\in K_{i+1}=K_i$, luego $f^{i+1}(u)=0$. Así, tras una
+        igualdad todas las inclusiones siguientes son igualdades.
+
+        \medskip
+
+        Si fuera $K_i=K_{i+1}$ con $i<s$, tendríamos $K_i=K_s=V$, es decir,
+        $f^i=0$, en contra de que $s$ es el menor exponente con $f^s=0$. Por
+        último, la dimensión crece al menos $1$ en cada inclusión estricta,
+        luego $s\leq\dim V$.
+    \end{proof}
+\end{frame}
+
+
+\begin{frame}
+    \frametitle{Cadenas de Jordan}
+
+    \begin{definition}
+        Sea $f\colon V\to V$ un endomorfismo. Una \alert{cadena de Jordan}
+        de longitud $m$ es un conjunto de vectores de la forma
+        \[
+            f^{m-1}(u),\ \ldots,\ f(u),\ u,
+            \qquad\text{con }f^m(u)=0.
+        \]
+    \end{definition}
+
+    $f$ lleva cada vector de la cadena en el anterior, y el primero en $0$:
+    \[
+        u\xmapsto{\;f\;}f(u)\xmapsto{\;f\;}\cdots
+        \xmapsto{\;f\;}f^{m-1}(u)\xmapsto{\;f\;}0.
+    \]
+    Por tanto, si los vectores de la cadena son linealmente independientes,
+    la matriz de $f$ restringido al subespacio que generan, en la base dada
+    por la cadena y en este orden, es $J_m$, igual que $J_m$ actúa
+    sobre la base canónica de $k^m$.
+
+    \medskip
+
+    En consecuencia, \alert{una base de Jordan de un endomorfismo nilpotente
+    es una base de $V$ formada por cadenas de Jordan}.
+\end{frame}
+
+
+\begin{frame}
+    \frametitle{Bases a través de un cociente}
+
+    \begin{lemma}
+        Sean $K\subseteq K'$ subespacios de $V$, $w_1,\ldots,w_p$ una base de
+        $K$ y $u_1,\ldots,u_t\in K'$. Entonces $u_1+K,\ldots,u_t+K$ es una
+        base de $K'/K$ si y solo si $w_1,\ldots,w_p,u_1,\ldots,u_t$ es una
+        base de $K'$.
+    \end{lemma}
+
+    \begin{proof}
+        ($\Leftarrow$) Es el teorema sobre la base del cociente del Tema~3.
+
+        \medskip
+
+        ($\Rightarrow$) Hay $p+t=\dim K+\dim K'/K=\dim K'$ vectores, así que
+        basta ver que son independientes. Si
+        $\sum\beta_lw_l+\sum\alpha_ju_j=0$, tomando clases módulo $K$ y
+        usando que $w_l+K=0$, queda $\sum\alpha_j(u_j+K)=0$ en $K'/K$, luego
+        los $\alpha_j$ son nulos. Entonces $\sum\beta_lw_l=0$, y los
+        $\beta_l$ también son nulos.
+    \end{proof}
+
+    \medskip
+
+    En la práctica, para obtener vectores cuyas clases formen una base de
+    $K'/K$ basta ampliar una base de $K$ a una base de $K'$ y quedarse con
+    los vectores añadidos.
+\end{frame}
+
+
+\begin{frame}[allowframebreaks, t]
+    \frametitle{El lema clave}
+
+    Sea $f\colon V\to V$ nilpotente y sea $K_i=\ker f^i$. Si $u\in K_i$,
+    entonces $f^{i-1}(f(u))=f^i(u)=0$, es decir, $f(K_i)\subseteq K_{i-1}$.
+
+    \begin{lemma}
+        Para $i\geq2$, la aplicación
+        \[
+            \bar f_i\colon K_i/K_{i-1}\longrightarrow K_{i-1}/K_{i-2},
+            \qquad
+            \bar f_i(u+K_{i-1})=f(u)+K_{i-2},
+        \]
+        está bien definida y es un homomorfismo inyectivo.
+    \end{lemma}
+
+    \framebreak
+
+    \begin{proof}
+        La aplicación $K_i\to K_{i-1}/K_{i-2}$, $u\mapsto f(u)+K_{i-2}$, es
+        la composición de $f|_{K_i}\colon K_i\to K_{i-1}$ con la proyección
+        canónica, luego es un homomorfismo. Se anula en $K_{i-1}$, porque
+        $f(K_{i-1})\subseteq K_{i-2}$, así que pasa al cociente $K_i/K_{i-1}$
+        (Tema~4): $\bar f_i$ está bien definida y es un homomorfismo.
+
+        \medskip
+
+        Para la inyectividad, si $\bar f_i(u+K_{i-1})=0+K_{i-2}$, entonces
+        $f(u)\in K_{i-2}$, luego $f^{i-1}(u)=f^{i-2}(f(u))=0$, es decir,
+        $u\in K_{i-1}$ y $u+K_{i-1}=0$.
+    \end{proof}
+
+    \medskip
+
+    En particular, si $t_i=\dim K_i/K_{i-1}=\dim K_i-\dim K_{i-1}$, la
+    inyectividad de $\bar f_i$ da $t_i\leq t_{i-1}$, y $\bar f_i$ preserva la independencia lineal.
+\end{frame}
+
+
+\begin{frame}[allowframebreaks, t]
+    \frametitle{Existencia de bases de Jordan}
+
+    \begin{theorem}
+        Sea $f\colon V\to V$ nilpotente de índice $s$, y sea
+        $t_i=\dim K_i/K_{i-1}$ para $i=1,\ldots,s$. Existe una base de $V$
+        formada por cadenas de Jordan disjuntas, con exactamente $t_i$
+        cadenas de longitud $\geq i$. Por tanto, la matriz de $f$ en esa
+        base es una matriz de Jordan nilpotente con $t_i-t_{i+1}$ cajas
+        $J_i$, donde $t_{s+1}=0$.
+    \end{theorem}
+
+    \begin{proof}
+        \alert{Construcción.} Elegimos, de arriba abajo, conjuntos
+        $L_s,L_{s-1},\ldots,L_1$, donde $L_i$ consta de $t_i$ vectores de
+        $K_i$ cuyas clases forman una base de $K_i/K_{i-1}$:
+        \begin{itemize}
+            \item $L_s$: representantes de cualquier base de $K_s/K_{s-1}$,
+            con $K_s=V$.
+            \item Elegida $L_{i+1}$, las clases $f(u)+K_{i-1}$ con
+            $u\in L_{i+1}$ son las imágenes por $\bar f_{i+1}$ de una base
+            de $K_{i+1}/K_i$, luego son $t_{i+1}$ clases independientes en
+            $K_i/K_{i-1}$. Las completamos hasta una base de $K_i/K_{i-1}$
+            con las clases de $t_i-t_{i+1}$ vectores \alert{nuevos} de
+            $K_i$, y obtenemos $L_i$.
+        \end{itemize}
+
+        \framebreak
+
+        \alert{Es una base.} Como $K_0=\{0\}$, $L_1$ es una base de
+        $K_1/K_0$, es decir, de $K_1$. Si $L_1\cup\cdots\cup L_{i-1}$ es una
+        base de $K_{i-1}$, el lema de las bases a través de un cociente dice
+        que $L_1\cup\cdots\cup L_i$ es una base de $K_i$. Para $i=s$,
+        obtenemos una base de $K_s=V$.
+
+        \medskip
+
+        \alert{Son cadenas.} Cada vector nuevo $u\in L_i$ da lugar a
+        \[
+            f^{i-1}(u)\in L_1,\ \ldots,\ f(u)\in L_{i-1},\ u\in L_i,
+        \]
+        con $f^i(u)=0$ porque $u\in K_i$: una cadena de longitud $i$. Cada
+        vector de la base está en exactamente una de estas cadenas, pues es
+        nuevo o es la imagen de un único vector del nivel superior. Las
+        cadenas de longitud $\geq i$ son las que tienen un vector en $L_i$,
+        y cada una tiene exactamente uno, luego hay $t_i$. Las de longitud
+        exactamente $i$ son $t_i-t_{i+1}$.
+    \end{proof}
+\end{frame}
+
+
+\begin{frame}
+    \frametitle{Unicidad de la forma de Jordan de un nilpotente}
+
+    \begin{proof}[Demostración de la unicidad]
+        Sea $J=J_{n_1}\oplus\cdots\oplus J_{n_s}$ la matriz de $f$ en
+        una base de Jordan cualquiera. Como $J^i$ es diagonal por cajas, su
+        rango es la suma de los rangos de las cajas $J_{n_j}^i$, que son
+        $n_j-i$ si $i\leq n_j$ y $0$ si $i\geq n_j$. Al pasar de $i-1$ a
+        $i$, el rango baja exactamente $1$ por cada caja con $n_j\geq i$, y
+        no cambia en las demás:
+        \[
+            \rg\big(J^{i-1}\big)-\rg\big(J^i\big)
+            =\#\{j:\ n_j\geq i\}.
+        \]
+        Si $N$ es la matriz de $f$ en otra base, $J=P^{-1}NP$, luego
+        $J^i=P^{-1}N^iP$ tiene el mismo rango que $N^i$. Así, el número de
+        cajas de cada orden solo depende de $f$.
+    \end{proof}
+
+    \medskip
+
+    Por el teorema de la dimensión, $\dim K_i=n-\rg(N^i)$, así que el
+    número de cajas de orden $\geq i$ es también
+    $t_i=\dim K_i-\dim K_{i-1}$, como en la construcción.
+\end{frame}
+
+
+\begin{frame}
+    \frametitle{Consecuencias}
+
+    \begin{corollary}
+        Sea $f\colon V\to V$ nilpotente de índice $s$, $\dim V=n$, y sea $N$
+        su matriz en una base. Entonces:
+        \begin{itemize}
+            \item $p_f(x)=(-x)^n$; en particular, $m_0=n$;
+            \item el número de cajas de su forma de Jordan es
+            $n-\rg N=\mu_0$;
+            \item el orden de la mayor caja es $s$.
+        \end{itemize}
+    \end{corollary}
+
+    \begin{proof}
+        La forma de Jordan es triangular con ceros en la diagonal, lo que da
+        $p_f(x)$. El número de cajas de orden $\geq1$ es
+        $\rg(N^0)-\rg(N)=n-\rg N$. Por último, hay alguna caja de orden
+        $\geq i$ si y solo si $t_i>0$, es decir, $K_{i-1}\neq K_i$, lo que
+        ocurre si y solo si $i\leq s$.
+    \end{proof}
+\end{frame}
+
+
+\begin{frame}
+    \frametitle{Clasificación de matrices nilpotentes}
+
+    \begin{corollary}
+        Dos matrices nilpotentes $N,N'\in M_n(k)$ son semejantes si y solo
+        si $\rg(N^i)=\rg(N'^i)$ para todo $i\geq1$.
+    \end{corollary}
+
+    \begin{proof}
+        Si $N'=P^{-1}NP$, entonces $N'^i=P^{-1}N^iP$ tiene el mismo rango
+        que $N^i$. Recíprocamente, si los rangos coinciden, $N$ y $N'$
+        tienen el mismo número de cajas de cada orden, es decir, la misma
+        forma de Jordan $J$, salvo el orden de las cajas. Ambas son
+        semejantes a $J$, y por tanto entre sí.
+    \end{proof}
+
+    \begin{example}
+        $J_3\oplus J_1$ y $J_2\oplus J_2$ tienen polinomio
+        característico $x^4$ y $\mu_0=2$, pero no son semejantes: los rangos
+        de sus cuadrados son $1$ y $0$.
+    \end{example}
+\end{frame}
+
+
+\begin{frame}
+    \frametitle{Método: caso nilpotente}
+
+    Dada una matriz nilpotente $N\in M_n(k)$:
+    \begin{enumerate}
+        \item Calcular $r_i=\rg(N^i)$ para $i=1,2,\ldots$ hasta llegar a
+        $r_s=0$. Con $r_0=n$, hay $t_i=r_{i-1}-r_i$ cajas $J_m$ con
+        $m\geq i$. Esto determina la forma de Jordan $J$.
+        \item Con $K_i\colon N^ix=0$:
+        \begin{itemize}
+            \item elegir $t_s$ vectores de $K_s=k^n$ cuyas clases formen una
+            base de $K_s/K_{s-1}$, es decir, que completen una base de
+            $K_{s-1}$ hasta una base de $K_s$;
+            \item bajando de nivel, aplicar $N$ a los vectores del nivel
+            $i+1$ y añadir vectores \alert{nuevos} de $K_i$ hasta tener $t_i$
+            vectores cuyas clases formen una base de $K_i/K_{i-1}$;
+            \item cada vector nuevo $u$ de nivel $i$ da la cadena
+            $N^{i-1}u,\ldots,Nu,u$.
+        \end{itemize}
+        \item Las columnas de $P$ son las cadenas, una tras otra y cada una
+        en ese orden. Entonces $J=P^{-1}NP$, con una caja por cadena.
+    \end{enumerate}
+\end{frame}
+
+
+\begin{frame}[allowframebreaks, t]
+    \frametitle{Ejemplo: una matriz nilpotente de orden $4$}
+
+    \begin{example}
+        Calculemos la forma de Jordan y una base de Jordan de
+        \[
+            N=\begin{pmatrix}1&1&1&1\\-1&-1&0&0\\0&0&-1&-1\\0&0&1&1\end{pmatrix}
+            \in M_4(\R).
+        \]
+    \end{example}
+
+    \alert{Rangos.} Escalonando,
+    \[
+        N\xrightarrow{\;F_2+F_1\;}
+        \begin{pmatrix}1&1&1&1\\0&0&1&1\\0&0&-1&-1\\0&0&1&1\end{pmatrix}
+        \xrightarrow[\;F_4-F_2\;]{\;F_3+F_2\;}
+        \begin{pmatrix}1&1&1&1\\0&0&1&1\\0&0&0&0\\0&0&0&0\end{pmatrix},
+    \]
+    luego $r_1=2$. Además,
+    \[
+        N^2=\begin{pmatrix}0&0&1&1\\0&0&-1&-1\\0&0&0&0\\0&0&0&0\end{pmatrix},
+        \qquad N^3=0,
+    \]
+    así que $N$ es nilpotente de índice $3$, con $r_2=1$ y $r_3=0$.
+
+    \framebreak
+
+    \alert{Forma de Jordan.} Con $r_0=4$, hay $t_1=r_0-r_1=2$ cajas,
+    $t_2=r_1-r_2=1$ de orden $\geq2$ y $t_3=r_2-r_3=1$ de orden $\geq3$:
+    \[
+        J=J_3\oplus J_1=
+        \begin{pmatrix}0&1&0&0\\0&0&1&0\\0&0&0&0\\0&0&0&0\end{pmatrix}.
+    \]
+    Observemos que $m_0=4$ y $\mu_0=2$ no bastaban: hacía falta $r_2$ para
+    descartar $J_2\oplus J_2$.
+
+    \framebreak
+
+    \alert{Base de Jordan.} Tenemos
+    \[
+        K_1\colon\left\{\begin{aligned}u_1+u_2&=0\\u_3+u_4&=0\end{aligned}\right.,
+        \qquad K_2\colon u_3+u_4=0,
+        \qquad K_3=\R^4.
+    \]
+    \begin{itemize}
+        \item Nivel $3$: $t_3=1$ vector de $\R^4$ fuera de $K_2$, por ejemplo
+        $u=(0,0,1,0)$.
+        \item Nivel $2$: $Nu=(1,0,-1,1)$; como $t_2=1$, no hay vectores nuevos.
+        \item Nivel $1$: $N^2u=(1,-1,0,0)$; como $t_1=2$, lo completamos con un
+        vector de $K_1$ independiente de él, por ejemplo $w=(0,0,1,-1)$.
+    \end{itemize}
+    Con las cadenas $N^2u,Nu,u$ y $w$,
+    \[
+        P=\begin{pmatrix}1&1&0&0\\-1&0&0&0\\0&-1&1&1\\0&1&0&-1\end{pmatrix},
+        \qquad
+        P^{-1}NP=J_3\oplus J_1.
+    \]
+\end{frame}
+
+
+\begin{frame}
+    \frametitle{Ejemplo: la derivación de polinomios}
+
+    \begin{example}
+        La derivación $D\colon\R_n[x]\to\R_n[x]$, $n\geq1$, es nilpotente de
+        índice $n+1=\dim\R_n[x]$, y $\ker D=\R_0[x]$ tiene dimensión $1$.
+    \end{example}
+
+    Como $\mu_0=1$, la forma de Jordan tiene una sola caja: $J_{n+1}$.
+    Para encontrar una base de Jordan basta un vector fuera de
+    $K_n=\ker D^n=\R_{n-1}[x]$, por ejemplo $x^n/n!$, que da la cadena
+    \[
+        \frac{x^n}{n!}\xmapsto{\;D\;}\frac{x^{n-1}}{(n-1)!}\xmapsto{\;D\;}\cdots
+        \xmapsto{\;D\;}\frac{x^2}{2}\xmapsto{\;D\;}x\xmapsto{\;D\;}1\xmapsto{\;D\;}0
+    \]
+    de longitud $n+1$. En la base
+    \[
+        B=\Big\{1,\ x,\ \frac{x^2}{2},\ \ldots,\ \frac{x^n}{n!}\Big\},
+        \qquad M_B(D)=J_{n+1}.
+    \]
+\end{frame}
+
+
+\begin{frame}
+    \frametitle{Ejemplo: un endomorfismo de un espacio de matrices}
+
+    \begin{example}
+        Sea $f\colon M_2(\R)\to M_2(\R)$,
+        $f(X)=\begin{pmatrix}0&1\\0&0\end{pmatrix}X$, es decir,
+        \[
+            f\begin{pmatrix}a&b\\c&d\end{pmatrix}=\begin{pmatrix}c&d\\0&0\end{pmatrix}.
+        \]
+    \end{example}
+
+    Ya vimos que $f$ es nilpotente de índice $2$. Además,
+    $K_1=\ker f\colon c=d=0$ tiene dimensión $2$ y $K_2=M_2(\R)$. Así,
+    $t_1=2$ y $t_2=4-2=2$: la forma de Jordan es $J_2\oplus J_2$.
+
+    \medskip
+
+    Como $E_{11},E_{12}$ es una base de $K_1$ y $E_{11},E_{12},E_{21},E_{22}$
+    es una base de $K_2$, las clases de $E_{21},E_{22}$ forman una base de
+    $K_2/K_1$. Dan las
+    cadenas
+    \[
+        E_{21}\xmapsto{\;f\;}E_{11}\xmapsto{\;f\;}0,
+        \qquad
+        E_{22}\xmapsto{\;f\;}E_{12}\xmapsto{\;f\;}0.
+    \]
+    En la base $B=\{E_{11},E_{21},E_{12},E_{22}\}$, la matriz de $f$ es
+    $M_B(f)=J_2\oplus J_2$.
+\end{frame}
+
+
+% --------------------------------------------------------------------------
+% Caso general
+% --------------------------------------------------------------------------
+
+\begin{frame}
+    \frametitle{Cajas de Jordan de autovalor $\lambda$}
+
+    \begin{definition}
+        Dados $\lambda\in k$ y $n\geq1$, la \alert{caja de Jordan} de orden
+        $n$ y autovalor $\lambda$ es
+        \[
+            J_n(\lambda)=\lambda I_n+J_n=
+            \begin{pmatrix}
+                \lambda&1&&&\\
+                &\lambda&1&&\\
+                &&\ddots&\ddots&\\
+                &&&\lambda&1\\
+                &&&&\lambda
+            \end{pmatrix}\in M_n(k).
+        \]
+    \end{definition}
+
+    En particular, $J_n(0)=J_n$. Como $J_n(\lambda)-\lambda I_n=J_n$,
+    igual que para $J_n$ se
+    obtiene que $\lambda$ es el único autovalor de $J_n(\lambda)$, con
+    $m_\lambda=n$ y $\mu_\lambda=1$. Por tanto, $J_n(\lambda)$ no es
+    diagonalizable si $n\geq2$.
+\end{frame}
+
+
+\begin{frame}[allowframebreaks, t]
+    \frametitle{Matrices de Jordan}
+
+    \begin{definition}
+        Una \alert{matriz de Jordan} es una matriz diagonal por cajas cuyas
+        cajas diagonales son cajas de Jordan,
+        \[
+            J=J_{n_1}(\lambda_1)\oplus\cdots\oplus J_{n_s}(\lambda_s)
+            =\begin{pmatrix}
+                J_{n_1}(\lambda_1)&&\\
+                &\ddots&\\
+                &&J_{n_s}(\lambda_s)
+            \end{pmatrix},
+        \]
+        donde los $\lambda_i$ no tienen por qué ser distintos.
+    \end{definition}
+
+    \framebreak
+
+    \begin{itemize}
+        \item Las matrices diagonales son matrices de Jordan: todas sus cajas
+        tienen orden $1$.
+        \item Una matriz de Jordan es triangular, luego
+        $p_J(x)=(\lambda_1-x)^{n_1}\cdots(\lambda_s-x)^{n_s}$ se descompone en
+        factores lineales.
+        \item Por ejemplo, la primera matriz es de Jordan, con cajas
+        $J_2(3)$, $J_1(3)$ y $J_1(-1)$, y la segunda no lo es:
+        \[
+            \begin{pmatrix}3&1&0&0\\0&3&0&0\\0&0&3&0\\0&0&0&-1\end{pmatrix},
+            \qquad
+            \begin{pmatrix}3&1\\0&-1\end{pmatrix}.
+        \]
+    \end{itemize}
+\end{frame}
+
+
+\begin{frame}
+    \frametitle{El teorema de Jordan}
+
+    \begin{theorem}[Forma canónica de Jordan]
+        Sea $f\colon V\to V$ un endomorfismo, $\dim V=n$, cuyo polinomio
+        característico se descompone en factores lineales. Entonces:
+        \begin{enumerate}[(1)]
+            \item existe una base $B$ de $V$ tal que $M_B(f)$ es una matriz de
+            Jordan;
+            \item esta matriz es única salvo el orden de las cajas. Más
+            concretamente, si $A$ es la matriz de $f$ en cualquier base, $\lambda\in k$ e
+            $i\geq1$, el número de cajas $J_m(\lambda)$ con $m\geq i$ es
+            \[
+                \rg\big((A-\lambda I_n)^{i-1}\big)-\rg\big((A-\lambda I_n)^{i}\big).
+            \]
+        \end{enumerate}
+    \end{theorem}
+
+    La matriz $M_B(f)$ es la \alert{forma canónica de Jordan} de $f$, y $B$
+    es una \alert{base de Jordan}.
+
+    \medskip
+
+    En términos de matrices: toda $A\in M_n(k)$ con $p_A(x)$ descompuesto
+    en factores lineales es semejante a una matriz de Jordan $J=P^{-1}AP$,
+    única salvo el orden de las cajas. Si $k=\C$, esto se aplica a todas las
+    matrices.
+\end{frame}
+
+
+\begin{frame}
+    \frametitle{Subespacios invariantes}
+
+    La idea de la demostración es descomponer $V$ en suma directa de
+    subespacios que $f$ lleva en sí mismos, uno por cada autovalor
+    $\lambda$, en cada uno de los cuales $f-\lambda\id_V$ es nilpotente, y
+    aplicar en cada uno el caso nilpotente.
+
+    \begin{definition}
+        Sea $f\colon V\to V$ un endomorfismo. Un subespacio $W\subseteq V$
+        es \alert{invariante} por $f$ si $f(W)\subseteq W$. En tal caso, $f$
+        se restringe a un endomorfismo $f|_W\colon W\to W$.
+    \end{definition}
+
+    Por ejemplo, $\{0\}$, $V$ y los subespacios propios $V_\lambda$ son
+    invariantes.
+\end{frame}
+
+
+\begin{frame}
+    \frametitle{Núcleos e imágenes invariantes}
+
+    \begin{proposition}
+        Si $g\in\End(V)$ conmuta con $f$, es decir, $g\circ f=f\circ g$,
+        entonces $\ker g$ e $\im g$ son invariantes por $f$. En particular,
+        $\ker(f-\lambda\id_V)^i$ e $\im(f-\lambda\id_V)^i$ son invariantes
+        por $f$ para todo $\lambda\in k$ e $i\geq0$.
+    \end{proposition}
+
+    \begin{proof}
+        Si $g(u)=0$, entonces $g(f(u))=f(g(u))=0$. Además,
+        $f(g(w))=g(f(w))\in\im g$. Por último, $f-\lambda\id_V$ conmuta con
+        $f$, y por tanto también sus potencias.
+    \end{proof}
+\end{frame}
+
+
+\begin{frame}
+    \frametitle{Sumas directas de subespacios invariantes}
+
+    \begin{proposition}
+        Sea $V=W_1\oplus\cdots\oplus W_r$, con cada $W_j$ invariante por
+        $f$. Sea $B_j$ una base de $W_j$ y sea $B=B_1\cup\cdots\cup B_r$.
+        Entonces
+        \[
+            M_B(f)=\begin{pmatrix}
+                M_{B_1}(f|_{W_1})&&\\
+                &\ddots&\\
+                &&M_{B_r}(f|_{W_r})
+            \end{pmatrix}
+            \quad\text{y}\quad
+            p_f(x)=p_{f|_{W_1}}(x)\cdots p_{f|_{W_r}}(x).
+        \]
+    \end{proposition}
+
+    \begin{proof}
+        Si $u\in B_j$, $f(u)\in W_j$ es combinación lineal de los vectores
+        de $B_j$, con los coeficientes de la columna de $u$ en
+        $M_{B_j}(f|_{W_j})$. Así, $M_B(f)$ y $M_B(f)-xI_n$ son diagonales por
+        cajas, y el determinante de la segunda es el producto de los de sus
+        cajas, $M_{B_j}(f|_{W_j})-xI$.
+    \end{proof}
+\end{frame}
+
+
+\begin{frame}[allowframebreaks, t]
+    \frametitle{Núcleos e imágenes de las potencias}
+
+    \begin{lemma}
+        Sea $g\colon V\to V$ un endomorfismo, $\dim V=n$. Entonces
+        \[
+            \{0\}=\ker g^0\subseteq\ker g\subseteq\ker g^2\subseteq\cdots,
+            \qquad
+            V=\im g^0\supseteq\im g\supseteq\im g^2\supseteq\cdots,
+        \]
+        y existe $s\leq n$ tal que todas las inclusiones son estrictas
+        hasta la etapa $s$ e igualdades a partir de ella:
+        \[
+            \ker g^0\subsetneq\cdots\subsetneq\ker g^s=\ker g^{s+1}=\cdots,
+            \qquad
+            \im g^0\supsetneq\cdots\supsetneq\im g^s=\im g^{s+1}=\cdots.
+        \]
+    \end{lemma}
+
+    \framebreak
+
+    \begin{proof}
+        Para los núcleos, el argumento del caso nilpotente prueba que son
+        crecientes y que, tras una igualdad, todas las inclusiones
+        siguientes son igualdades. Antes, la dimensión crece al menos $1$
+        en cada paso y no supera $n$, luego $s\leq n$.
+
+        \medskip
+
+        Para las imágenes, $g^{i+1}(w)=g^i(g(w))$ prueba que
+        $\im g^{i+1}\subseteq\im g^i$. Por el teorema de la dimensión,
+        $\dim\im g^i=n-\dim\ker g^i$, así que las imágenes decrecen
+        estrictamente en las mismas etapas y, cuando dos de ellas tienen
+        la misma dimensión, coinciden.
+    \end{proof}
+\end{frame}
+
+
+\begin{frame}
+    \frametitle{Una descomposición asociada a un endomorfismo}
+
+    \begin{proposition}
+        Sea $g\colon V\to V$ un endomorfismo y sea $s$ como en el lema.
+        Entonces
+        \[
+            V=\ker g^s\oplus\im g^s,
+        \]
+        y $g$ restringido a $\im g^s$ es un automorfismo de $\im g^s$.
+    \end{proposition}
+
+    \begin{proof}
+        Por el teorema de la dimensión, $\dim\ker g^s+\dim\im g^s=\dim V$,
+        así que basta ver que $\ker g^s\cap\im g^s=\{0\}$. Si
+        $u=g^s(w)$ y $g^s(u)=0$, entonces $g^{2s}(w)=0$, es decir,
+        $w\in\ker g^{2s}=\ker g^s$, luego $u=g^s(w)=0$.
+
+        \medskip
+
+        Además, $g(\im g^s)=\im g^{s+1}=\im g^s$, así que $g$ restringido
+        a $\im g^s$ es un endomorfismo sobreyectivo de un espacio de
+        dimensión finita, y por tanto biyectivo.
+    \end{proof}
+\end{frame}
+
+
+\begin{frame}
+    \frametitle{Subespacios propios generalizados}
+
+    \begin{definition}
+        Sea $\lambda$ un autovalor de $f\colon V\to V$, y sea $s_\lambda$
+        la etapa en la que se estabilizan los núcleos de las potencias de
+        $f-\lambda\id_V$. El \alert{subespacio propio generalizado} o
+        \alert{subespacio de autovectores generalizados} de $\lambda$ es
+        \[
+            E_\lambda=\ker(f-\lambda\id_V)^{s_\lambda}
+            =\{u\in V:\ (f-\lambda\id_V)^i(u)=0\text{ para algún }i\geq1\}.
+        \]
+    \end{definition}
+
+    \begin{itemize}
+        \item $V_\lambda=\ker(f-\lambda\id_V)\subseteq E_\lambda$, con
+        igualdad si y solo si $s_\lambda=1$.
+        \item $E_\lambda$ es invariante por $f$, y la restricción
+        $(f-\lambda\id_V)|_{E_\lambda}$ es nilpotente de índice
+        $s_\lambda$.
+        \item Para una matriz $A\in M_n(k)$, $E_\lambda$ tiene ecuaciones
+        implícitas $(A-\lambda I_n)^{s_\lambda}x=0$.
+    \end{itemize}
+
+    \begin{example}
+        Para $J_n(\lambda)$, $\ker J_n^i=\langle e_1,\ldots,e_i\rangle$
+        si $i\leq n$. Así, $s_\lambda=n$ y $E_\lambda=k^n$, mientras que
+        $V_\lambda=\langle e_1\rangle$.
+    \end{example}
+\end{frame}
+
+
+\begin{frame}[allowframebreaks, t]
+    \frametitle{Dimensión del subespacio propio generalizado}
+
+    \begin{theorem}
+        Si $\lambda$ es un autovalor de $f\colon V\to V$, entonces
+        \[
+            \dim E_\lambda=m_\lambda.
+        \]
+        Además, $s_\lambda\leq m_\lambda$, así que
+        $E_\lambda=\ker(f-\lambda\id_V)^{m_\lambda}$.
+    \end{theorem}
+
+    \begin{proof}
+        Sean $g=f-\lambda\id_V$, $s=s_\lambda$, $d=\dim E_\lambda$ y
+        $W=\im g^s$. Por la proposición anterior, $V=E_\lambda\oplus W$, y
+        ambos subespacios son invariantes por $f$, así que
+        \[
+            p_f(x)=p_{f|_{E_\lambda}}(x)\,p_{f|_W}(x).
+        \]
+        Veamos que $p_{f|_{E_\lambda}}(x)=(\lambda-x)^d$ y que $\lambda$ no
+        es raíz de $p_{f|_W}(x)$. Entonces $m_\lambda=d$.
+
+        \framebreak
+
+        \alert{$\lambda$ no es autovalor de $f|_W$.} Si $u\in W$ y
+        $f(u)=\lambda u$, entonces $g(u)=0$. Como $g$ es inyectiva en $W$,
+        $u=0$.
+
+        \medskip
+
+        \alert{Polinomio característico de $f|_{E_\lambda}$.} La restricción
+        $g|_{E_\lambda}$ es nilpotente; sea $B'$ una base de Jordan de
+        $g|_{E_\lambda}$. Como $f|_{E_\lambda}=\lambda\id_{E_\lambda}+g|_{E_\lambda}$,
+        \[
+            M_{B'}(f|_{E_\lambda})=\lambda I_d+M_{B'}(g|_{E_\lambda})
+        \]
+        es triangular superior con $\lambda$ en la diagonal. Así,
+        $p_{f|_{E_\lambda}}(x)=(\lambda-x)^d$.
+
+        \medskip
+
+        \alert{La cota para $s_\lambda$.} El índice de nilpotencia de $g|_{E_\lambda}$
+        es $s$, y es menor o igual que $\dim E_\lambda=d=m_\lambda$. Por tanto,
+        $\ker g^{m_\lambda}=\ker g^s=E_\lambda$.
+    \end{proof}
+\end{frame}
+
+
+\begin{frame}[allowframebreaks, t]
+    \frametitle{Descomposición en subespacios propios generalizados}
+
+    \begin{theorem}
+        Si $p_f(x)$ se descompone en factores lineales y
+        $\lambda_1,\ldots,\lambda_r$ son los autovalores distintos de $f$,
+        entonces
+        \[
+            V=E_{\lambda_1}\oplus\cdots\oplus E_{\lambda_r}.
+        \]
+    \end{theorem}
+
+    \begin{proof}
+        Por inducción en $r$. Si $r=1$, $\dim E_{\lambda_1}=m_{\lambda_1}=n$,
+        luego $E_{\lambda_1}=V$.
+
+        \framebreak
+
+        Sea $r>1$. Como en la demostración anterior, con $\lambda=\lambda_1$,
+        $V=E_{\lambda_1}\oplus W$, con $W$ invariante por $f$ y
+        \[
+            (-1)^n(x-\lambda_1)^{m_{\lambda_1}}\cdots(x-\lambda_r)^{m_{\lambda_r}}
+            =p_f(x)=(\lambda_1-x)^{m_{\lambda_1}}\,p_{f|_W}(x).
+        \]
+        Simplificando,
+        $p_{f|_W}(x)=\pm(x-\lambda_2)^{m_{\lambda_2}}\cdots(x-\lambda_r)^{m_{\lambda_r}}$:
+        se descompone en factores lineales, y los autovalores de $f|_W$ son
+        $\lambda_2,\ldots,\lambda_r$, con las mismas multiplicidades
+        algebraicas que para $f$.
+
+        \framebreak
+
+        Por hipótesis de inducción,
+        $W=E'_{\lambda_2}\oplus\cdots\oplus E'_{\lambda_r}$, donde
+        $E'_{\lambda_j}$ es el subespacio propio generalizado de $f|_W$.
+        Como $(f|_W-\lambda_j\id_W)^i$ es la restricción de
+        $(f-\lambda_j\id_V)^i$ a $W$, se tiene
+        $E'_{\lambda_j}\subseteq E_{\lambda_j}$. Por el teorema anterior,
+        aplicado a $f|_W$ y a $f$, ambos tienen dimensión $m_{\lambda_j}$,
+        luego $E'_{\lambda_j}=E_{\lambda_j}$. Por tanto,
+        \[
+            V=E_{\lambda_1}\oplus W
+            =E_{\lambda_1}\oplus E_{\lambda_2}\oplus\cdots\oplus E_{\lambda_r}.
+            \qedhere
+        \]
+    \end{proof}
+\end{frame}
+
+
+\begin{frame}[allowframebreaks, t]
+    \frametitle{Demostración del teorema de Jordan}
+
+    \begin{proof}
+        \alert{Existencia.} Por la descomposición en subespacios propios
+        generalizados, $V=E_{\lambda_1}\oplus\cdots\oplus E_{\lambda_r}$.
+        Para cada $j$, $g_j=(f-\lambda_j\id_V)|_{E_{\lambda_j}}$ es
+        nilpotente, así que $E_{\lambda_j}$ tiene una base de Jordan $B_j$
+        de $g_j$. Como $f|_{E_{\lambda_j}}=\lambda_j\id+g_j$,
+        \[
+            M_{B_j}(f|_{E_{\lambda_j}})=\lambda_jI+M_{B_j}(g_j),
+        \]
+        y como $\lambda_jI_m+J_m=J_m(\lambda_j)$, es una matriz de Jordan
+        con cajas $J_m(\lambda_j)$. Si $B=B_1\cup\cdots\cup B_r$, $M_B(f)$ es
+        diagonal por cajas con estas matrices en la diagonal, luego es de
+        Jordan.
+
+        \framebreak
+
+        \alert{Unicidad.} Sea $J=M_B(f)$ una matriz de Jordan cualquiera,
+        $\lambda\in k$ e $i\geq1$. La matriz $(J-\lambda I_n)^i$ es diagonal
+        por cajas, con cajas $(J_m(\mu)-\lambda I_m)^i$, y su rango es la
+        suma de los rangos de las cajas:
+        \begin{itemize}
+            \item si $\mu\neq\lambda$, $J_m(\mu)-\lambda I_m$ es triangular
+            con diagonal no nula, luego invertible, y sus potencias tienen
+            rango $m$;
+            \item si $\mu=\lambda$, la caja es $J_m^i$, de rango $m-i$ si
+            $i\leq m$ y $0$ si $i\geq m$.
+        \end{itemize}
+        Como en el caso nilpotente,
+        \[
+            \rg\big((J-\lambda I_n)^{i-1}\big)-\rg\big((J-\lambda I_n)^i\big)
+            =\#\{\text{cajas }J_m(\lambda)\text{ de }J\text{ con }m\geq i\},
+        \]
+        y si $A$ es la matriz de $f$ en otra base, $J=P^{-1}AP$ y
+        $(J-\lambda I_n)^i=P^{-1}(A-\lambda I_n)^iP$ tiene el mismo rango
+        que $(A-\lambda I_n)^i$.
+    \end{proof}
+\end{frame}
+
+
+\begin{frame}
+    \frametitle{Cómo leer la forma de Jordan}
+
+    Sea $\lambda$ un autovalor de $f$ y $A$ su matriz en una base. En la
+    forma de Jordan de $f$:
+    \begin{itemize}
+        \item el número de cajas con autovalor $\lambda$ es
+        $n-\rg(A-\lambda I_n)=\mu_\lambda$;
+        \item la suma de los órdenes de las cajas con autovalor $\lambda$ es
+        $m_\lambda$;
+        \item el orden de la mayor caja con autovalor $\lambda$ es
+        $s_\lambda$, la etapa en la que se estabiliza
+        $\rg\big((A-\lambda I_n)^i\big)$, que es cuando vale $n-m_\lambda$;
+        \item $f$ es diagonalizable si y solo si todas las cajas tienen orden
+        $1$, es decir, $\mu_\lambda=m_\lambda$ para todo $\lambda$.
+    \end{itemize}
+
+    \medskip
+
+    Si $m_\lambda\leq3$, $m_\lambda$ y $\mu_\lambda$ determinan las cajas de
+    $\lambda$. Por ejemplo, si $m_\lambda=3$: $\mu_\lambda=3$ da
+    $J_1(\lambda),J_1(\lambda),J_1(\lambda)$; $\mu_\lambda=2$ da
+    $J_2(\lambda),J_1(\lambda)$; y $\mu_\lambda=1$ da $J_3(\lambda)$.
+
+    \medskip
+
+    Si $m_\lambda=4$ y $\mu_\lambda=2$, hay dos posibilidades,
+    $J_3(\lambda),J_1(\lambda)$ o $J_2(\lambda),J_2(\lambda)$, y las
+    distingue $\rg\big((A-\lambda I_n)^2\big)$.
+\end{frame}
+
+
+\begin{frame}
+    \frametitle{Clasificación de matrices por semejanza}
+
+    \begin{corollary}
+        Sean $A,A'\in M_n(k)$ con polinomios característicos descompuestos
+        en factores lineales. Son equivalentes:
+        \begin{enumerate}[(1)]
+            \item $A$ y $A'$ son semejantes;
+            \item $A$ y $A'$ tienen la misma forma de Jordan, salvo el orden
+            de las cajas;
+            \item $\rg\big((A-\lambda I_n)^i\big)=\rg\big((A'-\lambda I_n)^i\big)$
+            para todo $\lambda\in k$ y todo $i\geq1$.
+        \end{enumerate}
+    \end{corollary}
+
+    \begin{proof}
+        Si son semejantes, representan al mismo endomorfismo y tienen la
+        misma forma de Jordan por la unicidad. Si tienen la misma forma de
+        Jordan $J$, ambas son semejantes a $J$, y por tanto entre sí. Por
+        último, (2)$\Leftrightarrow$(3) porque los rangos determinan el
+        número de cajas de cada tipo y viceversa.
+    \end{proof}
+\end{frame}
+
+
+\begin{frame}
+    \frametitle{Método: caso general}
+
+    Dada $A\in M_n(k)$:
+    \begin{enumerate}
+        \item Calcular $p_A(x)$ y sus raíces, con sus multiplicidades
+        $m_\lambda$. Si $p_A(x)$ no se descompone en factores lineales, $A$
+        no tiene forma de Jordan sobre $k$ (si $k=\R$, sí la tiene sobre
+        $\C$).
+        \item Para cada autovalor $\lambda$, calcular
+        $r_i=\rg\big((A-\lambda I_n)^i\big)$ para $i=1,2,\ldots$ hasta que
+        $r_i=n-m_\lambda$. Con $r_0=n$, hay $r_{i-1}-r_i$ cajas
+        $J_m(\lambda)$ con $m\geq i$.
+        \item Para cada $\lambda$, aplicar el método del caso nilpotente a
+        $A-\lambda I_n$, con $K_i\colon(A-\lambda I_n)^ix=0$, pero empezando
+        en $K_{s_\lambda}=E_\lambda$ en lugar de en $k^n$: en general
+        $A-\lambda I_n$ no es nilpotente, solo lo es su restricción a
+        $E_\lambda$.
+        \item Las columnas de $P$ son todas las cadenas, una tras otra y cada
+        una en su orden. Entonces $J=P^{-1}AP$, con una caja $J_m(\lambda)$
+        por cada cadena de longitud $m$ obtenida con el autovalor $\lambda$.
+    \end{enumerate}
+\end{frame}
+
+
+\begin{frame}
+    \frametitle{Ejemplo: una matriz de orden $2$}
+
+    \begin{example}
+        Calculemos la forma de Jordan de
+        $A=\begin{pmatrix}3&1\\-1&1\end{pmatrix}\in M_2(\R)$ y una base de
+        Jordan.
+    \end{example}
+
+    Ya vimos que $p_A(x)=(x-2)^2$, $m_2=2$ y $\mu_2=1$, así que la forma de
+    Jordan es una sola caja, $J_2(2)$. Sea
+    \[
+        N=A-2I_2=\begin{pmatrix}1&1\\-1&-1\end{pmatrix},
+        \qquad N^2=0.
+    \]
+    Entonces $K_1\colon u_1+u_2=0$ y $K_2=E_2=\R^2$. Elegimos un vector de
+    $K_2$ que no esté en $K_1$, por ejemplo $u=(1,0)$, y calculamos
+    $Nu=(1,-1)$. Con la cadena $Nu,u$:
+    \[
+        P=\begin{pmatrix}1&1\\-1&0\end{pmatrix},
+        \qquad
+        P^{-1}AP=\begin{pmatrix}2&1\\0&2\end{pmatrix}.
+    \]
+    En efecto, $A(1,-1)=2\,(1,-1)$ y $A(1,0)=(3,-1)=2\,(1,0)+(1,-1)$.
+\end{frame}
+
+
+\begin{frame}[allowframebreaks, t]
+    \frametitle{Ejemplo: dos autovalores}
+
+    \begin{example}
+        Calculemos la forma de Jordan y una base de Jordan de
+        $A=\begin{pmatrix}0&0&1\\-1&2&-1\\-1&0&2\end{pmatrix}\in M_3(\R)$.
+    \end{example}
+
+    \alert{Polinomio característico.} Desarrollando por la segunda columna,
+    \[
+        p_A(x)=(2-x)\begin{vmatrix}-x&1\\-1&2-x\end{vmatrix}
+        =(2-x)(x^2-2x+1)=-(x-2)(x-1)^2.
+    \]
+    Autovalores: $1$, con $m_1=2$, y $2$, con $m_2=1$.
+
+    \framebreak
+
+    \alert{Forma de Jordan.} Para $\lambda=1$,
+    \[
+        A-I_3=\begin{pmatrix}-1&0&1\\-1&1&-1\\-1&0&1\end{pmatrix}
+        \xrightarrow[\;F_3-F_1\;]{\;F_2-F_1\;}
+        \begin{pmatrix}-1&0&1\\0&1&-2\\0&0&0\end{pmatrix},
+    \]
+    así que $\mu_1=3-2=1<m_1$: una caja $J_2(1)$. El autovalor simple da
+    $J_1(2)$. Por tanto,
+    \[
+        J=\begin{pmatrix}1&1&0\\0&1&0\\0&0&2\end{pmatrix}.
+    \]
+
+    \framebreak
+
+    \alert{Base de Jordan para $\lambda=1$.} De la forma escalonada,
+    $K_1=V_1=\langle(1,2,1)\rangle$. Además,
+    \[
+        (A-I_3)^2=\begin{pmatrix}0&0&0\\1&1&-3\\0&0&0\end{pmatrix},
+        \qquad K_2=E_1\colon u_1+u_2-3u_3=0,
+    \]
+    de dimensión $2=m_1$. Elegimos $u\in K_2$ que no esté en $K_1$, por
+    ejemplo $u=(-1,1,0)$, y $(A-I_3)u=(1,2,1)$.
+
+    \medskip
+
+    \alert{Cuidado:} el vector debe estar en $K_2=E_1$. Por ejemplo,
+    $(1,0,0)\notin K_1$, pero tampoco está en $K_2$, y
+    $(A-I_3)(1,0,0)=(-1,-1,-1)$ no es autovector.
+
+    \framebreak
+
+    \alert{Base de Jordan para $\lambda=2$.} La segunda columna de
+    $A-2I_3$ es nula y su rango es $2$, así que $V_2=\langle(0,1,0)\rangle$.
+
+    \medskip
+
+    \alert{Resultado.}
+    \[
+        P=\begin{pmatrix}1&-1&0\\2&1&1\\1&0&0\end{pmatrix},
+        \qquad
+        P^{-1}AP=\begin{pmatrix}1&1&0\\0&1&0\\0&0&2\end{pmatrix}.
+    \]
+\end{frame}
+
+
+\begin{frame}
+    \frametitle{Ejemplo: un autovalor con dos cajas}
+
+    \begin{example}
+        Calculemos la forma de Jordan y una base de Jordan de
+        \[
+            A=\begin{pmatrix}3&1&1&1\\-1&1&0&0\\0&0&1&-1\\0&0&1&3\end{pmatrix}
+            \in M_4(\R).
+        \]
+    \end{example}
+
+    \alert{Polinomio característico.} La matriz es triangular por cajas, con
+    cajas diagonales $\left(\begin{smallmatrix}3&1\\-1&1\end{smallmatrix}\right)$
+    y $\left(\begin{smallmatrix}1&-1\\1&3\end{smallmatrix}\right)$, ambas de
+    traza $4$ y determinante $4$. Así, $p_A(x)=(x-2)^2(x-2)^2=(x-2)^4$ y
+    $m_2=4$, luego $E_2=\R^4$.
+
+    \medskip
+
+    \alert{Reducción al caso nilpotente.} La matriz $N=A-2I_4$ es la matriz
+    nilpotente del ejemplo de orden $4$ del caso nilpotente. Con la misma
+    matriz $P$ que allí,
+    \[
+        P^{-1}AP=2I_4+P^{-1}NP=2I_4+\big(J_3\oplus J_1\big)=J_3(2)\oplus J_1(2).
+    \]
+\end{frame}
