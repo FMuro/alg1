@@ -177,13 +177,13 @@
                 &&J_{n_s}
             \end{pmatrix}.
         \]
-        Abreviadamente, $J=J_{n_1}\oplus\cdots\oplus J_{n_s}$.
+        Abreviadamente, $J=\diag(J_{n_1},\ldots,J_{n_s})$.
     \end{definition}
 
     Las potencias de $J$ se calculan caja a caja,
-    $J^i=J_{n_1}^i\oplus\cdots\oplus J_{n_s}^i$, así que $J$ es
+    $J^i=\diag(J_{n_1}^i,\ldots,J_{n_s}^i)$, así que $J$ es
     nilpotente, con índice el mayor de los $n_j$. Por ejemplo,
-    $J_3\oplus J_1$ es nilpotente de índice~$3$.
+    $\diag(J_3,J_1)$ es nilpotente de índice~$3$.
 \end{frame}
 
 
@@ -257,20 +257,15 @@
         \]
     \end{definition}
 
-    $f$ lleva cada vector de la cadena en el anterior, y el primero en $0$:
+    El endomorfismo $f$ lleva cada vector de la cadena en el anterior, y el primero en $0$:
     \[
         u\xmapsto{\;f\;}f(u)\xmapsto{\;f\;}\cdots
         \xmapsto{\;f\;}f^{m-1}(u)\xmapsto{\;f\;}0.
     \]
-    Por tanto, si los vectores de la cadena son linealmente independientes,
-    la matriz de $f$ restringido al subespacio que generan, en la base dada
-    por la cadena y en este orden, es $J_m$, igual que $J_m$ actúa
-    sobre la base canónica de $k^m$.
-
-    \medskip
-
-    En consecuencia, \alert{una base de Jordan de un endomorfismo nilpotente
-    es una base de $V$ formada por cadenas de Jordan}.
+    Por tanto, si los vectores de la cadena forman una base $B=\{f^{m-1}(u),\ldots,f(u),u\}$ de V, 
+    la matriz de $f$ en $B$ es $J_m$. 
+    
+    Más generalmente, si $B$ es una base de $V$ formada por cadenas de Jordan de longitudes $n_1,\ldots,n_s$, la matriz de $f$ en $B$ es $\diag(J_{n_1},\ldots,J_{n_s})$.
 \end{frame}
 
 
@@ -320,8 +315,6 @@
         \]
         está bien definida y es un homomorfismo inyectivo.
     \end{lemma}
-
-    \framebreak
 
     \begin{proof}
         La aplicación $K_i\to K_{i-1}/K_{i-2}$, $u\mapsto f(u)+K_{i-2}$, es
@@ -399,7 +392,7 @@
     \frametitle{Unicidad de la forma de Jordan de un nilpotente}
 
     \begin{proof}[Demostración de la unicidad]
-        Sea $J=J_{n_1}\oplus\cdots\oplus J_{n_s}$ la matriz de $f$ en
+        Sea $J=\diag(J_{n_1},\ldots,J_{n_s})$ la matriz de $f$ en
         una base de Jordan cualquiera. Como $J^i$ es diagonal por cajas, su
         rango es la suma de los rangos de las cajas $J_{n_j}^i$, que son
         $n_j-i$ si $i\leq n_j$ y $0$ si $i\geq n_j$. Al pasar de $i-1$ a
@@ -463,7 +456,7 @@
     \end{proof}
 
     \begin{example}
-        $J_3\oplus J_1$ y $J_2\oplus J_2$ tienen polinomio
+        $\diag(J_3,J_1)$ y $\diag(J_2,J_2)$ tienen polinomio
         característico $x^4$ y $\mu_0=2$, pero no son semejantes: los rangos
         de sus cuadrados son $1$ y $0$.
     \end{example}
@@ -477,7 +470,7 @@
     \begin{enumerate}
         \item Calcular $r_i=\rg(N^i)$ para $i=1,2,\ldots$ hasta llegar a
         $r_s=0$. Con $r_0=n$, hay $t_i=r_{i-1}-r_i$ cajas $J_m$ con
-        $m\geq i$. Esto determina la forma de Jordan $J$.
+        $m\geq i$, en particular hay exactamente $t_i-t_{i+1}=r_{i-1}-2r_i+r_{i+1}$ cajas $J_i$. Esto determina la forma de Jordan $J$.
         \item Con $K_i\colon N^ix=0$:
         \begin{itemize}
             \item elegir $t_s$ vectores de $K_s=k^n$ cuyas clases formen una
@@ -525,11 +518,11 @@
     \alert{Forma de Jordan.} Con $r_0=4$, hay $t_1=r_0-r_1=2$ cajas,
     $t_2=r_1-r_2=1$ de orden $\geq2$ y $t_3=r_2-r_3=1$ de orden $\geq3$:
     \[
-        J=J_3\oplus J_1=
+        J=\diag(J_3,J_1)=
         \begin{pmatrix}0&1&0&0\\0&0&1&0\\0&0&0&0\\0&0&0&0\end{pmatrix}.
     \]
     Observemos que $m_0=4$ y $\mu_0=2$ no bastaban: hacía falta $r_2$ para
-    descartar $J_2\oplus J_2$.
+    descartar $\diag(J_2,J_2)$.
 
     \framebreak
 
@@ -550,7 +543,7 @@
     \[
         P=\begin{pmatrix}1&1&0&0\\-1&0&0&0\\0&-1&1&1\\0&1&0&-1\end{pmatrix},
         \qquad
-        P^{-1}NP=J_3\oplus J_1.
+        P^{-1}NP=\diag(J_3,J_1).
     \]
 \end{frame}
 
@@ -591,7 +584,7 @@
 
     Ya vimos que $f$ es nilpotente de índice $2$. Además,
     $K_1=\ker f\colon c=d=0$ tiene dimensión $2$ y $K_2=M_2(\R)$. Así,
-    $t_1=2$ y $t_2=4-2=2$: la forma de Jordan es $J_2\oplus J_2$.
+    $t_1=2$ y $t_2=4-2=2$: la forma de Jordan es $\diag(J_2,J_2)$.
 
     \medskip
 
@@ -605,7 +598,7 @@
         E_{22}\xmapsto{\;f\;}E_{12}\xmapsto{\;f\;}0.
     \]
     En la base $B=\{E_{11},E_{21},E_{12},E_{22}\}$, la matriz de $f$ es
-    $M_B(f)=J_2\oplus J_2$.
+    $M_B(f)=\diag(J_2,J_2)$.
 \end{frame}
 
 
@@ -646,7 +639,7 @@
         Una \alert{matriz de Jordan} es una matriz diagonal por cajas cuyas
         cajas diagonales son cajas de Jordan,
         \[
-            J=J_{n_1}(\lambda_1)\oplus\cdots\oplus J_{n_s}(\lambda_s)
+            J=\diag\big(J_{n_1}(\lambda_1),\ldots,J_{n_s}(\lambda_s)\big)
             =\begin{pmatrix}
                 J_{n_1}(\lambda_1)&&\\
                 &\ddots&\\
@@ -685,7 +678,7 @@
             \item existe una base $B$ de $V$ tal que $M_B(f)$ es una matriz de
             Jordan;
             \item esta matriz es única salvo el orden de las cajas. Más
-            concretamente, si $A$ es la matriz de $f$ en cualquier base, $\lambda\in k$ e
+            concretamente, si $A$ es la matriz de $f$ en una base cualquiera, $\lambda\in k$ e
             $i\geq1$, el número de cajas $J_m(\lambda)$ con $m\geq i$ es
             \[
                 \rg\big((A-\lambda I_n)^{i-1}\big)-\rg\big((A-\lambda I_n)^{i}\big).
@@ -931,8 +924,6 @@
         Por inducción en $r$. Si $r=1$, $\dim E_{\lambda_1}=m_{\lambda_1}=n$,
         luego $E_{\lambda_1}=V$.
 
-        \framebreak
-
         Sea $r>1$. Como en la demostración anterior, con $\lambda=\lambda_1$,
         $V=E_{\lambda_1}\oplus W$, con $W$ invariante por $f$ y
         \[
@@ -944,8 +935,6 @@
         se descompone en factores lineales, y los autovalores de $f|_W$ son
         $\lambda_2,\ldots,\lambda_r$, con las mismas multiplicidades
         algebraicas que para $f$.
-
-        \framebreak
 
         Por hipótesis de inducción,
         $W=E'_{\lambda_2}\oplus\cdots\oplus E'_{\lambda_r}$, donde
@@ -1200,6 +1189,6 @@
     nilpotente del ejemplo de orden $4$ del caso nilpotente. Con la misma
     matriz $P$ que allí,
     \[
-        P^{-1}AP=2I_4+P^{-1}NP=2I_4+\big(J_3\oplus J_1\big)=J_3(2)\oplus J_1(2).
+        P^{-1}AP=2I_4+P^{-1}NP=2I_4+\diag(J_3,J_1)=\diag\big(J_3(2),J_1(2)\big).
     \]
 \end{frame}

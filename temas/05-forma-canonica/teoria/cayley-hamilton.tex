@@ -13,8 +13,8 @@
         $q(A)$ y $r(A)$ conmutan.
         \item $q(P^{-1}AP)=P^{-1}q(A)P$, porque
         $(P^{-1}AP)^i=P^{-1}A^iP$.
-        \item Si $A=A_1\oplus\cdots\oplus A_r$ es diagonal por cajas,
-        $q(A)=q(A_1)\oplus\cdots\oplus q(A_r)$, porque las potencias de $A$
+        \item Si $A=\diag(A_1,\ldots,A_r)$ es diagonal por cajas,
+        $q(A)=\diag\big(q(A_1),\ldots,q(A_r)\big)$, porque las potencias de $A$
         se calculan caja a caja.
     \end{itemize}
 \end{frame}
@@ -167,9 +167,9 @@
             \item Para $A=\begin{pmatrix}3&1\\-1&1\end{pmatrix}$, con forma de
             Jordan $J_2(2)$, $m_A(x)=(x-2)^2=p_A(x)$.
             \item Para la matriz de orden $3$ con forma de Jordan
-            $J_2(1)\oplus J_1(2)$, $m_A(x)=(x-1)^2(x-2)=-p_A(x)$.
+            $\diag\big(J_2(1),J_1(2)\big)$, $m_A(x)=(x-1)^2(x-2)=-p_A(x)$.
             \item Para la matriz de orden $4$ con forma de Jordan
-            $J_3(2)\oplus J_1(2)$, $m_A(x)=(x-2)^3$, mientras que
+            $\diag\big(J_3(2),J_1(2)\big)$, $m_A(x)=(x-2)^3$, mientras que
             $p_A(x)=(x-2)^4$.
         \end{enumerate}
     \end{example}
