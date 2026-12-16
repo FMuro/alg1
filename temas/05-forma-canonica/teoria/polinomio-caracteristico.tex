@@ -124,7 +124,7 @@
 
     Sea $p(x)\in k[x]$ un polinomio no nulo y $\lambda\in k$.
     \begin{itemize}
-        \item \alert{Teorema del factor:} $p(\lambda)=0$ si y solo si $(x-\lambda)$ divide a $p(x)$, es decir, si y solo si
+        \item \alert{Teorema del factor:} $p(\lambda)=0$ si y solo si $x-\lambda$ divide a $p(x)$, es decir, si y solo si
         $p(x)=(x-\lambda)\,q(x)$ para algún $q(x)\in k[x]$.
 
         \smallskip
@@ -136,7 +136,7 @@
         \item La \alert{multiplicidad} de $\lambda$ como raíz de $p(x)$ es el
         mayor $m\geq0$ tal que $(x-\lambda)^m$ divide a $p(x)$. Equivale a
         que $p(x)=(x-\lambda)^mq(x)$ con $q(\lambda)\neq0$. La multiplicidad
-        es $\geq1$ si y solo si $\lambda$ es raíz.
+        es $\geq1$ si y solo si $\lambda$ es raíz y siempre es $\leq\operatorname{grado} p(x)$.
 
         \item Si $\lambda_1,\ldots,\lambda_r$ son las raíces distintas de
         $p(x)$ en $k$, con multiplicidades $m_1,\ldots,m_r$, entonces
@@ -171,6 +171,16 @@
         $p(x)=(x-\overline{\lambda})^m\,\overline{q}(x)$, donde $\overline{q}(x)$
         es el polinomio con los coeficientes de $q(x)$ conjugados. Además,
         $\overline{q}(\overline{\lambda})=\overline{q(\lambda)}\neq0$.
+        \item Si $p(x)$ tiene coeficientes reales y $\deg p$ es impar, entonces
+        $p(x)$ tiene al menos una raíz real.
+
+        \smallskip
+
+        En efecto, por lo anterior, las raíces no reales de $p(x)$ se agrupan
+        en pares conjugados de igual multiplicidad, así que aportan un número
+        par de raíces contadas con multiplicidad. Como el total es $\deg p$,
+        impar, las raíces reales, contadas con multiplicidad, suman un número
+        impar. En particular, hay al menos una.
     \end{itemize}
 
     \medskip
@@ -240,6 +250,7 @@
             suma de multiplicidades es $0<2$. En cambio, en $\C$ se descompone como $(x-i)(x+i)$, con $m_i=m_{-i}=1$. Dos autovalores complejos conjugados con la misma multiplicidad algebraica.
         \end{enumerate}
     \end{example}
+    Toda matriz de orden impar sobre $\R$ tiene al menos un autovalor real. Sobre $\Q$, hay matrices de orden cualquiera sin autovalores.
 \end{frame}
 
 
@@ -274,7 +285,7 @@
     al principio del tema:
     \[
         P=\begin{pmatrix}1&1\\1&-1\end{pmatrix},\qquad
-        P^{-1}AP=\begin{pmatrix}3&0\\0&1\end{pmatrix}.
+        D=P^{-1}AP=\begin{pmatrix}3&0\\0&1\end{pmatrix}.
     \]
 \end{frame}
 

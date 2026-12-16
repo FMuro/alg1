@@ -1,0 +1,364 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-noshorthands]{babel}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{enumitem}
+
+\newcommand{\R}{\mathbb{R}}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\rg}{rg}
+
+% Tabla de criterios: descripción y puntuación.
+\newenvironment{rubrica}
+  {\par\smallskip\noindent\tabularx{\linewidth}{@{}X r@{}}
+   \toprule
+   \textbf{Criterio} & \textbf{Puntos} \\
+   \midrule}
+  {\bottomrule\endtabularx\par\smallskip}
+
+% Título de apartado con su puntuación.
+\newcommand{\apartado}[2]{\subsection*{Apartado (#1) \hfill #2}}
+
+\setlist{itemsep=2pt,topsep=4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+\title{Rúbrica de corrección\\[2pt]
+  \large Álgebra Lineal y Geometría I --- Primer examen parcial\\
+  Ejercicios de homomorfismos}
+\date{}
+
+\begin{document}
+
+\maketitle
+\vspace{-2em}
+
+\section*{Finalidad de esta rúbrica}
+
+Esta rúbrica es la guía con la que se han corregido los ejercicios de
+homomorfismos del primer examen parcial; no se aplica al resto del examen.
+Se publica para que cada estudiante pueda comprobar que estos ejercicios se
+han calificado de acuerdo con los mismos criterios que los de sus
+compañeros. Debe leerse junto con sus soluciones, a las que hace
+referencia.
+
+Los ejercicios de homomorfismos valen en total \textbf{3,5 puntos}: el
+ejercicio~1 vale 2 puntos (cuatro apartados de 0,5) y el ejercicio~2 vale
+1,5 puntos (apartados de 1 y 0,5).
+
+\section*{Criterios generales}
+
+\begin{enumerate}
+  \item \textbf{Justificación.} Todas las respuestas deben estar
+    justificadas. Un resultado correcto sin justificación, o justificado
+    solo con ejemplos cuando se necesita una demostración general, no puntúa.
+
+  \item \textbf{Distintas vías de resolución.} Las soluciones publicadas
+    resuelven varios apartados de más de una manera (razonando directamente
+    sobre los vectores, o de forma sistemática con matrices). Todas las vías
+    descritas en esta rúbrica son igualmente válidas y se puntúan sobre el
+    total del apartado. No es necesario resolver un apartado de más de una
+    manera.
+
+  \item \textbf{Soluciones diferentes.} Si un estudiante resuelve un apartado
+    por una vía correcta que no aparece en esta rúbrica, la rúbrica se
+    adapta de manera razonable: se identifican en su solución los pasos
+    esenciales equivalentes a los aquí descritos y se les asigna una
+    puntuación proporcional a su importancia y dificultad, manteniendo el
+    valor total del apartado. Una solución completa, correcta y justificada
+    obtiene la puntuación máxima sea cual sea el método empleado.
+
+  \item \textbf{Arrastre de errores.} Un error cometido en un apartado se
+    penaliza solo en ese apartado. Si en los apartados siguientes se usa el
+    resultado erróneo de forma coherente, estos se puntúan como si el
+    resultado fuese correcto, \textit{siempre que el error no simplifique
+    sustancialmente el problema} (por ejemplo, convirtiendo en trivial una
+    discusión de casos).
+
+  \item \textbf{Uso de apartados anteriores.} Se puede usar el resultado
+    de un apartado anterior aunque no se haya resuelto o se haya resuelto
+    mal. En particular, el apartado~2(b) puede resolverse aplicando el
+    enunciado del apartado~2(a).
+
+  \item \textbf{Errores de cálculo e imprecisiones.} Los errores de
+    cálculo y las imprecisiones de notación se valoran según su naturaleza
+    y sus consecuencias. Un despiste aislado que no afecta al razonamiento
+    puede no penalizarse o penalizarse levemente. En cambio, un error que
+    conduce a un resultado incompatible con la teoría sin que el estudiante
+    lo advierta revela un desconocimiento importante y se trata como un
+    error conceptual. Por ejemplo: una matriz de paso no invertible en un
+    problema de diagonalización, una «base» con un número de vectores
+    distinto de la dimensión, o un autovalor cuyo subespacio propio
+    resulta ser nulo.
+
+  \item \textbf{Respuestas incompatibles.} Lo que aparece tachado no se
+    corrige. Si en un mismo apartado se mantienen sin tachar respuestas
+    incompatibles entre sí (por ejemplo, que $f$ es diagonalizable y que no
+    lo es), se considera que hay un error conceptual: lo afectado por la
+    contradicción no puntúa, aunque una de las respuestas sea correcta. El
+    resto del trabajo correcto del apartado sí puntúa.
+
+  \item \textbf{Granularidad.} Los criterios se puntúan en múltiplos de
+    0,1. La puntuación de un apartado nunca es negativa.
+\end{enumerate}
+
+%======================================================================
+\section*{Ejercicio 1 \hfill 2 puntos}
+
+Endomorfismo $f_a\colon\R_2[x]\to\R_2[x]$, $f_a(p)=p(x)+p(a)\,x^2$.
+
+%----------------------------------------------------------------------
+\apartado{a}{0,5 puntos}
+
+\begin{rubrica}
+  Demostración de que $f_a$ es lineal para polinomios $p,q$ y escalares
+  $\lambda,\mu$ arbitrarios (o bien aditividad y homogeneidad por separado),
+  y observación de que $f_a(p)\in\R_2[x]$.
+  & 0,2 \\
+  \addlinespace
+  Matriz $M_B(f_a)$ correcta: coordenadas de $f_a(1)$, $f_a(x)$, $f_a(x^2)$
+  respecto de $B$ colocadas por columnas.
+  & 0,2 \\
+  \addlinespace
+  Prueba de que $f_a$ es un automorfismo para \emph{todo} $a\in\R$: por
+  ejemplo, $\det M_B(f_a)=1+a^2\neq0$, o bien $\rg M_B(f_a)=3$, o bien
+  $\ker f_a=\{0\}$ junto con el teorema de la dimensión para homomorfismos.
+  & 0,1 \\
+\end{rubrica}
+
+Observaciones:
+\begin{itemize}
+  \item Comprobar la linealidad solo con polinomios concretos no es una
+    demostración y no puntúa en el primer criterio.
+  \item Colocar las coordenadas por filas (la matriz traspuesta) es un error
+    conceptual: el segundo criterio no puntúa. El arrastre en los apartados
+    siguientes se rige por el criterio general~4.
+  \item En el último criterio debe justificarse que $1+a^2\neq0$ para todo
+    $a\in\R$; comprobarlo para valores concretos de $a$ no basta.
+\end{itemize}
+
+%----------------------------------------------------------------------
+\apartado{b}{0,5 puntos}
+
+Se admiten las dos vías de las soluciones: razonando sobre los polinomios
+(usando que $(f_a-\id)(p)=p(a)\,x^2$) o de forma sistemática a partir de la
+matriz $M_B(f_a-\id)=M_B(f_a)-I_3$.
+
+\begin{rubrica}
+  Base de la imagen, $\{x^2\}$, justificada: bien porque toda imagen es
+  múltiplo de $x^2$ y alguna es no nula, bien a partir de las columnas de
+  $M_B(f_a-\id)$, traduciendo el resultado a polinomios.
+  & 0,2 \\
+  \addlinespace
+  Dimensión del núcleo igual a $2$, justificada (teorema de la dimensión para homomorfismos,
+  o número de variables libres del sistema $M_B(f_a-\id)\,x=0$).
+  & 0,1 \\
+  \addlinespace
+  Base del núcleo, por ejemplo $\{x-a,\,x^2-a^2\}$: dos polinomios del
+  núcleo linealmente independientes, o la base obtenida resolviendo el
+  sistema. Cualquier otra base correcta es igualmente válida.
+  & 0,2 \\
+\end{rubrica}
+
+Observaciones:
+\begin{itemize}
+  \item Las bases deben ser válidas para todo $a\in\R$. Si se calculan solo
+    para un valor concreto de $a$, el apartado se puntúa con 0,2 como
+    máximo.
+  \item Dar un sistema generador que no sea base no puntúa en el criterio correspondiente.
+  \item Se admite dar las bases en coordenadas respecto de $B$ si se indica
+    explícitamente.
+\end{itemize}
+
+%----------------------------------------------------------------------
+\apartado{c}{0,5 puntos}
+
+Las multiplicidades geométricas pueden obtenerse a partir del apartado~(b)
+y de la desigualdad $1\le\mu_\lambda\le m_\lambda$, o con la fórmula
+$\mu_\lambda=3-\rg\bigl(M_B(f_a)-\lambda I_3\bigr)$. Ambas vías son
+igualmente válidas.
+
+\begin{rubrica}
+  Polinomio característico $p_{f_a}(x)=(1-x)^2(1+a^2-x)$ y autovalores $1$ y
+  $1+a^2$.
+  & 0,1 \\
+  \addlinespace
+  Multiplicidades algebraicas, distinguiendo los casos $a\neq0$
+  ($m_1=2$, $m_{1+a^2}=1$) y $a=0$ ($m_1=3$).
+  & 0,1 \\
+  \addlinespace
+  Multiplicidades geométricas: $\mu_1=2$ para todo $a$, y
+  $\mu_{1+a^2}=1$ si $a\neq0$, justificadas.
+  & 0,1 \\
+  \addlinespace
+  Conclusión justificada mediante el criterio de diagonalización: $f_a$ es
+  diagonalizable si y solo si $a\neq0$.
+  & 0,2 \\
+\end{rubrica}
+
+Observaciones:
+\begin{itemize}
+  \item Si no se distingue el caso $a=0$ (es decir, si se afirma que
+    $1$ y $1+a^2$ son siempre autovalores distintos), el apartado se puntúa
+    con 0,2 como máximo.
+  \item Para aplicar el criterio de diagonalización hay que observar que el
+    polinomio característico factoriza como producto de factores lineales
+    en $\R$. Su omisión se valora según el criterio general~6.
+  \item También es válido concluir que $f_a$ es diagonalizable para
+    $a\neq0$ construyendo explícitamente una base de autovectores.
+\end{itemize}
+
+%----------------------------------------------------------------------
+\apartado{d}{0,5 puntos}
+
+\begin{rubrica}
+  Base de $V_1=\ker(f_1-\id)$, por ejemplo $\{x-1,\,x^2-1\}$ (puede tomarse
+  del apartado~(b) con $a=1$).
+  & 0,1 \\
+  \addlinespace
+  Base de $V_2=\ker(f_1-2\id)$, por ejemplo $\{x^2\}$, justificada
+  resolviendo el sistema $(M_B(f_1)-2I_3)\,x=0$ o comprobando directamente
+  que $f_1(x^2)=2x^2$ y que $\dim V_2=1$.
+  & 0,2 \\
+  \addlinespace
+  Matriz $P$ cuyas columnas son las coordenadas respecto de $B$ de una base
+  de autovectores de $\R_2[x]$.
+  & 0,2 \\
+\end{rubrica}
+
+Observaciones:
+\begin{itemize}
+  \item Cualquier base de autovectores y cualquier orden de sus vectores son
+    válidos, siempre que $P$ sea coherente con la base elegida.
+  \item No se pide calcular $P^{-1}$ ni la matriz diagonal. Si se da la
+    matriz diagonal, sus entradas deben estar en el orden correspondiente a
+    las columnas de $P$; en caso contrario se aplica el criterio general~6.
+  \item Colocar las coordenadas de los autovectores por filas no puntúa en
+    el último criterio.
+  \item Una matriz $P$ no invertible no puede ser una matriz de paso: no
+    puntúa en el último criterio, aunque provenga de un error de cálculo
+    (criterio general~6).
+\end{itemize}
+
+%======================================================================
+\section*{Ejercicio 2 \hfill 1,5 puntos}
+
+$V$ espacio vectorial de dimensión $n\ge2$ sobre un cuerpo $k$ y
+$g\colon V\to V$ endomorfismo con $\dim\im(g-\id)=1$.
+
+%----------------------------------------------------------------------
+\apartado{a}{1 punto}
+
+Las soluciones presentan dos vías. Cada una se puntúa según su propia
+tabla; no es necesario seguir ninguna de ellas literalmente.
+
+\textbf{Vía A: base adaptada al subespacio propio.}
+
+\begin{rubrica}
+  Por el teorema de la dimensión, $\dim\ker(g-\id)=n-1\ge1$; por tanto $1$
+  es autovalor de $g$ con $\mu_1=n-1$.
+  & 0,2 \\
+  \addlinespace
+  Ampliación de una base de $V_1$ a una base $B'$ de $V$, forma de la
+  matriz $M_{B'}(g)$ y polinomio característico
+  $p_g(x)=(1-x)^{n-1}(\alpha-x)$.
+  & 0,3 \\
+  \addlinespace
+  $g$ es diagonalizable si y solo si $\alpha\neq1$, estudiando los dos
+  casos con las multiplicidades.
+  & 0,3 \\
+  \addlinespace
+  Relación $\tr(A)=(n-1)+\alpha$, justificada porque matrices semejantes
+  tienen la misma traza, y conclusión.
+  & 0,2 \\
+\end{rubrica}
+
+\textbf{Vía B: discusión según la multiplicidad algebraica.}
+
+\begin{rubrica}
+  Por el teorema de la dimensión, $1$ es autovalor de $g$ con $\mu_1=n-1$.
+  & 0,2 \\
+  \addlinespace
+  De $1\le\mu_1\le m_1\le n$ se deduce que $m_1\in\{n-1,\,n\}$.
+  & 0,2 \\
+  \addlinespace
+  Caso $m_1=n$: $g$ no es diagonalizable y $\tr(A)=n$ (por ejemplo,
+  mediante la forma canónica de Jordan).
+  & 0,3 \\
+  \addlinespace
+  Caso $m_1=n-1$: el polinomio característico factoriza como
+  $(-1)^n(x-1)^{n-1}(x-\alpha)$ con $\alpha\neq1$, $g$ es diagonalizable y
+  $\tr(A)=(n-1)+\alpha\neq n$.
+  & 0,3 \\
+\end{rubrica}
+
+Observaciones:
+\begin{itemize}
+  \item Se pide una equivalencia. Si solo se demuestra una de las dos
+    implicaciones, el apartado se puntúa con 0,5 como máximo.
+  \item Se admite usar que la traza es la suma de las raíces del
+    polinomio característico, contadas con multiplicidad, siempre que se
+    haya justificado que este factoriza como producto de factores lineales
+    sobre $k$.
+  \item El cuerpo $k$ es arbitrario. Si se supone sin justificación que el
+    polinomio característico factoriza (por ejemplo, razonando como si
+    $k=\mathbb{C}$), se descuentan 0,2.
+  \item Calcular la traza usando una matriz diagonal en el caso en que $g$
+    no es diagonalizable es un error conceptual: no puntúa el criterio
+    correspondiente.
+  \item Razonar solo para un valor concreto de $n$ o para una matriz
+    concreta no es una demostración; en ese caso solo puede puntuar el
+    primer criterio.
+\end{itemize}
+
+%----------------------------------------------------------------------
+\apartado{b}{0,5 puntos}
+
+\textbf{Vía A: aplicando el apartado (a)} (como en las soluciones).
+
+\begin{rubrica}
+  Comprobación de la hipótesis: $(g_C-\id)(X)=\tr(X)\,C$, de donde
+  $\im(g_C-\id)=\langle C\rangle$, que tiene dimensión $1$ porque $C\neq0$
+  y existen matrices de traza no nula.
+  & 0,2 \\
+  \addlinespace
+  Traza de la matriz de $g_C$ respecto de alguna base, $4+\tr(C)$, y
+  conclusión aplicando el apartado~(a) con $n=\dim M_2(\R)=4$.
+  & 0,3 \\
+\end{rubrica}
+
+\textbf{Vía B: estudio directo de los autovalores.}
+
+\begin{rubrica}
+  $\ker(g_C-\id)$ es el subespacio de matrices de traza nula, de
+  dimensión $3$, y $g_C(C)=(1+\tr C)\,C$.
+  & 0,2 \\
+  \addlinespace
+  Si $\tr(C)\neq0$, se obtiene una base de autovectores.
+  & 0,1 \\
+  \addlinespace
+  Si $\tr(C)=0$, se justifica que $g_C$ no es diagonalizable.
+  & 0,2 \\
+\end{rubrica}
+
+Observaciones:
+\begin{itemize}
+  \item Aplicar el apartado~(a) sin comprobar que
+    $\dim\im(g_C-\id)=1$ no puntúa en el primer criterio de la vía~A, pero
+    sí en el segundo si este es correcto.
+  \item Para calcular la traza basta con las entradas diagonales de la
+    matriz de $g_C$; no es necesario escribir la matriz completa.
+  \item Tomar $n=2$ en lugar de $n=\dim M_2(\R)=4$ es un error conceptual:
+    no puntúa el segundo criterio de la vía~A.
+\end{itemize}
+
+\end{document}
