@@ -7,7 +7,7 @@
 \pointpoints{punto}{puntos}
 
 % Descomentar para imprimir las soluciones
-\printanswers
+% \printanswers
 \renewcommand{\solutiontitle}{\noindent\textbf{Solución:}\enspace}
 
 \newcommand{\R}{\mathbb{R}}
@@ -35,7 +35,7 @@ Preguntas:
 
 \begin{questions}
 
-\question[7] Denotamos por $\R_2[x]$ el espacio vectorial real de los polinomios
+\question[2] Denotamos por $\R_2[x]$ el espacio vectorial real de los polinomios
 de grado menor o igual que $2$ con coeficientes reales. Para cada $a\in\R$ se
 considera la aplicación
 \[
@@ -43,7 +43,7 @@ considera la aplicación
 \]
 
 \begin{parts}
-    \part[1\half] Demuestra que $f_a$ es un endomorfismo y calcula su matriz
+    \part[\half] Demuestra que $f_a$ es un endomorfismo y calcula su matriz
     $M_B(f_a)$ respecto de la base $B=\{1,x,x^2\}$. Prueba que $f_a$ es un
     automorfismo para todo $a\in\R$.
 
@@ -78,7 +78,7 @@ considera la aplicación
         invertible y $f_a$ es un automorfismo para todo $a\in\R$.
     \end{solution}
 
-    \part[1\half] Calcula una base de la imagen y una base del núcleo de
+    \part[\half] Calcula una base de la imagen y una base del núcleo de
     $f_a-\id$.
 
     \begin{solution}
@@ -132,7 +132,7 @@ considera la aplicación
         Corresponden a los polinomios $-a+x$ y $-a^2+x^2$, así que una base del núcleo es \[\{-a+x, -a^2+x^2\}.\]
     \end{solution}
 
-    \part[2\half] Calcula los autovalores de $f_a$, con sus multiplicidades
+    \part[\half] Calcula los autovalores de $f_a$, con sus multiplicidades
     algebraica y geométrica. Determina para qué valores de $a$ es diagonalizable
     $f_a$.
 
@@ -145,11 +145,13 @@ considera la aplicación
         \]
         Todas sus raíces son reales, así que $f_a$ es diagonalizable si y solo si
         la multiplicidad geométrica de cada autovalor coincide con la algebraica.
-        Además, por el apartado anterior, $\mu_1=\dim\ker(f_a-\id)=2$ para todo $a$.
+        Además, por el apartado anterior, la multiplicidad geométrica del autovalor $\lambda=1$ es
+        $\mu_1=\dim\ker(f_a-\id)=2$ para todo $a$.
         \begin{itemize}
             \item Si $a\neq 0$, entonces $1+a^2\neq 1$. Los autovalores son
                   $\lambda=1$, con $m_1=2$ y $\mu_1=2$, y $\lambda=1+a^2$, con
-                  $m_{1+a^2}=1$ y, por tanto, $\mu_{1+a^2}=1$ (pues
+                  $m_{1+a^2}=1$ y, por tanto, su multiplicidad geométrica es
+                  $\mu_{1+a^2}=1$ (pues
                   $1\le \mu_\lambda\le m_\lambda$). Las multiplicidades coinciden y
                   $f_a$ es \textbf{diagonalizable}.
             \item Si $a=0$, el único autovalor es $\lambda=1$, con $m_1=3$ y
@@ -164,7 +166,8 @@ considera la aplicación
         \]
         Para $\lambda=1$, la matriz $M_B(f_a)-I_3$ del apartado
         anterior tiene una única fila no nula (su tercera fila empieza por
-        $1$), así que su rango es $1$ y $\mu_1=3-1=2$ para todo $a$. Si
+        $1$), así que su rango es $1$ y su multiplicidad geométrica es
+        $\mu_1=3-1=2$ para todo $a$. Si
         $a\neq0$, la multiplicidad algebraica de $\lambda=1+a^2$ ya hemos visto que es $1$, por tanto la geométrica también es $1$. 
 
         Si $a=0$, entonces $\lambda=1$ es el único autovalor y su multiplicidad algebraica es $3$, mientras que la geométrica es $2$. Por tanto, $f_0$ no es diagonalizable.
@@ -172,7 +175,7 @@ considera la aplicación
         Si $a\neq0$, los autovalores son $\lambda=1$ y $\lambda=1+a^2$, con multiplicidades algebraica y geométrica iguales, $2$ para $\lambda=1$ y $1$ para $\lambda=1+a^2$. Así que $f_a$ es diagonalizable.
     \end{solution}
 
-    \part[1\half] Para $a=1$, da una base de $\R_2[x]$ formada por autovectores
+    \part[\half] Para $a=1$, da una base de $\R_2[x]$ formada por autovectores
     de $f_1$ y una matriz invertible $P$ tal que $P^{-1}M_B(f_1)P$ sea diagonal.
 
     \begin{solution}
@@ -213,11 +216,11 @@ considera la aplicación
 
 \end{parts}
 
-\question[3] Sea $V$ un espacio vectorial de dimensión $n\geq 2$ sobre un
-cuerpo $k$ y sea $g$ un endomorfismo de $V$ tal que $\dim\im(g-\id)=1$.
+\question[1\half] Sea $V$ un espacio vectorial de dimensión $\dim V=n\geq 2$ sobre un
+cuerpo $k$ y sea $g\colon V\rightarrow V$ un endomorfismo de $V$ tal que $\dim\im(g-\id)=1$.
 
 \begin{parts}
-    \part[2] Sea $A$ la matriz de $g$ respecto de una base cualquiera
+    \part[1] Sea $A$ la matriz de $g$ respecto de una base cualquiera
     de $V$. Demuestra que $g$ es diagonalizable si y solo si
     $\tr(A)\neq n$.
 
@@ -256,8 +259,10 @@ cuerpo $k$ y sea $g$ un endomorfismo de $V$ tal que $\dim\im(g-\id)=1$.
         si y solo si la multiplicidad geométrica de cada autovalor coincide con
         la algebraica. Distinguimos dos casos.
         \begin{itemize}
-            \item Si $\alpha\neq 1$, los autovalores son $1$, con $m_1=n-1=\mu_1$,
-                  y $\alpha$, con $m_\alpha=1$ y, por tanto, $\mu_\alpha=1$ (pues
+            \item Si $\alpha\neq 1$, los autovalores son $1$, con multiplicidades algebraica y geométrica
+                  $m_1=n-1=\mu_1$,
+                  y $\alpha$, con multiplicidad algebraica $m_\alpha=1$ y, por tanto, su multiplicidad geométrica es
+                  $\mu_\alpha=1$ (pues
                   $1\le\mu_\alpha\le m_\alpha$). Las multiplicidades coinciden, luego
                   $g$ es diagonalizable.
             \item Si $\alpha=1$, entonces $p_g(x)=(-1)^n(x-1)^n$; el único
@@ -327,7 +332,7 @@ cuerpo $k$ y sea $g$ un endomorfismo de $V$ tal que $\dim\im(g-\id)=1$.
         $\tr(A)\neq n$.
     \end{solution}
 
-    \part[1] Dada una matriz no nula $C\in M_2(\R)$, se considera el
+    \part[\half] Dada una matriz no nula $C\in M_2(\R)$, se considera el
     endomorfismo
     \[
         g_C\colon M_2(\R)\longrightarrow M_2(\R),\qquad

@@ -13,15 +13,16 @@
     \begin{proof}
         Por inducción en $r$. Si $r=1$, $v_1$ es independiente porque
         $v_1\neq0$. Sea $r>1$ y supongamos el resultado cierto para $r-1$
-        vectores. Consideramos una relación de dependencia lineal
+        vectores. Consideramos una posible relación de dependencia lineal
         \[
             \alpha_1v_1+\cdots+\alpha_rv_r=0.
         \]
         Si por un lado aplicamos $f$ a esta expresión y por otro la multiplicamos por $\lambda_r$ obtenemos,
         respectivamente,
         \begin{align*}
-            \alpha_1\lambda_1v_1+\cdots+\alpha_{r-1}\lambda_{r-1}v_{r-1}
+            f(\alpha_1v_1+\cdots+\alpha_rv_r)=\alpha_1\lambda_1v_1+\cdots+\alpha_{r-1}\lambda_{r-1}v_{r-1}
             +\alpha_r\lambda_rv_r&=0,\\
+            \lambda_r(\alpha_1v_1+\cdots+\alpha_rv_r)=
             \alpha_1\lambda_rv_1+\cdots+\alpha_{r-1}\lambda_rv_{r-1}
             +\alpha_r\lambda_rv_r&=0.
         \end{align*}
@@ -146,7 +147,7 @@
 
         \medskip
 
-        \alert{(3)$\Rightarrow$(2).} La suma $W=V_{\lambda_1}+\cdots+V_{\lambda_r}$
+        \alert{(3)$\Rightarrow$(2).} La suma $W=V_{\lambda_1}\oplus \cdots\oplus V_{\lambda_r}$
         es directa, luego
         \[
             \dim W=\mu_{\lambda_1}+\cdots+\mu_{\lambda_r}=n=\dim V.
