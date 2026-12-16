@@ -13,14 +13,14 @@
         $q(A)$ y $r(A)$ conmutan.
         \item $q(P^{-1}AP)=P^{-1}q(A)P$, porque
         $(P^{-1}AP)^i=P^{-1}A^iP$.
-        \item Si $A=A_1\oplus\cdots\oplus A_r$ es diagonal por cajas,
-        $q(A)=q(A_1)\oplus\cdots\oplus q(A_r)$, porque las potencias de $A$
+        \item Si $A=\diag(A_1,\ldots,A_r)$ es diagonal por cajas,
+        $q(A)=\diag\big(q(A_1),\ldots,q(A_r)\big)$, porque las potencias de $A$
         se calculan caja a caja.
     \end{itemize}
 \end{frame}
 
 
-\begin{frame}
+\begin{frame}[allowframebreaks, t]
     \frametitle{El teorema de Cayley--Hamilton}
 
     \begin{theorem}[Cayley--Hamilton]
@@ -46,11 +46,19 @@
         pues $J_m^{m_\lambda}=0$.
     \end{proof}
 
-    \medskip
+    \framebreak
 
     Si $A\in M_n(\R)$, $p_A(x)$ se descompone en factores lineales en $\C$,
     así que $p_A(A)=0$ vista como matriz compleja, y por tanto también como
     matriz real. El teorema vale, pues, para \alert{toda} matriz real o compleja.
+
+    \medskip
+
+    Más generalmente, todo cuerpo $k$ está contenido en un cuerpo $K$
+    \alert{algebraicamente cerrado}, es decir, en el que todo polinomio no
+    constante se descompone en factores lineales; lo admitimos sin
+    demostración. Por el mismo argumento, $p_A(A)=0$ para \alert{toda}
+    $A\in M_n(k)$, sin hipótesis sobre $p_A(x)$.
 \end{frame}
 
 
@@ -98,6 +106,35 @@
 
     Dos matrices semejantes tienen el mismo polinomio mínimo, ya que
     $q(P^{-1}AP)=P^{-1}q(A)P$ es nula si y solo si lo es $q(A)$.
+\end{frame}
+
+
+\begin{frame}
+    \frametitle{Los polinomios que anulan a $A$}
+
+    \begin{proposition}
+        Si $q(x)\in k[x]$ cumple $q(A)=0$, entonces $m_A(x)$ divide a $q(x)$.
+    \end{proposition}
+
+    \begin{proof}
+        Queremos ver que el resto de dividir $q$ entre $m_A$ es nulo. Por la
+        división de polinomios, existen $c(x),r(x)\in k[x]$ tales que
+        \[
+            q(x)=c(x)\,m_A(x)+r(x),
+            \qquad r=0\ \text{ o }\ \deg r<\deg m_A.
+        \]
+        Evaluando en $A$,
+        \[
+            r(A)=q(A)-c(A)\,m_A(A)=0-c(A)\cdot0=0,
+        \]
+        así que $r$ anula a $A$. Si $r$ no fuera nulo, al dividirlo por su
+        coeficiente líder obtendríamos un polinomio mónico que anula a $A$ y
+        de grado menor que $\deg m_A$, en contra de la definición de $m_A$.
+        Luego $r=0$, es decir, $q(x)=c(x)\,m_A(x)$.
+    \end{proof}
+
+    Así, los polinomios que anulan a $A$ son \alert{exactamente} los
+    múltiplos de $m_A(x)$.
 \end{frame}
 
 
@@ -153,12 +190,12 @@
     \frametitle{Consecuencias y ejemplos}
 
     \begin{itemize}
-        \item Como $s_j\leq m_{\lambda_j}$, \alert{$m_A(x)$ divide a
-        $p_A(x)$}, y ambos tienen las mismas raíces.
+        \item Como $p_A(A)=0$ por el teorema de Cayley--Hamilton,
+        \alert{$m_A(x)$ divide a $p_A(x)$}. Por el teorema anterior, ambos tienen las mismas raíces.
         \item $A$ es diagonalizable si y solo si todas sus cajas tienen orden
         $1$, es decir, si y solo si $m_A(x)$ no tiene raíces múltiples.
         \item En la práctica, $s_j$ es el primer $i$ con
-        $\rg\big((A-\lambda_jI_n)^i\big)=n-m_{\lambda_j}$.
+        $\rg(A-\lambda_jI_n)^i=n-m_{\lambda_j}$.
     \end{itemize}
 
     \begin{example}
@@ -167,10 +204,37 @@
             \item Para $A=\begin{pmatrix}3&1\\-1&1\end{pmatrix}$, con forma de
             Jordan $J_2(2)$, $m_A(x)=(x-2)^2=p_A(x)$.
             \item Para la matriz de orden $3$ con forma de Jordan
-            $J_2(1)\oplus J_1(2)$, $m_A(x)=(x-1)^2(x-2)=-p_A(x)$.
+            $\diag\big(J_2(1),J_1(2)\big)$, $m_A(x)=(x-1)^2(x-2)=-p_A(x)$.
             \item Para la matriz de orden $4$ con forma de Jordan
-            $J_3(2)\oplus J_1(2)$, $m_A(x)=(x-2)^3$, mientras que
+            $\diag\big(J_3(2),J_1(2)\big)$, $m_A(x)=(x-2)^3$, mientras que
             $p_A(x)=(x-2)^4$.
         \end{enumerate}
     \end{example}
+\end{frame}
+
+
+\begin{frame}
+    \frametitle{Aplicación: matrices idempotentes}
+
+    Una matriz $A\in M_n(k)$ es \alert{idempotente} si $A^2=A$; por ejemplo,
+    $0$, $I_n$ o la matriz de la proyección $(u_1,u_2,u_3)\mapsto(u_1,u_2,0)$.
+
+    \begin{proposition}
+        Si $A\in M_n(k)$ es idempotente y $p_A(x)$ se descompone en factores
+        lineales, entonces $A$ es semejante a
+        $\diag(1,\ldots,1,0,\ldots,0)$, con $\rg A$ unos.
+    \end{proposition}
+
+    \begin{proof}
+        El polinomio $x^2-x=x(x-1)$ anula a $A$, así que $m_A(x)$ lo divide:
+        \[
+            m_A(x)=x,\qquad m_A(x)=x-1\qquad\text{o}\qquad m_A(x)=x(x-1).
+        \]
+        En los tres casos $m_A(x)$ no tiene raíces múltiples, luego $A$ es
+        diagonalizable, y sus autovalores, que son raíces de $m_A(x)$, están
+        en $\{0,1\}$. Así, $A$ es semejante a una matriz diagonal $D$ con
+        unos y ceros en la diagonal, que podemos ordenar dejando los unos
+        primero. El número de unos es $\rg D=\rg A$, pues matrices semejantes
+        tienen el mismo rango.
+    \end{proof}
 \end{frame}

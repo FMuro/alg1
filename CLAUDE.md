@@ -57,7 +57,7 @@ No redefinir estas macros:
 
 ```latex
 \N  \Z  \Q  \R  \C  \K
-\Mat   \rg   \im   \id   \deg
+\Mat   \rg   \im   \id   \deg   \diag
 \alertcolor      % rojo US (color de \alert)
 \secondarycolor  % amarillo US (línea de frame)
 ```

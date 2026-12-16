@@ -177,13 +177,13 @@
                 &&J_{n_s}
             \end{pmatrix}.
         \]
-        Abreviadamente, $J=J_{n_1}\oplus\cdots\oplus J_{n_s}$.
+        Abreviadamente, $J=\diag(J_{n_1},\ldots,J_{n_s})$.
     \end{definition}
 
     Las potencias de $J$ se calculan caja a caja,
-    $J^i=J_{n_1}^i\oplus\cdots\oplus J_{n_s}^i$, así que $J$ es
+    $J^i=\diag(J_{n_1}^i,\ldots,J_{n_s}^i)$, así que $J$ es
     nilpotente, con índice el mayor de los $n_j$. Por ejemplo,
-    $J_3\oplus J_1$ es nilpotente de índice~$3$.
+    $\diag(J_3,J_1)$ es nilpotente de índice~$3$.
 \end{frame}
 
 
@@ -399,7 +399,7 @@
     \frametitle{Unicidad de la forma de Jordan de un nilpotente}
 
     \begin{proof}[Demostración de la unicidad]
-        Sea $J=J_{n_1}\oplus\cdots\oplus J_{n_s}$ la matriz de $f$ en
+        Sea $J=\diag(J_{n_1},\ldots,J_{n_s})$ la matriz de $f$ en
         una base de Jordan cualquiera. Como $J^i$ es diagonal por cajas, su
         rango es la suma de los rangos de las cajas $J_{n_j}^i$, que son
         $n_j-i$ si $i\leq n_j$ y $0$ si $i\geq n_j$. Al pasar de $i-1$ a
@@ -463,7 +463,7 @@
     \end{proof}
 
     \begin{example}
-        $J_3\oplus J_1$ y $J_2\oplus J_2$ tienen polinomio
+        $\diag(J_3,J_1)$ y $\diag(J_2,J_2)$ tienen polinomio
         característico $x^4$ y $\mu_0=2$, pero no son semejantes: los rangos
         de sus cuadrados son $1$ y $0$.
     \end{example}
@@ -525,11 +525,11 @@
     \alert{Forma de Jordan.} Con $r_0=4$, hay $t_1=r_0-r_1=2$ cajas,
     $t_2=r_1-r_2=1$ de orden $\geq2$ y $t_3=r_2-r_3=1$ de orden $\geq3$:
     \[
-        J=J_3\oplus J_1=
+        J=\diag(J_3,J_1)=
         \begin{pmatrix}0&1&0&0\\0&0&1&0\\0&0&0&0\\0&0&0&0\end{pmatrix}.
     \]
     Observemos que $m_0=4$ y $\mu_0=2$ no bastaban: hacía falta $r_2$ para
-    descartar $J_2\oplus J_2$.
+    descartar $\diag(J_2,J_2)$.
 
     \framebreak
 
@@ -550,7 +550,7 @@
     \[
         P=\begin{pmatrix}1&1&0&0\\-1&0&0&0\\0&-1&1&1\\0&1&0&-1\end{pmatrix},
         \qquad
-        P^{-1}NP=J_3\oplus J_1.
+        P^{-1}NP=\diag(J_3,J_1).
     \]
 \end{frame}
 
@@ -591,7 +591,7 @@
 
     Ya vimos que $f$ es nilpotente de índice $2$. Además,
     $K_1=\ker f\colon c=d=0$ tiene dimensión $2$ y $K_2=M_2(\R)$. Así,
-    $t_1=2$ y $t_2=4-2=2$: la forma de Jordan es $J_2\oplus J_2$.
+    $t_1=2$ y $t_2=4-2=2$: la forma de Jordan es $\diag(J_2,J_2)$.
 
     \medskip
 
@@ -605,7 +605,7 @@
         E_{22}\xmapsto{\;f\;}E_{12}\xmapsto{\;f\;}0.
     \]
     En la base $B=\{E_{11},E_{21},E_{12},E_{22}\}$, la matriz de $f$ es
-    $M_B(f)=J_2\oplus J_2$.
+    $M_B(f)=\diag(J_2,J_2)$.
 \end{frame}
 
 
@@ -646,7 +646,7 @@
         Una \alert{matriz de Jordan} es una matriz diagonal por cajas cuyas
         cajas diagonales son cajas de Jordan,
         \[
-            J=J_{n_1}(\lambda_1)\oplus\cdots\oplus J_{n_s}(\lambda_s)
+            J=\diag\big(J_{n_1}(\lambda_1),\ldots,J_{n_s}(\lambda_s)\big)
             =\begin{pmatrix}
                 J_{n_1}(\lambda_1)&&\\
                 &\ddots&\\
@@ -688,7 +688,7 @@
             concretamente, si $A$ es la matriz de $f$ en cualquier base, $\lambda\in k$ e
             $i\geq1$, el número de cajas $J_m(\lambda)$ con $m\geq i$ es
             \[
-                \rg\big((A-\lambda I_n)^{i-1}\big)-\rg\big((A-\lambda I_n)^{i}\big).
+                \rg(A-\lambda I_n)^{i-1}-\rg(A-\lambda I_n)^{i}.
             \]
         \end{enumerate}
     \end{theorem}
@@ -996,7 +996,7 @@
         \end{itemize}
         Como en el caso nilpotente,
         \[
-            \rg\big((J-\lambda I_n)^{i-1}\big)-\rg\big((J-\lambda I_n)^i\big)
+            \rg(J-\lambda I_n)^{i-1}-\rg(J-\lambda I_n)^i
             =\#\{\text{cajas }J_m(\lambda)\text{ de }J\text{ con }m\geq i\},
         \]
         y si $A$ es la matriz de $f$ en otra base, $J=P^{-1}AP$ y
@@ -1018,7 +1018,7 @@
         $m_\lambda$;
         \item el orden de la mayor caja con autovalor $\lambda$ es
         $s_\lambda$, la etapa en la que se estabiliza
-        $\rg\big((A-\lambda I_n)^i\big)$, que es cuando vale $n-m_\lambda$;
+        $\rg(A-\lambda I_n)^i$, que es cuando vale $n-m_\lambda$;
         \item $f$ es diagonalizable si y solo si todas las cajas tienen orden
         $1$, es decir, $\mu_\lambda=m_\lambda$ para todo $\lambda$.
     \end{itemize}
@@ -1034,7 +1034,7 @@
 
     Si $m_\lambda=4$ y $\mu_\lambda=2$, hay dos posibilidades,
     $J_3(\lambda),J_1(\lambda)$ o $J_2(\lambda),J_2(\lambda)$, y las
-    distingue $\rg\big((A-\lambda I_n)^2\big)$.
+    distingue $\rg(A-\lambda I_n)^2$.
 \end{frame}
 
 
@@ -1048,7 +1048,7 @@
             \item $A$ y $A'$ son semejantes;
             \item $A$ y $A'$ tienen la misma forma de Jordan, salvo el orden
             de las cajas;
-            \item $\rg\big((A-\lambda I_n)^i\big)=\rg\big((A'-\lambda I_n)^i\big)$
+            \item $\rg(A-\lambda I_n)^i=\rg(A'-\lambda I_n)^i$
             para todo $\lambda\in k$ y todo $i\geq1$.
         \end{enumerate}
     \end{corollary}
@@ -1073,7 +1073,7 @@
         no tiene forma de Jordan sobre $k$ (si $k=\R$, sí la tiene sobre
         $\C$).
         \item Para cada autovalor $\lambda$, calcular
-        $r_i=\rg\big((A-\lambda I_n)^i\big)$ para $i=1,2,\ldots$ hasta que
+        $r_i=\rg(A-\lambda I_n)^i$ para $i=1,2,\ldots$ hasta que
         $r_i=n-m_\lambda$. Con $r_0=n$, hay $r_{i-1}-r_i$ cajas
         $J_m(\lambda)$ con $m\geq i$.
         \item Para cada $\lambda$, aplicar el método del caso nilpotente a
@@ -1200,6 +1200,6 @@
     nilpotente del ejemplo de orden $4$ del caso nilpotente. Con la misma
     matriz $P$ que allí,
     \[
-        P^{-1}AP=2I_4+P^{-1}NP=2I_4+\big(J_3\oplus J_1\big)=J_3(2)\oplus J_1(2).
+        P^{-1}AP=2I_4+P^{-1}NP=2I_4+\diag(J_3,J_1)=\diag\big(J_3(2),J_1(2)\big).
     \]
 \end{frame}
