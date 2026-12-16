@@ -145,11 +145,13 @@ considera la aplicación
         \]
         Todas sus raíces son reales, así que $f_a$ es diagonalizable si y solo si
         la multiplicidad geométrica de cada autovalor coincide con la algebraica.
-        Además, por el apartado anterior, $\mu_1=\dim\ker(f_a-\id)=2$ para todo $a$.
+        Además, por el apartado anterior, la multiplicidad geométrica del autovalor $\lambda=1$ es
+        $\mu_1=\dim\ker(f_a-\id)=2$ para todo $a$.
         \begin{itemize}
             \item Si $a\neq 0$, entonces $1+a^2\neq 1$. Los autovalores son
                   $\lambda=1$, con $m_1=2$ y $\mu_1=2$, y $\lambda=1+a^2$, con
-                  $m_{1+a^2}=1$ y, por tanto, $\mu_{1+a^2}=1$ (pues
+                  $m_{1+a^2}=1$ y, por tanto, su multiplicidad geométrica es
+                  $\mu_{1+a^2}=1$ (pues
                   $1\le \mu_\lambda\le m_\lambda$). Las multiplicidades coinciden y
                   $f_a$ es \textbf{diagonalizable}.
             \item Si $a=0$, el único autovalor es $\lambda=1$, con $m_1=3$ y
@@ -164,7 +166,8 @@ considera la aplicación
         \]
         Para $\lambda=1$, la matriz $M_B(f_a)-I_3$ del apartado
         anterior tiene una única fila no nula (su tercera fila empieza por
-        $1$), así que su rango es $1$ y $\mu_1=3-1=2$ para todo $a$. Si
+        $1$), así que su rango es $1$ y su multiplicidad geométrica es
+        $\mu_1=3-1=2$ para todo $a$. Si
         $a\neq0$, la multiplicidad algebraica de $\lambda=1+a^2$ ya hemos visto que es $1$, por tanto la geométrica también es $1$. 
 
         Si $a=0$, entonces $\lambda=1$ es el único autovalor y su multiplicidad algebraica es $3$, mientras que la geométrica es $2$. Por tanto, $f_0$ no es diagonalizable.
@@ -256,8 +259,10 @@ cuerpo $k$ y sea $g$ un endomorfismo de $V$ tal que $\dim\im(g-\id)=1$.
         si y solo si la multiplicidad geométrica de cada autovalor coincide con
         la algebraica. Distinguimos dos casos.
         \begin{itemize}
-            \item Si $\alpha\neq 1$, los autovalores son $1$, con $m_1=n-1=\mu_1$,
-                  y $\alpha$, con $m_\alpha=1$ y, por tanto, $\mu_\alpha=1$ (pues
+            \item Si $\alpha\neq 1$, los autovalores son $1$, con multiplicidades algebraica y geométrica
+                  $m_1=n-1=\mu_1$,
+                  y $\alpha$, con multiplicidad algebraica $m_\alpha=1$ y, por tanto, su multiplicidad geométrica es
+                  $\mu_\alpha=1$ (pues
                   $1\le\mu_\alpha\le m_\alpha$). Las multiplicidades coinciden, luego
                   $g$ es diagonalizable.
             \item Si $\alpha=1$, entonces $p_g(x)=(-1)^n(x-1)^n$; el único
