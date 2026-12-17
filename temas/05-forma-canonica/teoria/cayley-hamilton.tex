@@ -89,13 +89,17 @@
 \begin{frame}
     \frametitle{El polinomio mínimo}
 
-    Sea $A\in M_n(k)$ con $p_A(x)$ descompuesto en factores lineales. Por el
-    teorema de Cayley--Hamilton, hay polinomios no nulos que anulan a $A$.
+    Sea $A\in M_n(k)$.
 
     \begin{definition}
         El \alert{polinomio mínimo} de $A$ es el polinomio mónico $m_A(x)$
         de menor grado tal que $m_A(A)=0$.
     \end{definition}
+
+    Para que $m_A(x)$ exista hay que ver que hay polinomios mónicos que
+    anulan a $A$: por el teorema de Cayley--Hamilton, $p_A(A)=0$, y
+    $(-1)^np_A(x)$ es mónico, pues $p_A(x)$ tiene coeficiente líder $(-1)^n$.
+    Así, el conjunto de grados de estos polinomios no es vacío y tiene mínimo.
 
     Es único: si $q$ y $q'$ son mónicos del mismo grado mínimo y anulan a
     $A$, entonces $q-q'$ anula a $A$ y tiene grado menor; si no fuera nulo,
@@ -142,6 +146,7 @@
     \frametitle{Polinomio mínimo y forma de Jordan}
 
     \begin{theorem}
+        Sea $A\in M_n(k)$ con $p_A(x)$ descompuesto en factores lineales.
         Sean $\lambda_1,\ldots,\lambda_r$ los autovalores distintos de $A$ y,
         para cada $j$, sea $s_j$ el orden de la mayor caja de Jordan de $A$ con
         autovalor $\lambda_j$. Entonces
@@ -213,19 +218,19 @@
 \end{frame}
 
 
-\begin{frame}
+\begin{frame}[allowframebreaks, t]
     \frametitle{Aplicación: matrices idempotentes}
 
     Una matriz $A\in M_n(k)$ es \alert{idempotente} si $A^2=A$; por ejemplo,
     $0$, $I_n$ o la matriz de la proyección $(u_1,u_2,u_3)\mapsto(u_1,u_2,0)$.
 
     \begin{proposition}
-        Si $A\in M_n(k)$ es idempotente y $p_A(x)$ se descompone en factores
-        lineales, entonces $A$ es semejante a
+        Si $A\in M_n(k)$ es idempotente, entonces $A$ es diagonalizable, semejante a
         $\diag(1,\ldots,1,0,\ldots,0)$, con $\rg A$ unos.
     \end{proposition}
 
     \begin{proof}
+        Supongamos primero que $p_A(x)$ se descompone en factores lineales.
         El polinomio $x^2-x=x(x-1)$ anula a $A$, así que $m_A(x)$ lo divide:
         \[
             m_A(x)=x,\qquad m_A(x)=x-1\qquad\text{o}\qquad m_A(x)=x(x-1).
@@ -236,5 +241,7 @@
         unos y ceros en la diagonal, que podemos ordenar dejando los unos
         primero. El número de unos es $\rg D=\rg A$, pues matrices semejantes
         tienen el mismo rango.
+
+        En un cuerpo algebraicamente cerrado, $K\supset k$ todo polinomio se descompone en factores lineales, así que en $K$ el argumento anterior vale para una matriz cualquiera. Como el polinomio característico de matrices semejantes es el mismo, $p_A(x)=(1-x)^r(-x)^{n-r}$, donde $r=\rg A$. El polinomio característico en $k$ es el mismo que en $K$, así que $p_A(x)$ ya se descompone en factores lineales en $k$, y estamos en el caso anterior.
     \end{proof}
 \end{frame}
