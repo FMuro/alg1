@@ -1,0 +1,376 @@
+% Teorema fundamental del álgebra
+
+\begin{frame}[allowframebreaks]
+    \frametitle{Endomorfismos reales en dimensión impar}
+
+    \begin{proposition}
+        Todo endomorfismo de un $\R$-espacio vectorial de dimensión impar
+        posee un autovector.
+    \end{proposition}
+
+    \begin{proof}
+        Sea $f\in\End(V)$ con $\dim V=n$ impar. Basta observar que $p_f(x)$ tiene
+        grado $n$ impar, así que $f$ tiene al menos un autovalor real, y por tanto autovectores asociados.
+    \end{proof}
+
+    Nuestro siguiente objetivo es probar la versión compleja de este resultado. Para llegar a ella necesitamos una serie de resultados auxiliares.
+
+\end{frame}
+
+\begin{frame}[allowframebreaks, t]
+    \frametitle{Autovectores comunes de endomorfismos que conmutan}
+
+    \begin{lemma}
+        Sea $m>1$ un entero tal que todo endomorfismo de cualquier
+        $k$-espacio vectorial de dimensión finita no divisible por $m$ posee
+        un autovector. Si $V$ es un $k$-espacio vectorial con $m\nmid\dim V$
+        y $f,g\in\End(V)$ conmutan, entonces $f$ y $g$ poseen un autovector
+        común.
+    \end{lemma}
+
+    \begin{proof}
+        Procedemos por inducción sobre $n=\dim V$. Supongamos el resultado
+        cierto para los espacios de dimensión menor que $n$ no divisible
+        por $m$, y sean $f,g\in\End(V)$ que conmutan, con $m\nmid n$.
+
+        Por hipótesis, $f$ posee un autovector; sea $\lambda$ su autovalor.
+        Consideramos
+        \[
+            U=\ker(f-\lambda\id_V),\qquad W=\im(f-\lambda\id_V).
+        \]
+		El espacio $U$ no puede ser trivial, porque a él pertenece el autovector en cuestión.
+		Hemos visto antes que $f$ conmuta con $f-\lambda\id_V$. También $g$ conmuta con $f-\lambda\id_V$, pues
+		\[
+            (f-\lambda\id_V)\circ g
+            =f\circ g-\lambda(\id_V\circ g)
+            =f\circ g-\lambda g
+            =g\circ f-\lambda g
+            =g\circ f-\lambda(g\circ\id_V)
+            =g\circ(f-\lambda\id_V).
+        \]
+		Por tanto, $U$ y $W$ son invariantes por $f$ y por $g$. 
+		Además, por la fórmula de la dimensión para homomorfismos, $\dim U+\dim W=\dim V=n$.
+		Como $\dim U > 0$, se tiene $\dim W < n$. Como $m\nmid n$, entonces $m\nmid\dim U$ o $m\nmid\dim W$. De acuerdo con esto, distinguimos una serie de casos.
+
+		\medskip
+
+		\alert{Caso $m\nmid \dim W$.} Las restricciones $f|_W$ y $g|_W$ conmutan y $\dim W < n$, así que, por hipótesis de inducción, $f|_W$ y $g|_W$ poseen un autovector común $w\in W$, que es entonces autovector común de $f$ y $g$.
+
+		\medskip
+
+		\alert{Caso $m\nmid\dim U<n$.} Por hipótesis de inducción, $f|_U$ y $g|_U$ poseen un autovector común $u\in U$, que será autovector común de $f$ y $g$.
+
+		\medskip
+
+		\alert{Caso $\dim U=n$.} Esto equivale a que $U=V$, es decir, todos los vectores no nulos de $V$ son autovectores de $f$ con autovalor $\lambda$. Por hipótesis, $g$ posee un autovector $v\in V$, que es entonces autovector común de $f$ y $g$.
+    \end{proof}
+
+	Como todo endomorfismo de un $\R$-espacio vectorial de dimensión impar posee un autovector, el lema anterior nos da el siguiente resultado.
+
+	\begin{corollary}
+		Dos en endomorfismos $f, g\colon V\to V$ de un $\R$-espacio vectorial de dimensión impar que conmutan poseen un autovector común.
+	\end{corollary}
+
+	\begin{proof}
+		Es consecuencia directa del lema anterior para $k=\R$ y $m=2$.
+	\end{proof}
+\end{frame}
+
+\begin{frame}[allowframebreaks, t]
+    \frametitle{Matrices simétricas y antisimétricas}
+
+	Sobre un cuerpo $k$ cualquiera, denotamos 
+	\[\operatorname{Sim}_n(k), \operatorname{Anti}_n(k), \operatorname{TriSup}_n(k)\subseteq M_n(k)\]
+	a los subespacios vectoriales de matrices simétricas, antisimétricas y triangulares superiores, respectivamente.
+
+	\begin{proposition}
+		$\dim \operatorname{Sim}_n(k)=\frac{n(n+1)}{2}=\dim\operatorname{TriSup}_n(k)$ y $\dim \operatorname{Anti}_n(k)=\frac{n(n-1)}{2}$.
+	\end{proposition}
+
+	\begin{proof}
+		Una base de $\operatorname{TriSup}_n(k)$ es $\{E_{ij}:1\leq i\leq j\leq n\}$, así que
+		$\dim\operatorname{TriSup}_n(k)=\frac{n(n+1)}{2}$.
+
+		\medskip
+
+		Vimos con anterioridad que 
+		\[M_n(k)=\operatorname{Sim}_n(k)\oplus\operatorname{Anti}_n(k)=\operatorname{TriSup}_n(k)\oplus\operatorname{Anti}_n(k).\]
+		Por tanto 
+		\[
+			n^2=\dim M_n(k)=\dim\operatorname{Sim}_n(k)+\dim\operatorname{Anti}_n(k)
+			=\dim\operatorname{TriSup}_n(k)+\dim\operatorname{Anti}_n(k).\]
+		De aquí deducimos que 
+		\[\dim\operatorname{Sim}_n(k)=\dim\operatorname{TriSup}_n(k)=\frac{n(n+1)}{2}\]
+		y también que 
+		\[\dim\operatorname{Anti}_n(k)=n^2-\frac{n(n+1)}{2}=\frac{2n^2-n^2-n}{2}=\frac{n^2-n}{2}=\frac{n(n-1)}{2}.\]
+	\end{proof}
+
+\end{frame}
+
+\begin{frame}[allowframebreaks, t]
+    \frametitle{Matrices hermíticas}
+
+	\begin{definition}
+		Sea $A=(a_{ij})\in M_{p\times q}(\C)$. Su matriz \alert{traspuesta conjugada} es $A^*=\overline{A}^t=(\overline{a}_{ji})\in M_{q\times p}(\C)$.
+
+		\medskip
+
+		Una matriz $A\in M_n(\C)$ es \alert{hermítica} si $A^*=A$. El subconjunto de las matrices hermíticas se denotará $H_n\subset M_n(\C)$.
+	\end{definition}
+
+	La operación $A\mapsto A^*$ preserva sumas $(A+B)^*=A^*+B^*$, productos salvo orden $(AB)^*=B^*A^*$, pero no productos por escalares complejos porque $(\lambda A)^*=\overline{\lambda}A^*$, $\lambda\in\C$. No obstante, esta fórmula demuestra que sí preserva productos por escalares reales $(\lambda A)^*=\lambda A^*$, $\lambda\in\R$, pues $\overline{\lambda}=\lambda$. Por tanto $H_n\subset M_n(\C)$ no es un $\C$-subespacio vectorial, pero sí es un $\R$-subespacio vectorial. Además $(A^*)^*=A$.
+
+	\begin{proposition}
+		Las matrices hermíticas $H_n\subset M_n(\C)$ forman un $\R$-subespacio vectorial de dimensión~$n^2$.
+	\end{proposition}
+
+	\begin{proof}
+		Como $\R$-espacio vectorial, $M_n(\C)=M_n(\R)\oplus iM_n(\R)$. Dada $C=A+iB\in M_n(\C)$, con $A,B\in M_n(\R)$, se tiene $C^*=A^t-iB^t$. Por tanto, $C$ es hermítica si y solo si $A^t=A$ y $B^t=-B$, es decir, $A$ es simétrica y $B$ es antisimétrica. Así que $H_n=\operatorname{Sim}_n(\R)\oplus i\operatorname{Anti}_n(\R)$. Como la multiplicación por $i$ da lugar a un isomorfismo de $\R$-espacios vectoriales $\operatorname{Anti}_n(\R)\cong i\operatorname{Anti}_n(\R)$, se tiene
+		\begin{align*}
+			\dim H_n &= \dim \operatorname{Sim}_n(\R) + \dim i\operatorname{Anti}_n(\R)
+			= \dim \operatorname{Sim}_n(\R) + \dim \operatorname{Anti}_n(\R)= n^2.
+		\end{align*}
+	\end{proof}
+
+\end{frame}
+
+\begin{frame}[allowframebreaks, t]
+    \frametitle{Endomorfismos complejos en dimensión impar}
+
+	\begin{theorem}
+		Todo endomorfismo $f\colon V\to V$ de un $\C$-espacio vectorial de dimensión impar $V$ tiene un autovector.
+	\end{theorem}
+
+	\begin{proof}
+		Probaremos equivalentemente que toda matriz $A\in M_n(\C)$ con $n$ impar posee un autovector.
+
+		\medskip
+
+		Consideramos los endomorfismos $f,g\colon H_n\rightarrow H_n$ definidos como
+		\[
+			f(B)=\frac{AB+BA^*}{2},\qquad g(B)=\frac{AB-BA^*}{2i}.
+		\]
+
+		\framebreak
+
+		\alert{$f(B)$ y $g(B)$ son hermíticas.}
+		Si $B\in H_n$, es decir, $B^*=B$, entonces
+		\[
+			f(B)^*=\left(\frac{AB+BA^*}{2}\right)^*=\frac{B^*A^*+(A^*)^*B^*}{2}=\frac{BA^*+AB}{2}=f(B).
+		\]
+		Análogamente,
+		\[
+			g(B)^*=\left(\frac{AB-BA^*}{2i}\right)^*=-\frac{B^*A^*-(A^*)^*B^*}{2i}=-\frac{BA^*-AB}{2i}=\frac{AB-BA^*}{2i}=g(B).
+		\]
+
+		\framebreak
+
+		\alert{$f$ y $g$ son $\R$-lineales.} Si $B,C\in H_n$ y $\lambda\in\R$, por la distributividad del producto de matrices,
+		\begin{align*}
+			f(B+C)&=\frac{A(B+C)+(B+C)A^*}{2}=\frac{AB+BA^*}{2}+\frac{AC+CA^*}{2}=f(B)+f(C),\\
+			f(\lambda B)&=\frac{A(\lambda B)+(\lambda B)A^*}{2}=\lambda\,\frac{AB+BA^*}{2}=\lambda f(B),
+		\end{align*}
+		y del mismo modo
+		\begin{align*}
+			g(B+C)&=\frac{A(B+C)-(B+C)A^*}{2i}=\frac{AB-BA^*}{2i}+\frac{AC-CA^*}{2i}=g(B)+g(C),\\
+			g(\lambda B)&=\frac{A(\lambda B)-(\lambda B)A^*}{2i}=\lambda\,\frac{AB-BA^*}{2i}=\lambda g(B).
+		\end{align*}
+
+		\framebreak
+
+		\alert{$f$ y $g$ conmutan.} Si $B\in H_n$, entonces
+		\begin{align*}
+			f(g(B))&=\frac{A\,g(B)+g(B)\,A^*}{2}
+			=\frac{A(AB-BA^*)+(AB-BA^*)A^*}{4i}\\
+			&=\frac{A^2B-ABA^*+ABA^*-B(A^*)^2}{4i}
+			=\frac{A^2B-B(A^*)^2}{4i},\\
+			g(f(B))&=\frac{A\,f(B)-f(B)\,A^*}{2i}
+			=\frac{A(AB+BA^*)-(AB+BA^*)A^*}{4i}\\
+			&=\frac{A^2B+ABA^*-ABA^*-B(A^*)^2}{4i}
+			=\frac{A^2B-B(A^*)^2}{4i}.
+		\end{align*}
+		Por tanto, $f(g(B))=g(f(B))$ para toda $B\in H_n$, es decir, $f\circ g=g\circ f$. 
+
+		\framebreak
+		
+		\alert{Conclusión.} Como $\dim H_n=n^2$ es impar, el corolario anterior garantiza que $f$ y $g$ poseen un autovector común $B\in H_n$, es decir, existen $\lambda,\mu\in\R$ tales que
+		\[f(B)=\lambda B,\qquad g(B)=\mu B.
+		\]
+		Así que, por un lado,
+		\[f(B)+ig(B)=\lambda B+i\mu B=(\lambda+i\mu)B,\]
+		y por otro lado,
+		\[f(B)+ig(B)=\frac{AB+BA^*}{2}+i\frac{AB-BA^*}{2i}=AB.\]
+		Es decir,
+		\[AB=(\lambda+i\mu)B.\]
+		Esto significa que, para cada columna $v$ de $B$,
+		\[
+			Av=(\lambda+i\mu)v.
+		\]
+		Como $B$ es un autovector, $B\neq 0$, así que alguna columna $v$ de $B$ es no nula, y por tanto $v$ es un autovector de $A$ con autovalor $\lambda+i\mu\in\C$.
+	\end{proof}
+
+	\bigskip
+
+	El siguiente paso será demostrar el teorema anterior sin restricciones sobre la dimensión del espacio vectorial.
+	\end{frame}
+
+	\begin{frame}[allowframebreaks]
+		\frametitle{Polinomios complejos de grado 2}
+
+	\begin{lemma}
+		Todo número complejo posee una raíz cuadrada.
+	\end{lemma}
+
+	\begin{proof}
+		Todo $z\in\C$ puede expresarse como $z=r(\cos\theta+i\sin\theta)$ con $r\geq0$ y $\theta\in[0,2\pi)$. Entonces, conocidas fórmulas trigonométricas prueban que
+		\[
+			w=\sqrt{r}\left(\cos\frac{\theta}{2}+i\sin\frac{\theta}{2}\right)
+		\]
+		es una raíz cuadrada de $z$, y la otra es $-w$. 
+	\end{proof}
+
+	\framebreak
+
+	\begin{proposition}
+		Todo polinomio complejo de grado 2 factoriza en factores lineales.
+	\end{proposition}
+
+	\begin{proof}
+		Sea $p(x)=ax^2+bx+c\in\C[x]$. Sus raíces son 
+		\[\lambda_1,\lambda_2=\frac{-b\pm\sqrt{b^2-4ac}}{2a},\]
+		así que $p(x)=a(x-\lambda_1)(x-\lambda_2)$.
+	\end{proof}
+\end{frame}
+
+\begin{frame}[allowframebreaks, t]
+	\frametitle{Endomorfismos complejos en dimensión cualquiera}
+
+	\begin{theorem}
+		Todo endomorfismo $f\colon V\to V$ de un $\C$-espacio vectorial $V$ de dimensión finita posee un autovector.
+	\end{theorem}
+
+	\begin{proof}
+		Sea $n=\dim V$. Podemos descomponer $n=2^rn'$ con $r\geq 0$ y $n'$ impar. Demostraremos el resultado por inducción sobre $r$. Si $r=0$, entonces $n$ es impar y el resultado es el teorema anterior.
+
+		\medskip
+
+		Supongamos el resultado cierto hasta $r-1\geq 0$. Demostraremos ahora el resultado equivalente para matrices. Es decir, que toda matriz $A\in M_n(\C)$ posee un autovector.
+
+		\medskip
+
+		La hipótesis de inducción y el lema anterior aplicado a $k=\C$ y $m=2^r$ nos garantiza que, en un espacio vectorial de dimensión no divisible por $2^r$, todo par de endomorfismos que conmutan poseen un autovector común.
+
+		\medskip
+
+		Para aplicar la hipótesis de inducción, consideramos el subespacio de matrices simétricas $\operatorname{Sim}_n(\C)\subset M_n(\C)$, que tiene dimensión 
+		\[\frac{n(n+1)}{2}=2^{r-1}(n'(n+1)),\]
+		con $n'(n+1)$ impar. En este espacio, consideramos los endomorfismos $f,g\colon \operatorname{Sim}_n(\C)\to \operatorname{Sim}_n(\C)$ definidos como
+		\[
+			f(B)=AB+BA^t,\qquad g(B)=ABA^t.
+		\]
+
+		\framebreak
+
+		\alert{$f(B)$ y $g(B)$ son simétricas.} Si $B\in\operatorname{Sim}_n(\C)$, es decir, $B^t=B$, entonces
+		\begin{align*}
+			f(B)^t&=(AB+BA^t)^t=B^tA^t+(A^t)^tB^t=BA^t+AB=f(B),\\
+			g(B)^t&=(ABA^t)^t=(A^t)^tB^tA^t=ABA^t=g(B).
+		\end{align*}
+
+		\medskip
+
+		\alert{$f$ y $g$ son $\C$-lineales.} Si $B,C\in\operatorname{Sim}_n(\C)$ y $\lambda\in\C$, por la distributividad del producto de matrices,
+		\begin{align*}
+			f(B+C)&=A(B+C)+(B+C)A^t=(AB+BA^t)+(AC+CA^t)=f(B)+f(C),\\
+			f(\lambda B)&=A(\lambda B)+(\lambda B)A^t=\lambda\,(AB+BA^t)=\lambda f(B),\\
+			g(B+C)&=A(B+C)A^t=ABA^t+ACA^t=g(B)+g(C),\\
+			g(\lambda B)&=A(\lambda B)A^t=\lambda\,ABA^t=\lambda g(B).
+		\end{align*}
+
+		\framebreak
+
+		\alert{$f$ y $g$ conmutan.} Si $B\in\operatorname{Sim}_n(\C)$, entonces
+		\begin{align*}
+			f(g(B))&=A\,g(B)+g(B)\,A^t=A(ABA^t)+(ABA^t)A^t=A^2BA^t+AB(A^t)^2,\\
+			g(f(B))&=A\,f(B)\,A^t=A(AB+BA^t)A^t=A^2BA^t+AB(A^t)^2.
+		\end{align*}
+		Por tanto, $f(g(B))=g(f(B))$ para toda $B\in\operatorname{Sim}_n(\C)$, es decir, $f\circ g=g\circ f$.
+
+		\medskip
+
+		\alert{Conclusión.} Los endomorfismos $f$ y $g$ poseen un autovector común $B\in\operatorname{Sim}_n(\C)$, es decir, existen $\lambda,\mu\in\C$ tales que
+		\[f(B)=AB+BA^t=\lambda B,\qquad g(B)=ABA^t=\mu B.
+		\]
+		Multiplicando la primera ecuación por $A$ a la izquierda y sustituyendo,
+		\[\lambda AB=A^2B+ABA^t=A^2B+\mu B.
+		\]
+		Es decir,
+		\[(A^2-\lambda A-\mu I)B=0.
+		\]
+		Factorizamos $x^2-\lambda x-\mu=(x-\alpha)(x-\beta)$. Entonces
+		\[(A-\alpha I)(A-\beta I)B=0.
+		\]
+
+		\alert{Si $(A-\beta I)B=0$.} Como $B\neq 0$, alguna columna $v$ de $B$ es no nula, y por tanto $(A-\beta I)v=0$, es decir, $v$ es un autovector de $A$ con autovalor $\beta$.
+
+		\medskip
+
+		\alert{Si $(A-\beta I)B\neq 0$.} Tomando $C= (A-\beta I)B$, tenemos que $C\neq 0$ y que $(A-\alpha I)C=0$. Por lo tanto, el argumento anterior prueba que cualquier columna no nula de $C$ es un autovector de $A$ con autovalor $\alpha$.
+	\end{proof}
+\end{frame}
+
+\begin{frame}[allowframebreaks, t]
+	\frametitle{El teorema fundamental del álgebra}
+
+	\begin{theorem}[Teorema fundamental del álgebra]
+		Todo polinomio $p(x)\in\C[x]$ de grado $n\geq1$ tiene una raíz en $\C$.
+	\end{theorem}
+
+	\begin{proof}
+		Dividiendo por el coeficiente líder, que no cambia las raíces, podemos suponer que $p(x)$ es mónico,
+		\[
+			p(x)=x^n+a_{n-1}x^{n-1}+\cdots+a_1x+a_0.
+		\]
+		Consideramos la \alert{matriz de Frobenius} asociada a $p(x)$,
+		\[
+			A=\begin{pmatrix}
+				0&0&\cdots&0&-a_0\\
+				1&0&\cdots&0&-a_1\\
+				0&1&\cdots&0&-a_2\\
+				\vdots&\vdots&\ddots&\vdots&\vdots\\
+				0&0&\cdots&1&-a_{n-1}
+			\end{pmatrix}\in M_n(\C).
+		\]
+
+		\framebreak
+
+		\alert{$p_A(x)=|A-xI_n|=(-1)^np(x)$.} Por inducción sobre $n$. Si $n=1$, $A=(-a_0)$ y $|A-xI_1|=-x-a_0=-p(x)$. Si $n>1$, desarrollando por los adjuntos de la primera fila, obtenemos
+		\begin{align*}
+			|A-xI_n|&=\begin{vmatrix}
+				-x&0&\cdots&0&-a_0\\
+				1&-x&\cdots&0&-a_1\\
+				0&1&\cdots&0&-a_2\\
+				\vdots&\vdots&\ddots&\vdots&\vdots\\
+				0&0&\cdots&1&-a_{n-1}-x
+			\end{vmatrix}\\
+			&=
+			-x\begin{vmatrix}
+				-x&\cdots&0&-a_1\\
+				1&\cdots&0&-a_2\\
+				\vdots&\ddots&\vdots&\vdots\\
+				0&\cdots&1&-a_{n-1}-x
+			\end{vmatrix}
+			+(-1)^{1+n}(-a_0)\begin{vmatrix}
+				1&-x&\cdots&0\\
+				0&1&\cdots&0\\
+				\vdots&\vdots&\ddots&\vdots\\
+				0&0&\cdots&1
+			\end{vmatrix}\\
+			&=(-x)(-1)^{n-1}(x^{n-1}+a_{n-1}x^{n-2}+\cdots+a_2x+a_1)+(-1)^na_0=(-1)^np(x).
+		\end{align*}
+
+		\framebreak
+
+		Como $A$ posee algún autovector, también tiene algún autovalor, que será raíz de $p_A(x)$, y por tanto de $p(x)$.
+	\end{proof}
+\end{frame}

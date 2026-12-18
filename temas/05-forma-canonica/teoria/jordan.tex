@@ -771,9 +771,14 @@
         Si $g(u)=0$, entonces $g(f(u))=f(g(u))=0$. Además,
         $f(g(w))=g(f(w))\in\im g$. Por último, $f-\lambda\id_V$ conmuta con $f$:
         \[
-            (f-\lambda\id_V)\circ f=f\circ f-\lambda f=f\circ(f-\lambda\id_V),
+            (f-\lambda\id_V)\circ f
+            =f\circ f-\lambda(\id_V\circ f)
+            =f\circ f-\lambda f
+            =f\circ f-\lambda(f\circ\id_V)
+            =f\circ(f-\lambda\id_V),
         \]
-        y por tanto también sus potencias.
+        Por
+        tanto, también las potencias de $f-\lambda\id_V$ conmutan con $f$.
     \end{proof}
 \end{frame}
 
