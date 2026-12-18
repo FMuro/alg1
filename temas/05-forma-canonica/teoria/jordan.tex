@@ -761,7 +761,7 @@
     \frametitle{Núcleos e imágenes invariantes}
 
     \begin{proposition}
-        Si $g\in\End(V)$ conmuta con $f$, es decir, $g\circ f=f\circ g$,
+        Si $f,g\in\End(V)$ conmutan, es decir, $g\circ f=f\circ g$,
         entonces $\ker g$ e $\im g$ son invariantes por $f$. En particular,
         $\ker(f-\lambda\id_V)^i$ e $\im(f-\lambda\id_V)^i$ son invariantes
         por $f$ para todo $\lambda\in k$ e $i\geq0$.
@@ -769,16 +769,7 @@
 
     \begin{proof}
         Si $g(u)=0$, entonces $g(f(u))=f(g(u))=0$. Además,
-        $f(g(w))=g(f(w))\in\im g$. Por último, $f-\lambda\id_V$ conmuta con $f$:
-        \[
-            (f-\lambda\id_V)\circ f
-            =f\circ f-\lambda(\id_V\circ f)
-            =f\circ f-\lambda f
-            =f\circ f-\lambda(f\circ\id_V)
-            =f\circ(f-\lambda\id_V),
-        \]
-        Por
-        tanto, también las potencias de $f-\lambda\id_V$ conmutan con $f$.
+        $f(g(w))=g(f(w))\in\im g$. Por último, como $f$ conmuta con el propio $f$ y con la identidad $\id_V$, conmutará también con $f-\lambda\id_V$ y sus potencias.
     \end{proof}
 \end{frame}
 
@@ -787,7 +778,7 @@
     \frametitle{Sumas directas de subespacios invariantes}
 
     \begin{proposition}
-        Sea $V=W_1\oplus\cdots\oplus W_r$, con cada $W_j$ invariante por
+        Sea $f\colon V\rightarrow V$ con $V$ de dimensión finita tal que $V=W_1\oplus\cdots\oplus W_r$, con cada $W_j$ invariante por
         $f$. Sea $B_j$ una base de $W_j$ y sea $B=B_1\cup\cdots\cup B_r$.
         Entonces
         \[
@@ -853,7 +844,7 @@
     \frametitle{Una descomposición asociada a un endomorfismo}
 
     \begin{proposition}
-        Sea $g\colon V\to V$ un endomorfismo y sea $s$ como en el lema.
+        Sea $g\colon V\to V$ un endomorfismo con $V$ de dimensión finita y sea $s\geq 1$ el menor tal que $\ker g^s=\ker g^{s+1}$. 
         Entonces
         \[
             V=\ker g^s\oplus\im g^s,
@@ -880,7 +871,7 @@
     \frametitle{Subespacios propios generalizados}
 
     \begin{definition}
-        Sea $\lambda$ un autovalor de $f\colon V\to V$, y sea $s_\lambda$
+        Sea $\lambda$ un autovalor de $f\colon V\to V$, con $V$ de dimensión finita, y sea $s_\lambda$
         la etapa en la que se estabilizan los núcleos de las potencias de
         $f-\lambda\id_V$. El \alert{subespacio propio generalizado} o
         \alert{subespacio de autovectores generalizados} de $\lambda$ es
@@ -912,7 +903,7 @@
     \frametitle{Dimensión del subespacio propio generalizado}
 
     \begin{theorem}
-        Si $\lambda$ es un autovalor de $f\colon V\to V$, entonces
+        Si $\lambda$ es un autovalor de $f\colon V\to V$, con $V$ de dimensión finita, entonces
         \[
             \dim E_\lambda=m_\lambda.
         \]
@@ -960,6 +951,7 @@
     \frametitle{Descomposición en subespacios propios generalizados}
 
     \begin{theorem}
+        Sea $f\colon V\to V$ un endomorfismo de un espacio $V$ de dimensión finita.
         Si $p_f(x)$ se descompone en factores lineales y
         $\lambda_1,\ldots,\lambda_r$ son los autovalores distintos de $f$,
         entonces

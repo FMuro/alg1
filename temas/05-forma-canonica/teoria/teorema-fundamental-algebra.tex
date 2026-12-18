@@ -23,7 +23,7 @@
     \begin{lemma}
         Sea $m>1$ un entero tal que todo endomorfismo de cualquier
         $k$-espacio vectorial de dimensión finita no divisible por $m$ posee
-        un autovector. Si $V$ es un $k$-espacio vectorial con $m\nmid\dim V$
+        un autovector. Si $V$ es un $k$-espacio vectorial de dimensión finita con $m\nmid\dim V$
         y $f,g\in\End(V)$ conmutan, entonces $f$ y $g$ poseen un autovector
         común.
     \end{lemma}
@@ -39,15 +39,7 @@
             U=\ker(f-\lambda\id_V),\qquad W=\im(f-\lambda\id_V).
         \]
 		El espacio $U$ no puede ser trivial, porque a él pertenece el autovector en cuestión.
-		Hemos visto antes que $f$ conmuta con $f-\lambda\id_V$. También $g$ conmuta con $f-\lambda\id_V$, pues
-		\[
-            (f-\lambda\id_V)\circ g
-            =f\circ g-\lambda(\id_V\circ g)
-            =f\circ g-\lambda g
-            =g\circ f-\lambda g
-            =g\circ f-\lambda(g\circ\id_V)
-            =g\circ(f-\lambda\id_V).
-        \]
+		Hemos visto antes que $f$ conmuta con $f-\lambda\id_V$. También $g$ conmuta con $f-\lambda\id_V$, pues conmuta con $f$ y con $\id_V$. 
 		Por tanto, $U$ y $W$ son invariantes por $f$ y por $g$. 
 		Además, por la fórmula de la dimensión para homomorfismos, $\dim U+\dim W=\dim V=n$.
 		Como $\dim U > 0$, se tiene $\dim W < n$. Como $m\nmid n$, entonces $m\nmid\dim U$ o $m\nmid\dim W$. De acuerdo con esto, distinguimos una serie de casos.
